@@ -615,7 +615,7 @@
   "nombre": "Conjunto Flowers Rosa",
   "cat": "Conjuntos",
   "precio": 24900,
-  "stock": 1,
+  "stock": 0,
   "desc": "Conjunto rosa con estampa de flores, algodón suave.",
   "talles": [
    "6-9 meses",
@@ -624,7 +624,7 @@
   ],
   "img": "assets/products/conjunto-flowers-rosa.webp",
   "stockVar": {
-   "|6-9 meses": 1,
+   "|6-9 meses": 0,
    "|14 meses": 0,
    "|35 meses": 0
   },
