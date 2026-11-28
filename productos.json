@@ -2697,5 +2697,743 @@
    "|3": 1
   },
   "talle": "1, 4, 3"
+ },
+ {
+  "id": "GIO-0183",
+  "nombre": "Body americano a rayas verde",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas verde.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-verde.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0184",
+  "nombre": "Body americano a rayas bordo",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas bordo.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-bordo.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0185",
+  "nombre": "Body americano a rayas celeste",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas celeste.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-celeste.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0186",
+  "nombre": "Body Danna de Morley",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body Danna de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-danna-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0187",
+  "nombre": "Body Cali de Morley",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body Cali de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-cali-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0188",
+  "nombre": "Vestido rojo",
+  "cat": "Vestidos",
+  "precio": 16500,
+  "stock": 5,
+  "desc": "Vestido rojo.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-rojo.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0189",
+  "nombre": "Musculosa Tokio",
+  "cat": "Remeras",
+  "precio": 10000,
+  "stock": 5,
+  "desc": "Musculosa Tokio.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-tokio.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0190",
+  "nombre": "Remera Anny lunares",
+  "cat": "Remeras",
+  "precio": 10000,
+  "stock": 5,
+  "desc": "Remera Anny lunares.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-anny-lunares.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0191",
+  "nombre": "Conjunto Alicia rosa",
+  "cat": "Conjuntos",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Conjunto Alicia rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-alicia-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1
+  },
+  "talle": "1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0192",
+  "nombre": "Conjunto Alicia verde",
+  "cat": "Conjuntos",
+  "precio": 14500,
+  "stock": 5,
+  "desc": "Conjunto Alicia verde.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-alicia-verde.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0193",
+  "nombre": "Shorcito de nena rosa",
+  "cat": "Pantalones",
+  "precio": 8500,
+  "stock": 5,
+  "desc": "Shorcito de nena rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-de-nena-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0194",
+  "nombre": "Shorcito de nena gris",
+  "cat": "Pantalones",
+  "precio": 8500,
+  "stock": 5,
+  "desc": "Shorcito de nena gris.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-de-nena-gris.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0195",
+  "nombre": "Remera palmera crudo",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 4,
+  "desc": "Remera palmera crudo.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-crudo.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0196",
+  "nombre": "Remera palmera rojo",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 4,
+  "desc": "Remera palmera rojo.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-rojo.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0197",
+  "nombre": "Remera palmera verde",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 4,
+  "desc": "Remera palmera verde.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-verde.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0198",
+  "nombre": "Vestido princesa rosa",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 5,
+  "desc": "Vestido princesa rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-princesa-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0199",
+  "nombre": "Vestido princesa blanco",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 5,
+  "desc": "Vestido princesa blanco.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-princesa-blanco.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0200",
+  "nombre": "Conjunto Auto de Morley",
+  "cat": "Conjuntos",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Conjunto Auto de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-auto-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0201",
+  "nombre": "Conjunto Dino de Morley",
+  "cat": "Conjuntos",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Conjunto Dino de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-dino-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0202",
+  "nombre": "Remera de bebé focas",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 4,
+  "desc": "Remera de bebé focas.",
+  "talles": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-bebe-focas.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0203",
+  "nombre": "Remera de bebé dinos",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 3,
+  "desc": "Remera de bebé dinos.",
+  "talles": [
+   "2",
+   "3",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-bebe-dinos.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 5"
+ },
+ {
+  "id": "GIO-0204",
+  "nombre": "Musculosa Le Chic de niña negra",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Musculosa Le Chic de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-le-chic-de-nina-negra.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0205",
+  "nombre": "Musculosa mariposa de niña negra",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Musculosa mariposa de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-mariposa-de-nina-negra.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0206",
+  "nombre": "Musculosa mariposa blanca de niña",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Musculosa mariposa blanca de niña.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-mariposa-blanca-de-nina.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0207",
+  "nombre": "Remera de niña oversize crudo",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 3,
+  "desc": "Remera de niña oversize crudo.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nina-oversize-crudo.webp",
+  "stockVar": {
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nina-oversize-crudo.webp",
+   "assets/products/ingreso-20261127-extra-0104.webp"
+  ]
+ },
+ {
+  "id": "GIO-0208",
+  "nombre": "Remera de niña oversize lila",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 3,
+  "desc": "Remera de niña oversize lila.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nina-oversize-lila.webp",
+  "stockVar": {
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nina-oversize-lila.webp",
+   "assets/products/ingreso-20261127-extra-0108.webp"
+  ]
+ },
+ {
+  "id": "GIO-0209",
+  "nombre": "Remera de niño oversize verde",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 3,
+  "desc": "Remera de niño oversize verde.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nino-oversize-verde.webp",
+  "stockVar": {
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nino-oversize-verde.webp",
+   "assets/products/ingreso-20261127-extra-0106.webp"
+  ]
+ },
+ {
+  "id": "GIO-0210",
+  "nombre": "Remera moncheri de niña",
+  "cat": "Remeras",
+  "precio": 16500,
+  "stock": 4,
+  "desc": "Remera moncheri de niña.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-moncheri-de-nina.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0211",
+  "nombre": "Shorcito Rooar rústico beige",
+  "cat": "Pantalones",
+  "precio": 12000,
+  "stock": 2,
+  "desc": "Shorcito Rooar rústico beige.",
+  "talles": [
+   "2",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-rooar-rustico-beige.webp",
+  "stockVar": {
+   "|2": 1,
+   "|5": 1
+  },
+  "talle": "2, 5"
+ },
+ {
+  "id": "GIO-0212",
+  "nombre": "Shorcito Rooar rústico celeste",
+  "cat": "Pantalones",
+  "precio": 12000,
+  "stock": 4,
+  "desc": "Shorcito Rooar rústico celeste.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-rooar-rustico-celeste.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0213",
+  "nombre": "Bermuda cargo azul",
+  "cat": "Pantalones",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Bermuda cargo azul.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-bermuda-cargo-azul.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0214",
+  "nombre": "Bermuda cargo verde",
+  "cat": "Pantalones",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Bermuda cargo verde.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-bermuda-cargo-verde.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
  }
 ]
