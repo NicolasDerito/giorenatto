@@ -936,7 +936,7 @@
   "nombre": "Manta Tejida Algodón 90x70",
   "cat": "Mantas",
   "precio": 23900,
-  "stock": 3,
+  "stock": 2,
   "desc": "Manta tejida de algodón 90x70cm. Abrigo y ternura.",
   "colores": [
    {
@@ -954,7 +954,7 @@
   ],
   "stockVar": {
    "Celeste|": 1,
-   "Rosa|": 1,
+   "Rosa|": 0,
    "Blanco|": 1
   }
  },
