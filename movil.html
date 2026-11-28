@@ -397,7 +397,7 @@
   }
 
   // ---------- ventas (plata del día) ----------
-  var resumenDia = null, costos = {}, alquiler = 38000, verTab = "stock", periodo = "dia";
+  var resumenDia = null, costos = {}, alquiler = 60000, verTab = "stock", periodo = "dia";
 
   function dinero(n){
     return "$" + (Math.round(Number(n) || 0)).toLocaleString("es-AR");
@@ -503,7 +503,7 @@
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(!j || !j.ok){ toast((j && j.error) || "No pude leer las ventas", true); return; }
-        resumenDia = j; if(j.costos) costos = j.costos; alquiler = j.alquiler || 38000;
+        resumenDia = j; if(j.costos) costos = j.costos; alquiler = j.alquiler || 60000;
         pintarResumen(); pintarVentas(); llenarProductos();
       })
       .catch(function(){ toast("Sin conexión con el servidor", true); });
@@ -536,7 +536,7 @@
         if(res.status === 401){ borrarToken(); toast("Se venció la sesión — volvé a entrar", true); cerrarSesion(); return; }
         var j = res.j;
         if(!j.ok){ $("errVenta").textContent = j.error || "No pude guardar la venta"; return; }
-        resumenDia = j; if(j.costos) costos = j.costos; alquiler = j.alquiler || 38000;
+        resumenDia = j; if(j.costos) costos = j.costos; alquiler = j.alquiler || 60000;
         pintarResumen(); pintarVentas(); llenarProductos();
         $("vCant").value = 1;
         var st = j.stock || {};
