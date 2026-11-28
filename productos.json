@@ -1611,7 +1611,7 @@
   "nombre": "Manta de Algodón Rosa",
   "cat": "Mantas",
   "precio": 21000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Manta de algodón rosa.",
   "talles": [
    "Único"
