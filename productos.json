@@ -3543,5 +3543,51 @@
    "|9-12 meses": 1
   },
   "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0221",
+  "nombre": "Musculosa Le Chic de niña blanca",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Musculosa Le Chic de niña blanca.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-restaurado-0005.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0222",
+  "nombre": "Remera de niño Messi",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 5,
+  "desc": "Remera de niño Messi.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12",
+   "14"
+  ],
+  "img": "assets/products/ingreso-20261127-restaurado-0003.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1,
+   "|14": 1
+  },
+  "talle": "4, 8, 10, 12, 14"
  }
 ]
