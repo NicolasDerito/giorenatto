@@ -3435,5 +3435,113 @@
    "|12": 1
   },
   "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0215",
+  "nombre": "Remera cute girl de niña blanca",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 3,
+  "desc": "Remera cute girl de niña blanca.",
+  "talles": [
+   "6",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-0046.webp",
+  "stockVar": {
+   "|6": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 10, 12"
+ },
+ {
+  "id": "GIO-0216",
+  "nombre": "Remera cute girl de niña negra",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 4,
+  "desc": "Remera cute girl de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-0047.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0217",
+  "nombre": "Conjunto dinos gris Dino Saur Club",
+  "cat": "Conjuntos",
+  "precio": 20500,
+  "stock": 2,
+  "desc": "Conjunto dinos gris Dino Saur Club.",
+  "talles": [
+   "6-9 meses",
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0094.webp",
+  "stockVar": {
+   "|6-9 meses": 1,
+   "|9-12 meses": 1
+  },
+  "talle": "6-9 meses, 9-12 meses"
+ },
+ {
+  "id": "GIO-0218",
+  "nombre": "Conjunto Awe Some Dude marrón",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awe Some Dude marrón.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0098.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0219",
+  "nombre": "Conjunto Awe Some Dude celeste",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awe Some Dude celeste.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0099.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0220",
+  "nombre": "Conjunto Awe Some Dude verde",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awe Some Dude verde.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0100.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
  }
 ]
