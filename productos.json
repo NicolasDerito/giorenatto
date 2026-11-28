@@ -103,7 +103,7 @@
   "nombre": "Body Lunares Blanco",
   "cat": "Bodies",
   "precio": 11900,
-  "stock": 1,
+  "stock": 0,
   "desc": "Body blanco con lunares, algodón suave.",
   "talles": [
    "3",
@@ -112,7 +112,7 @@
   "img": "assets/products/body-lunares-blanco.webp",
   "stockVar": {
    "|3": 0,
-   "|4": 1
+   "|4": 0
   },
   "talle": "3, 4"
  },
