@@ -3589,5 +3589,27 @@
    "|14": 1
   },
   "talle": "4, 8, 10, 12, 14"
+ },
+ {
+  "id": "GIO-0223",
+  "nombre": "Remera rosa Dream",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 4,
+  "desc": "Remera rosa Dream.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261128-remera-rosa-dream.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 8, 10, 12"
  }
 ]
