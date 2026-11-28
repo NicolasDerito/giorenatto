@@ -2319,7 +2319,7 @@
   "nombre": "Pantalón Bambula Verde Oliva",
   "cat": "Pantalones",
   "precio": 10000,
-  "stock": 5,
+  "stock": 4,
   "desc": "Pantalón Bambula Verde Oliva.",
   "talles": [
    "RN",
@@ -2331,7 +2331,7 @@
   "stockVar": {
    "|RN": 2,
    "|0-3": 0,
-   "|6-9": 2,
+   "|6-9": 1,
    "|9-12": 1
   },
   "talle": "RN, 0-3, 6-9, 9-12"
