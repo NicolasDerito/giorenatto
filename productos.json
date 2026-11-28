@@ -2381,7 +2381,7 @@
   "nombre": "Body Gamise",
   "cat": "Bodies",
   "precio": 13500,
-  "stock": 14,
+  "stock": 13,
   "desc": "Body Gamise. Elegí el color.",
   "talles": [
    "0",
@@ -2417,7 +2417,7 @@
    "Celeste pastel|4": 2,
    "Beige|2": 1,
    "Beige|3": 1,
-   "Beige|4": 2
+   "Beige|4": 1
   },
   "talle": "0, 1, 2, 3, 4"
  },
