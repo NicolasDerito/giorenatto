@@ -2177,7 +2177,7 @@
   "nombre": "Conjunto Oversized Rosa",
   "cat": "Conjuntos",
   "precio": 22000,
-  "stock": 4,
+  "stock": 3,
   "desc": "Conjunto de remera y short manga corta, rosa.",
   "talles": [
    "1",
@@ -2192,7 +2192,7 @@
    "|2": 1,
    "|3": 0,
    "|4": 1,
-   "|5": 1
+   "|5": 0
   },
   "talle": "1, 2, 3, 4, 5"
  },
