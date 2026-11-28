@@ -1117,7 +1117,7 @@
   "nombre": "Buzo Rústico Florcitas Rosa",
   "cat": "Buzos",
   "precio": 16900,
-  "stock": 2,
+  "stock": 1,
   "desc": "Buzo rústico rosa con estampa de florcitas, algodón suave.",
   "talles": [
    "12-18 meses",
@@ -1126,7 +1126,7 @@
   ],
   "img": "assets/products/buzo-rustico-florcitas-rosa.webp",
   "stockVar": {
-   "|12-18 meses": 1,
+   "|12-18 meses": 0,
    "|24 meses": 1,
    "|36 meses": 0
   },
