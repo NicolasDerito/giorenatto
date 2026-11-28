@@ -2823,7 +2823,7 @@
   "nombre": "Vestido rojo",
   "cat": "Vestidos",
   "precio": 16500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Vestido rojo.",
   "talles": [
    "1",
@@ -2836,7 +2836,7 @@
   "stockVar": {
    "|1": 1,
    "|2": 1,
-   "|3": 1,
+   "|3": 0,
    "|4": 1,
    "|5": 1
   },
