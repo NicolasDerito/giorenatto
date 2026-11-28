@@ -2607,7 +2607,7 @@
   "nombre": "Biker sandía",
   "cat": "Pantalones",
   "precio": 10000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Biker sandía.",
   "talles": [
    "1",
@@ -2616,7 +2616,7 @@
   ],
   "img": "assets/products/biker-sandia.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|3": 1,
    "|5": 1
   },
