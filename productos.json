@@ -2589,7 +2589,7 @@
   "nombre": "Biker sirena",
   "cat": "Pantalones",
   "precio": 10000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Biker sirena.",
   "talles": [
    "2",
@@ -2597,7 +2597,7 @@
   ],
   "img": "assets/products/biker-sirena.webp",
   "stockVar": {
-   "|2": 2,
+   "|2": 1,
    "|5": 1
   },
   "talle": "2, 5"
