@@ -1085,14 +1085,14 @@
   "nombre": "Conjunto Flores Beige",
   "cat": "Conjuntos",
   "precio": 32900,
-  "stock": 1,
+  "stock": 0,
   "desc": "Conjunto beige con estampa de flores y pantalón, algodón suave.",
   "talles": [
    "24 meses"
   ],
   "img": "assets/products/conjunto-flores-beige.webp",
   "stockVar": {
-   "|24 meses": 1
+   "|24 meses": 0
   },
   "talle": "24 meses"
  },
