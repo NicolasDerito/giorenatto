@@ -3331,7 +3331,7 @@
   "nombre": "Remera moncheri de niña",
   "cat": "Remeras",
   "precio": 16500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera moncheri de niña.",
   "talles": [
    "4",
@@ -3342,7 +3342,7 @@
   "img": "assets/products/ingreso-20261127-remera-moncheri-de-nina.webp",
   "stockVar": {
    "|4": 1,
-   "|8": 1,
+   "|8": 0,
    "|10": 1,
    "|12": 1
   },
