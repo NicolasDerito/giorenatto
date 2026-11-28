@@ -1969,14 +1969,14 @@
   "nombre": "Body Mariposas Lila",
   "cat": "Bodies",
   "precio": 13000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Body lila con estampa de mariposas.",
   "talles": [
    "2"
   ],
   "img": "assets/products/body-mariposas-lila.webp",
   "stockVar": {
-   "|2": 1
+   "|2": 0
   },
   "talle": "2"
  },
