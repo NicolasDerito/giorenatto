@@ -2256,7 +2256,7 @@
   "nombre": "Conjunto Remera Algodón + Short Waffle",
   "cat": "Conjuntos",
   "precio": 15000,
-  "stock": 11,
+  "stock": 10,
   "desc": "Conjunto de remera de algodón y short waffle. Elegí el color.",
   "talles": [
    "1",
@@ -2282,7 +2282,7 @@
    "Celeste|1": 1,
    "Celeste|2": 1,
    "Celeste|3": 1,
-   "Celeste|4": 1,
+   "Celeste|4": 0,
    "Rosa|1": 1,
    "Rosa|2": 1,
    "Rosa|3": 1,
