@@ -3549,7 +3549,7 @@
   "nombre": "Musculosa Le Chic de niña blanca",
   "cat": "Remeras",
   "precio": 14500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Musculosa Le Chic de niña blanca.",
   "talles": [
    "6",
@@ -3561,7 +3561,7 @@
   "stockVar": {
    "|6": 1,
    "|8": 1,
-   "|10": 1,
+   "|10": 0,
    "|12": 1
   },
   "talle": "6, 8, 10, 12"
