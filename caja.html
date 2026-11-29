@@ -335,7 +335,7 @@
   <header class="top">
     <div>
       <p class="brand">Giorenatto · Stock y caja</p>
-      <p class="sub">Outlet de Quilmes — alquiler $60.000/día desde el 27/11/2026</p>
+      <p class="sub">Outlet de Quilmes — alquiler habitual $38.000/día; 27–29/11/2026 $60.000/día</p>
     </div>
   </header>
 
@@ -473,7 +473,7 @@
         </div>
         <div class="field">
           <label for="oRent">Alquiler del día</label>
-          <input id="oRent" type="number" min="0" step="100" value="60000">
+          <input id="oRent" type="number" min="0" step="100" value="38000">
         </div>
       </div>
       <button class="primary" id="addOpenDayBtn">Marcar día abierto</button>
@@ -875,9 +875,11 @@
   var oDate = document.getElementById('oDate');
   var oRent = document.getElementById('oRent');
   oDate.value = todayISO();
-  oDate.addEventListener('change', function () {
-    oRent.value = oDate.value && oDate.value < '2026-11-27' ? 38000 : 60000;
-  });
+  function sugerirAlquiler() {
+    oRent.value = oDate.value >= '2026-11-27' && oDate.value <= '2026-11-29' ? 60000 : 38000;
+  }
+  sugerirAlquiler();
+  oDate.addEventListener('change', sugerirAlquiler);
 
   document.getElementById('addOpenDayBtn').addEventListener('click', function () {
     var rent = parseFloat(oRent.value);
