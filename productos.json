@@ -3611,5 +3611,53 @@
    "|12": 1
   },
   "talle": "4, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0224",
+  "nombre": "Remera a rayas azul",
+  "cat": "Remeras",
+  "precio": 14900,
+  "stock": 5,
+  "desc": "Remera a rayas azul.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-a-rayas-azul.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0225",
+  "nombre": "Remera a rayas verde",
+  "cat": "Remeras",
+  "precio": 14900,
+  "stock": 5,
+  "desc": "Remera a rayas verde.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-a-rayas-verde.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
  }
 ]
