@@ -3595,7 +3595,7 @@
   "nombre": "Remera rosa Dream",
   "cat": "Remeras",
   "precio": 9500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera rosa Dream.",
   "talles": [
    "4",
@@ -3606,7 +3606,7 @@
   "img": "assets/products/ingreso-20261128-remera-rosa-dream.webp",
   "stockVar": {
    "|4": 1,
-   "|8": 1,
+   "|8": 0,
    "|10": 1,
    "|12": 1
   },
