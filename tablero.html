@@ -89,7 +89,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   </div>
   <div class="sec">Lo más vendido</div>
   <div class="card" id="top"></div>
-  <div class="pie">Alquiler del puesto: $60.000 por día. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
+  <div class="pie">Alquiler del puesto: $38.000 por día hasta el 26/11/2026; $60.000 desde el 27/11/2026. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
   <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bSalir">Salir</button></div>
 </div>
 <div id="porton">
@@ -105,7 +105,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
 (function(){
   var API = "https://backend-omega-smoky-28.vercel.app";
   var CLAVE = "gio_stock_token";
-  var ALQ = 60000;
+  function alquilerDelDia(f){ return f < "2026-11-27" ? 38000 : 60000; }
   var DEF = ["2026-10-12"];
   var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
   var ventas = [], periodo = "todo", mesElegido = hoy().slice(0,7);
@@ -137,7 +137,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   function pintar(){
     var r = rango(periodo), a = r[0], b = r[1];
     var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
-    var t = tot(vs), dd = dias(a,b), dp = dd.filter(esPuesto).length, alq = dp*ALQ, net = t.g-alq;
+    var t = tot(vs), dd = dias(a,b), dp = dd.filter(esPuesto).length, alq = dd.reduce(function(s,f){ return s + (esPuesto(f) ? alquilerDelDia(f) : 0); },0), net = t.g-alq;
     $("kFact").textContent = money(t.f);
     $("kGan").textContent = money(t.g);
     $("kAlq").textContent = money(alq);
@@ -151,10 +151,10 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("sub").textContent = fmtFecha(a) + " al " + fmtFecha(b) + " · " + vs.length + " ventas";
     var m = agrupar(vs), out = "";
     dd.slice().reverse().forEach(function(d1){
-      var dv = m[d1] || [], dt = tot(dv), pue = esPuesto(d1), n = pue ? dt.g-ALQ : dt.g;
+      var dv = m[d1] || [], dt = tot(dv), pue = esPuesto(d1), alquiler = pue ? alquilerDelDia(d1) : 0, n = dt.g-alquiler;
       var cls = n>0 ? "p" : (n<0 ? "n" : "z");
       var meta = dv.length ? dv.length + " ventas · " + dt.u + " u" : "sin ventas";
-      meta += pue ? " · puesto −" + money(ALQ) : " · sin puesto";
+      meta += pue ? " · puesto −" + money(alquiler) : " · sin puesto";
       out += '<div class="dia"><div class="izq"><div class="f">' + nombreDia(d1) + " " + fmtFecha(d1) + '</div><div class="m">' + meta + '</div></div><div class="der"><div class="fact">' + money(dt.f) + '</div><span class="badge ' + cls + '">' + money(n) + "</span></div></div>";
     });
     $("lista").innerHTML = out || '<div class="vacio">Sin días para mostrar</div>';

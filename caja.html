@@ -335,7 +335,7 @@
   <header class="top">
     <div>
       <p class="brand">Giorenatto · Stock y caja</p>
-      <p class="sub">Outlet de Quilmes — alquiler $60.000/día</p>
+      <p class="sub">Outlet de Quilmes — alquiler $60.000/día desde el 27/11/2026</p>
     </div>
   </header>
 
@@ -875,6 +875,9 @@
   var oDate = document.getElementById('oDate');
   var oRent = document.getElementById('oRent');
   oDate.value = todayISO();
+  oDate.addEventListener('change', function () {
+    oRent.value = oDate.value && oDate.value < '2026-11-27' ? 38000 : 60000;
+  });
 
   document.getElementById('addOpenDayBtn').addEventListener('click', function () {
     var rent = parseFloat(oRent.value);
