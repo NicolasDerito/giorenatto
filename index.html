@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giorenatto">
 <title>Giorenatto · Ropa de bebé en Quilmes | Envíos a todo el país</title>
-<meta name="description" content="Ropa de bebé y primera infancia en Quilmes: bodies, buzos, pijamas, ajuares y más en algodón hipoalergénico. Envíos a todo el país y envío gratis desde $60.000.">
+<meta name="description" content="Ropa de bebé y primera infancia en Quilmes: bodies, buzos, pijamas, ajuares y más en algodón hipoalergénico. Envíos a todo el país y envío gratis desde $49.000.">
 <meta property="og:title" content="Giorenatto · Ropa de bebé en Quilmes">
-<meta property="og:description" content="Bodies, buzos, pijamas, ajuares y más. Algodón hipoalergénico. Envíos a todo el país · Envío gratis desde $60.000.">
+<meta property="og:description" content="Bodies, buzos, pijamas, ajuares y más. Algodón hipoalergénico. Envíos a todo el país · Envío gratis desde $49.000.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Giorenatto · Ropa de bebé en Quilmes">
-<meta name="twitter:description" content="Bodies, buzos, pijamas, ajuares y más. Envíos a todo el país · Envío gratis desde $60.000.">
+<meta name="twitter:description" content="Bodies, buzos, pijamas, ajuares y más. Envíos a todo el país · Envío gratis desde $49.000.">
 <meta name="twitter:image" content="https://giorenatto.com.ar/assets/og-giorenatto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -742,7 +742,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <!-- ══ barra superior ══ -->
 <div class="topbar">
   <div class="envoltura">
-    <span>🚚 <b>Envío GRATIS</b> desde $60.000</span>
+    <span>🚚 <b>Envío GRATIS</b> desde $49.000</span>
     <i class="tb-sep" aria-hidden="true">·</i>
     <span>📍 Retiro sin cargo en <b>Outlet Quilmes, Av. Hipólito Yrigoyen 85, local J5</b>, Quilmes</span>
     <i class="tb-sep" aria-hidden="true">·</i>
@@ -927,7 +927,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   </section>
   <section class="checkout-mobile-step" data-checkout-step="2">
   <div class="datos" id="datos">
-    <h4>2 · Elegí cómo recibirlo</h4><p class="entrega-ayuda" id="entregaAyuda">Envío a domicilio: completá la dirección para calcularlo. Gratis desde $60.000.</p>
+    <h4>2 · Elegí cómo recibirlo</h4><p class="entrega-ayuda" id="entregaAyuda">Envío a domicilio: completá la dirección para calcularlo. Gratis desde $49.000.</p>
     <div class="entrega">
       <button type="button" id="btnEnvio" class="on" onclick="elegirEntrega('envio')">🚚 Envío a domicilio</button>
       <button type="button" id="btnRetiro" onclick="elegirEntrega('retiro')">🏠 Retiro sin cargo en Quilmes</button>
@@ -947,7 +947,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   </section>
   </div>
   <div class="drawer-foot">
-    <div class="trust-row" aria-label="Información de compra"><span>🚚 Envío gratis desde $60.000</span><span>📦 Envíos a todo el país</span><span>🔁 Cambios hasta 15 días</span></div>
+    <div class="trust-row" aria-label="Información de compra"><span>🚚 Envío gratis desde $49.000</span><span>📦 Envíos a todo el país</span><span>🔁 Cambios hasta 15 días</span></div>
     <div class="cupon-row" id="cuponRow"><input id="cuponInput" type="text" placeholder="¿Tenés un cupón?" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de cupón"><button type="button" class="cupon-btn ios-press" id="cuponBtn" onclick="aplicarCupon()">Aplicar</button></div>
     <div class="cupon-aplicado" id="cuponAplicado"><b id="cuponAplicadoTxt"></b><button type="button" onclick="quitarCupon()">Quitar</button></div>
     <div class="cupon-msg" id="cuponMsg" role="status" aria-live="polite"></div>
@@ -5080,7 +5080,7 @@ async function restaurarCupon(){
 }
 function elegirEntrega(t){
   entrega=t;
-  const ayuda=document.getElementById("entregaAyuda");if(ayuda)ayuda.textContent=t==="retiro"?"Retiro sin cargo en el local de Quilmes.":"Envío a domicilio: completá la dirección para calcularlo. Gratis desde $60.000.";
+  const ayuda=document.getElementById("entregaAyuda");if(ayuda)ayuda.textContent=t==="retiro"?"Retiro sin cargo en el local de Quilmes.":"Envío a domicilio: completá la dirección para calcularlo. Gratis desde $49.000.";
   document.getElementById("btnEnvio").classList.toggle("on",t==='envio');
   document.getElementById("btnRetiro").classList.toggle("on",t==='retiro');
   document.getElementById("campoDireccion").classList.toggle("show",t==='envio');
@@ -5093,8 +5093,8 @@ function elegirEntrega(t){
   recalcularEnvio();
 }
 let envioTimer=null;
-// Umbral publicado en la web y confirmado por el backend: envío gratis desde $60.000
-const ENVIO_GRATIS_DESDE=60000;
+// Umbral de envío gratis; mantener igual al cálculo del backend al publicar
+const ENVIO_GRATIS_DESDE=49000;
 function recalcularEnvio(){
   clearTimeout(envioTimer);
   envioTimer=setTimeout(async()=>{
