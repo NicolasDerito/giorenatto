@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "routes": [
+    {"src": "^/(admin|caja|cupones|movil|tablero)\\.html$", "status": 404},
+    {"handle": "filesystem"}
+  ]
+}

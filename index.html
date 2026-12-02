@@ -856,6 +856,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
         <ul>
           <li><a href="#catalogo">Catálogo</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="privacidad.html">Privacidad (borrador)</a></li>
           <li><a href="#como">Cómo comprar</a></li>
           <li><a href="#" role="button" onclick="abrirCarrito();return false">Mi carrito</a></li>
         </ul>
@@ -876,6 +877,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <div class="dd-firma"><style>.dd-firma{text-align:center;font-size:11px;line-height:1.5;padding:12px 16px;opacity:.6}.dd-firma a{color:inherit;text-decoration:none}.dd-firma a:hover{text-decoration:underline}</style><a href="https://deritodigital.com.ar/" target="_blank" rel="noopener">Sitio por Derito Digital</a></div>
 </footer>
 </div>
+
+<!-- Aviso informativo: no habilita analítica ni equivale a consentimiento. -->
+<aside id="avisoPrivacidad" aria-label="Aviso de privacidad" style="display:none;position:fixed;z-index:999;bottom:12px;left:12px;right:12px;max-width:560px;margin:auto;padding:12px 16px;background:#fff;color:#4a3729;border:1px solid #c9ac97;border-radius:12px;box-shadow:0 8px 30px #4a372933;font:14px/1.5 system-ui,sans-serif">
+  Estamos preparando la medición de visitas para mejorar la tienda. <a href="privacidad.html">Privacidad (borrador)</a>.
+  <button type="button" id="entendidoPrivacidad" style="margin-left:8px;padding:6px 12px;border:1px solid #8b6a56;border-radius:8px;background:#fbefdb;color:#4a3729;cursor:pointer">Entendido</button>
+</aside>
+<script>
+// «Entendido» oculta solo el aviso. No carga GA4/Pixel ni registra consentimiento.
+try {
+  if (!sessionStorage.getItem('gio_aviso_privacidad')) document.getElementById('avisoPrivacidad').style.display='block';
+  document.getElementById('entendidoPrivacidad').addEventListener('click',function(){
+    sessionStorage.setItem('gio_aviso_privacidad','entendido');
+    document.getElementById('avisoPrivacidad').style.display='none';
+  });
+} catch(e) { /* La tienda funciona aunque el navegador no permita sessionStorage. */ }
+</script>
 
 <!-- ══ flotantes ══ -->
 <div class="flotantes">
@@ -982,6 +999,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 const WHATSAPP="5491162705378";
 /* Capa de eventos: inerte hasta que se carguen las etiquetas (GA4 / Meta Pixel). No hace red por sí sola. */
 window.gioTrack=function(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}try{if(typeof window.fbq==="function")window.fbq("trackCustom",n,p||{});}catch(e){}};
+// Guardar únicamente el canal de adquisición, nunca datos personales ni la URL completa.
+try {
+  const source=new URLSearchParams(location.search).get('utm_source');
+  if (source && /^(instagram|mercadolibre|outlet_qr|google)$/i.test(source))
+    sessionStorage.setItem('gio_utm_source',source.toLowerCase());
+} catch(e) { /* Sin storage, continuar sin atribución. */ }
+function gioFuente(){try{return sessionStorage.getItem('gio_utm_source')||'desconocido';}catch(e){return 'desconocido';}}
+function gioInicioCheckout(){
+  const items=Object.values(carrito);
+  if (!items.length || gioInicioCheckout.enCurso) return;
+  gioInicioCheckout.enCurso=true;
+  gioTrack('begin_checkout',{
+    currency:'ARS',value:items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0),
+    items:items.map(i=>({item_id:i.producto.id,item_name:i.producto.nombre,quantity:i.cantidad,price:i.producto.precio})),
+    gio_source:gioFuente()
+  });
+}
 const PRODUCTOS = [
   {
     "id": "GIO-0048",
@@ -5190,6 +5224,7 @@ function moverPasoCheckout(delta){
   if(delta>0&&pasoCheckout===1&&!validarContactoCheckout())return;
   if(delta>0&&pasoCheckout===2){const r=validarDatos();if(!r.ok)return;}
   pasoCheckout=Math.max(1,Math.min(3,pasoCheckout+delta));actualizarCheckoutMovil();
+  if(delta>0&&pasoCheckout===3)gioInicioCheckout();
   const body=document.querySelector(".drawer-body");if(body)body.scrollTop=0;
   document.querySelector(".drawer-head")?.scrollIntoView({block:"nearest"});
   (pasoCheckout===3?document.getElementById("mp-btn"):document.getElementById("checkoutNext"))?.focus({preventScroll:true});
@@ -5277,10 +5312,11 @@ function finalizar(){
 }
 // Mercado Pago: link de pago configurable (se completa cuando Nicolas tenga su cuenta MP)
 const MP_LINK=""; // sin backend, dejalo vacío: el botón de MP se oculta solo. Si tenés un link de pago real de MP, pegalo acá.
-const BACKEND_URL="https://backend-omega-smoky-28.vercel.app"; // backend en Vercel: /api/preference crea el pago de MP con el total del carrito (MP_ACCESS_TOKEN ya activo)
+const BACKEND_URL="https://giorenatto-pago-preview-bplso5xc1-giorenatto.vercel.app"; // preview aislado; nunca conectar esta rama con el backend de producción
 function pagarMercadoPago(){
   const items=Object.values(carrito);if(!items.length)return;
   const chk=validarDatos();if(!chk.ok)return;
+  gioInicioCheckout(); // Desktop: el checkout no tiene pasos móviles.
   const {datos}=chk;
   const total=items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
   const btn=document.getElementById("mp-btn");
@@ -5312,11 +5348,28 @@ fetch("productos.json").then(r=>r.ok?r.json():null).then(lista=>{
   if(lista&&Array.isArray(lista)&&lista.length){PRODUCTOS.splice(0,PRODUCTOS.length,...lista);CATS.length=0;CATS.push(...new Set(PRODUCTOS.map(p=>p.cat)));Object.keys(carrito).forEach(k=>delete carrito[k]);restaurarCarrito();renderNav();renderAtajosCategorias();renderDestacados();renderGrupos();actualizar();}
 }).catch(()=>{});
 // Vuelta desde Mercado Pago
-(function(){const q=new URLSearchParams(location.search);const pago=q.get("pago");if(!pago)return;
-  if(pago==="ok"){toast("Mercado Pago informa que el pago se procesó. Estamos verificando la acreditación; no hace falta volver a pagar.");}
-  else if(pago==="pendiente")toast("Pago pendiente. Te avisamos cuando se acredite.");
-  else toast("El pago no se completó. Podés intentarlo de nuevo.");
-  history.replaceState(null,"",location.pathname);})();
+(async function(){const q=new URLSearchParams(location.search);const pago=q.get("pago");if(!pago)return;
+  const id=q.get("payment_id")||q.get("collection_id");
+  const ref=q.get("external_reference")||q.get("ref");
+  if(!/^\d{1,30}$/.test(id||"")||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ref||"")){
+    toast("No pudimos verificar el pago todavía. Consultá el estado en Mercado Pago.");return;
+  }
+  try{
+    const r=await fetch(BACKEND_URL+"/api/estado-pago?"+new URLSearchParams({payment_id:id,external_reference:ref}));
+    if(!r.ok)throw Error("estado no disponible");
+    const d=await r.json();
+    if(d.status==="approved"&&Number.isFinite(d.amount)&&d.amount>0&&d.currency==="ARS"){
+      const key="gio_purchase_"+id;
+      if(!localStorage.getItem(key)){
+        gioTrack("purchase",{value:d.amount,currency:d.currency,transaction_id:id});
+        localStorage.setItem(key,"1");
+      }
+      toast("Pago acreditado. ¡Gracias por tu compra!");
+    }else if(d.status==="pending"||d.status==="in_process")toast("El pago está pendiente de acreditación.");
+    else toast("No pudimos confirmar el pago.");
+  }catch(e){toast("No pudimos verificar el pago todavía. Consultá el estado en Mercado Pago.");}
+  finally{history.replaceState(null,"",location.pathname);}
+})();
 window.addEventListener("scroll",()=>{document.getElementById("header").classList.toggle("scrolled",window.scrollY>10);});
 // PWA: registro del service worker (permite instalar la web como app en el celu)
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
