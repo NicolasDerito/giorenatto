@@ -3016,7 +3016,7 @@
   "nombre": "Remera palmera rojo",
   "cat": "Remeras",
   "precio": 14300,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera palmera rojo.",
   "talles": [
    "2",
@@ -3027,7 +3027,7 @@
   "img": "assets/products/ingreso-20261127-remera-palmera-rojo.webp",
   "stockVar": {
    "|2": 1,
-   "|3": 1,
+   "|3": 0,
    "|4": 1,
    "|5": 1
   },
