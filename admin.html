@@ -113,6 +113,11 @@
   <button type="button" id="pendientesTalle" class="chip" onclick="filtrarPendientes('talle')">Sin talle (0)</button>
   <button type="button" id="pendientesStock" class="chip" onclick="filtrarPendientes('stock')">Sin stock (0)</button>
 </div>
+<section style="padding:10px 24px" aria-label="Movimientos ML">
+  <h2 style="font-size:1.05rem">Movimientos ML</h2>
+  <button type="button" class="btn btn-claro" onclick="cargarMovimientosMl()">↻ Recargar movimientos</button>
+  <div id="movimientosMl" role="status" aria-live="polite">Cargando…</div>
+</section>
 <div class="filtro-cat" id="filtrosCat"></div>
 <div class="stats" style="padding:0 24px;font-size:.8rem;color:#777" id="stats"></div>
 <div class="grid" id="grid"></div>
@@ -228,10 +233,29 @@ async function recargar() {
     renderCats();
     render();
     cargarCupones();
+    cargarMovimientosMl();
     toast("Catálogo cargado: " + PRODUCTOS.length + " productos");
   } catch (e) {
     toast("No se pudo cargar: " + e.message + " — ¿el backend está desplegado?");
   }
+}
+
+async function cargarMovimientosMl() {
+  const caja = $("movimientosMl");
+  caja.textContent = "Cargando…";
+  try {
+    const r = await api("/movimientos-ml", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: TOKEN }) });
+    caja.replaceChildren();
+    if (!r.movimientos?.length) { caja.textContent = "Sin movimientos recibidos."; return; }
+    for (const m of r.movimientos) {
+      if (!m) continue;
+      const fila = document.createElement("p");
+      fila.style.cssText = "padding:8px;border-bottom:1px solid #ddd;font-size:.85rem";
+      const detalles = (m.detalle || []).map(x => `${x.sku || "SKU desconocido"}: ${x.cantidad || 0}`).join(", ");
+      fila.textContent = `${m.fecha || ""} · Orden ${m.id || ""} · ${detalles} · ${m.state || "Requiere revisión"}${m.error ? " — " + m.error : ""}`;
+      caja.append(fila);
+    }
+  } catch (e) { caja.textContent = "No se pudieron leer los movimientos: " + e.message; }
 }
 
 function renderCats() {
@@ -401,7 +425,7 @@ async function borrarCupon(codigo) {
 }
 
 function hayCambios() { return JSON.stringify(PRODUCTOS) !== JSON.stringify(ORIGINAL); }
-function cambiarStock(id, v) { const p = PRODUCTOS.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, parseInt(v) || 0); render(); }
+function cambiarStock(id, v) { const p = PRODUCTOS.find(x => x.id === id); if (!p) return; if (p.stockVar && Object.keys(p.stockVar).length) { toast("Elegí color y talle en la pantalla de stock del celular"); render(); return; } p.stock = Math.max(0, parseInt(v) || 0); render(); }
 
 function nuevoProducto() {
   fotoNueva = null; fotoSubida = null;
@@ -472,7 +496,9 @@ function guardarProducto() {
   const precioRaw = $("f_precio").value.trim();
   if (precioRaw !== "" && (!Number.isSafeInteger(Number(precioRaw)) || Number(precioRaw) < 0)) { toast("Ingresá un precio base válido, entero y no negativo"); return; }
   obj.precio = precioRaw === "" ? 0 : Number(precioRaw);
-  obj.stock = Math.max(0, parseInt($("f_stock").value) || 0);
+  const stockNuevo = Math.max(0, parseInt($("f_stock").value) || 0);
+  if (existente?.stockVar && Object.keys(existente.stockVar).length && stockNuevo !== Number(existente.stock)) { toast("Las variantes se editan desde la pantalla de stock del celular"); return; }
+  obj.stock = stockNuevo;
   const talle = $("f_talle").value.trim();
   if (talle) obj.talle = talle; else delete obj.talle;
   obj.desc = $("f_desc").value.trim();
@@ -514,7 +540,7 @@ async function guardar() {
       catalogoSha = r.sha || catalogoSha;
       fotoNueva = null;
       render();
-      toast("✅ Publicado. La web se actualiza en ~1 min");
+      toast(r.ml_sync?.some(x => x.ok === false) ? "Web guardada, pero hay bajas de ML pendientes: revisá el resultado" : "✅ Publicado. La web se actualiza en ~1 min");
     }
   } catch (e) {
     toast("Error: " + e.message + (String(e.message).includes("Sesión") ? " — recargá la página y volvé a entrar." : ""));
