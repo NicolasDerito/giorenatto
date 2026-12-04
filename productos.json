@@ -2970,7 +2970,7 @@
   "nombre": "Shorcito de nena gris",
   "cat": "Pantalones",
   "precio": 8500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Shorcito de nena gris.",
   "talles": [
    "1",
@@ -2984,7 +2984,7 @@
    "|1": 1,
    "|2": 1,
    "|3": 1,
-   "|4": 1,
+   "|4": 0,
    "|5": 1
   },
   "talle": "1, 2, 3, 4, 5"
