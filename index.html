@@ -50,30 +50,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="logo.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/banner-navidad-diciembre.webp" fetchpriority="high">
-<style>
-/* Promo temporal: oculta por defecto; no ocupa espacio al vencer. */
-.banner-navidad{display:none;max-width:1280px;margin:clamp(10px,1.6vw,20px) auto;padding:0 clamp(12px,2vw,24px)}
-html.navidad-vigente .banner-navidad{display:block}
-.banner-navidad a{display:block;border-radius:clamp(10px,1.3vw,18px);overflow:hidden;line-height:0}
-.banner-navidad a:focus-visible{outline:3px solid #6b5142;outline-offset:3px}
-.banner-navidad img{display:block;width:100%;height:auto}
-#catalogo{scroll-margin-top:110px}
-@media(max-width:620px){.banner-navidad{margin:8px auto;padding:0 8px}#catalogo{scroll-margin-top:80px}}
-</style>
-<script>
-// El instante absoluto incluye el huso argentino; no depende del reloj/zona del visitante.
-(function(){
-  const fin=Date.parse('2027-01-01T00:00:00-03:00');
-  function actualizar(){
-    document.documentElement.classList.toggle('navidad-vigente',Date.now()<fin);
-    if(Date.now()<fin)setTimeout(actualizar,Math.min(fin-Date.now(),3600000));
-  }
-  actualizar();
-  document.addEventListener('visibilitychange',actualizar);
-  window.addEventListener('pageshow',actualizar);
-})();
-</script>
 <!-- Fuentes: no bloquean el render (media=print + onload) con fallback sin JS -->
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300..800&display=swap" rel="stylesheet"></noscript>
@@ -844,11 +820,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <nav class="gio5-menu" id="gio5-menu" aria-label="Navegación principal"><a href="#arriba">Inicio</a><a href="#catalogo" onclick="gio5Filtrar('Bodies')">Bodies</a><a href="#catalogo" onclick="gio5Filtrar('Conjuntos')">Conjuntos</a><a href="#catalogo" onclick="gio5Filtrar('Enteritos')">Enteritos</a><a href="#catalogo" onclick="gio5Filtrar('Vestidos')">Vestidos</a><a href="#catalogo" onclick="gio5Filtrar('Accesorios')">Accesorios</a><a href="nosotros.html">Nosotros</a></nav>
 </header>
 <main id="arriba">
-<div class="banner-navidad">
-  <a href="#catalogo" aria-label="Ver colección de prendas de Giorenatto">
-    <img src="assets/banner-navidad-diciembre.webp" width="1280" height="714" fetchpriority="high" decoding="async" alt="Giorenatto · Este mes de diciembre aprovechá las 3 cuotas sin interés y 20% OFF por transferencia">
-  </a>
-</div>
 <!-- ══ hero ══ -->
 <section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BABY BOUTIQUE</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa de bebé y primera infancia para Navidad, Reyes y los días de calor. Elegí el talle, armá tu regalo y consultanos si necesitás una mano.</p><a href="#catalogo" class="gio5-primary">Ver ropa para regalar <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>20% OFF por transferencia · 3 cuotas sin interés</small></div></article>
