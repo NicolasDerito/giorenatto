@@ -1551,14 +1551,14 @@
   "nombre": "Body Conejos Pink",
   "cat": "Bodies",
   "precio": 10000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Body rosa con estampa de conejos.",
   "talles": [
    "2"
   ],
   "img": "assets/products/body-conejos-pink.webp",
   "stockVar": {
-   "|2": 1
+   "|2": 0
   },
   "talle": "2"
  },
