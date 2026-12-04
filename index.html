@@ -786,6 +786,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .familia-pie a{font-weight:800;color:var(--oso-deep);text-decoration:none;border-bottom:1.5px solid var(--oso)}
 .familia-pie a:hover{color:var(--tinta)}
 </style>
+<style>
+/* Modal navideño: se inserta solo mientras la promo está vigente. */
+.modal-navidad{position:fixed;inset:0;margin:auto;padding:0;width:min(440px,90vw);max-height:85vh;max-height:85dvh;border:0;border-radius:16px;background:#fbefdb;color:#4a3729;box-shadow:0 20px 75px rgba(35,24,18,.35);overflow:auto;overscroll-behavior:contain}
+.modal-navidad::backdrop{background:rgba(27,22,20,.50);backdrop-filter:blur(2px)}
+.modal-navidad-imagen{display:block;width:100%;height:min(32dvh,220px);min-height:110px;object-fit:cover;object-position:50% 43%;background:#e5d2b8}
+.modal-navidad-cerrar{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#4a3729;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.modal-navidad-cuerpo{padding:clamp(13px,2.4dvh,25px) clamp(16px,5vw,30px) clamp(15px,2.5dvh,26px);text-align:center}
+.modal-navidad-intro{font-family:Georgia,serif;font-style:italic;font-size:clamp(.9rem,2.2dvh,1.08rem);margin:0 0 5px}
+.modal-navidad-titulo{font-family:Georgia,serif;font-size:clamp(1.43rem,4dvh,2.05rem);line-height:1.14;margin:0 0 10px;color:#4a3729}
+.modal-navidad-titulo em{font-style:normal;color:#a44f42}
+.modal-navidad-detalle{font-size:clamp(.75rem,1.9dvh,.9rem);line-height:1.45;margin:0 0 14px;color:#6b5142}
+.modal-navidad-accion{min-height:44px;width:100%;padding:10px 18px;border:0;border-radius:10px;background:#aa5847;color:#fff;font:700 .92rem/1.2 Manrope,system-ui,sans-serif;cursor:pointer}
+.modal-navidad-accion:hover{background:#8a4538}
+.modal-navidad :is(button):focus-visible{outline:3px solid #4a3729;outline-offset:2px}
+@media(max-height:550px){.modal-navidad-imagen{height:100px}.modal-navidad-cuerpo{padding:10px 15px}.modal-navidad-titulo{font-size:1.35rem;margin-bottom:5px}.modal-navidad-detalle{margin-bottom:8px}}
+</style>
 <link rel="stylesheet" href="assets/giorenatto5.css">
 <script defer src="assets/giorenatto5.js"></script>
 <script defer src="assets/gio5-banner.js"></script>
@@ -5467,5 +5483,37 @@ function abrirTalles(){const ov=document.getElementById("tallesOv");ultimoFoco=d
 function cerrarTalles(e){if(e&&e.target!==document.getElementById("tallesOv")&&e.type==="click"&&!e.target.classList.contains("talles-close"))return;const ov=document.getElementById("tallesOv");ov.classList.remove("open");ov.inert=true;sincronizarBloqueo();if(ultimoFoco&&document.contains(ultimoFoco)){ultimoFoco.focus();ultimoFoco=null;}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarModal();cerrarTalles();cerrarCarrito();}});
 </script>
-<script>function gio5Filtrar(cat){filtroTalle="";filtroEdad="";busqueda="";const age=document.getElementById("filtroEdad"),size=document.getElementById("selTalle"),search=document.getElementById("catalogSearch");if(age)age.value="";if(size)size.value="";if(search)search.value="";renderGrupos();document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display=!cat||g.id===slug(cat)?'':'none');document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}</script></body>
+<script>function gio5Filtrar(cat){filtroTalle="";filtroEdad="";busqueda="";const age=document.getElementById("filtroEdad"),size=document.getElementById("selTalle"),search=document.getElementById("catalogSearch");if(age)age.value="";if(size)size.value="";if(search)search.value="";renderGrupos();document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display=!cat||g.id===slug(cat)?'':'none');document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}</script>
+<script>
+// Esta página es la única que inserta el modal: admin.html no carga este código.
+(function(){
+  const fin=Date.parse('2027-01-01T00:00:00-03:00');
+  if(Date.now()>=fin)return; // En enero no se crea DOM, timers ni listeners.
+  const clave='visto_modal_navidad_2026';
+  try{if(sessionStorage.getItem(clave))return;}catch(e){}
+  const anterior=document.activeElement;
+  const modal=document.createElement('dialog');
+  modal.className='modal-navidad';
+  modal.setAttribute('aria-labelledby','modalNavidadTitulo');
+  modal.innerHTML='<img class="modal-navidad-imagen" src="assets/modal-navidad-osito.webp" width="475" height="714" alt="Osito navideño de Giorenatto con regalo sobre una manta">'+
+    '<button type="button" class="modal-navidad-cerrar" aria-label="Cerrar promoción">&times;</button>'+
+    '<div class="modal-navidad-cuerpo"><p class="modal-navidad-intro">Este mes de diciembre</p>'+
+    '<h2 class="modal-navidad-titulo" id="modalNavidadTitulo">Aprovechá las 3 cuotas <em>sin interés</em></h2>'+
+    '<p class="modal-navidad-detalle">Y seguís teniendo 20% OFF pagando por transferencia · Envíos a todo el país</p>'+
+    '<button type="button" class="modal-navidad-accion">VER REGALOS</button></div>';
+  document.body.append(modal);
+  let reloj;
+  function descartar(){clearTimeout(reloj);document.removeEventListener('visibilitychange',vigencia);window.removeEventListener('pageshow',vigencia);modal.remove();}
+  function cerrar(){try{sessionStorage.setItem(clave,'1');}catch(e){}if(modal.open)modal.close();descartar();if(anterior&&anterior!==document.body&&anterior.isConnected)anterior.focus();}
+  function vigencia(){if(Date.now()>=fin){if(modal.open)modal.close();descartar();return;}clearTimeout(reloj);reloj=setTimeout(vigencia,Math.min(fin-Date.now(),3600000));}
+  modal.querySelector('.modal-navidad-cerrar').addEventListener('click',cerrar);
+  modal.querySelector('.modal-navidad-accion').addEventListener('click',()=>{cerrar();document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'});});
+  modal.addEventListener('click',e=>{if(e.target===modal)cerrar();});
+  modal.addEventListener('close',()=>{if(modal.isConnected)cerrar();}); // Escape nativo.
+  document.addEventListener('visibilitychange',vigencia);
+  window.addEventListener('pageshow',vigencia);
+  vigencia();
+  if(modal.isConnected)modal.showModal();
+})();
+</script></body>
 </html>
