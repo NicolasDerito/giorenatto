@@ -3220,7 +3220,7 @@
   "nombre": "Musculosa mariposa de niña negra",
   "cat": "Remeras",
   "precio": 14500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Musculosa mariposa de niña negra.",
   "talles": [
    "6",
@@ -3232,7 +3232,7 @@
   "stockVar": {
    "|6": 1,
    "|8": 1,
-   "|10": 1,
+   "|10": 0,
    "|12": 1
   },
   "talle": "6, 8, 10, 12"
