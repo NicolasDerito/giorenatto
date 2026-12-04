@@ -69,6 +69,13 @@
   .cupon .det{font-size:.78rem;color:#777}
   .cupon .sp{flex:1}
   .cupon .btn{padding:7px 12px;font-size:.8rem}
+  .pendientes{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 10px;align-items:center}
+  .pendientes .chip{padding:8px 12px;border:1px solid #d5d8cc;border-radius:999px;background:#fff;color:var(--tinta);font:700 .84rem inherit;cursor:pointer}
+  .pendientes .chip.on{background:var(--salvia-dark);color:#fff;border-color:var(--salvia-dark)}
+  .pendientes .chip:focus-visible,.btn:focus-visible{outline:3px solid #2c5036;outline-offset:2px}
+  .precio-preview{background:#eef2e8;border:1px solid #d3e1cb;border-radius:10px;padding:11px;font-size:.85rem;line-height:1.6;margin-bottom:12px}
+  .precio-preview strong{color:var(--salvia-dark)}
+  @media(max-width:640px){header,.toolbar{padding-inline:14px}.grid{padding:10px 14px}.filtro-cat,.pendientes{padding-inline:14px}.fila3{grid-template-columns:1fr}.barra-guardar{padding:10px 14px}.barra-guardar .btn{padding:9px}.card .foto{height:110px}}
   .hidden{display:none!important}
 </style>
 </head>
@@ -90,6 +97,7 @@
     <div class="sub">Edición web · <span id="gitInfo">…</span></div>
   </div>
   <div>
+    <span id="headerPendientes" class="badge badge-agotado" aria-live="polite">Sin precio (0)</span>
     <button class="btn btn-claro" onclick="recargar()">↻ Recargar</button>
     <button class="btn btn-primario" onclick="nuevoProducto()">+ Nuevo producto</button>
   </div>
@@ -98,6 +106,12 @@
 <div class="toolbar">
   <input type="search" id="busqueda" placeholder="Buscar producto…" oninput="render()">
   <button class="btn btn-rosa" onclick="guardar()">🚀 Guardar y publicar</button>
+</div>
+<div class="pendientes" aria-label="Pendientes / Sin precio">
+  <strong>Pendientes / Sin precio</strong>
+  <button type="button" id="pendientesPrecio" class="chip" onclick="filtrarPendientes('precio')">Sin precio (0)</button>
+  <button type="button" id="pendientesTalle" class="chip" onclick="filtrarPendientes('talle')">Sin talle (0)</button>
+  <button type="button" id="pendientesStock" class="chip" onclick="filtrarPendientes('stock')">Sin stock (0)</button>
 </div>
 <div class="filtro-cat" id="filtrosCat"></div>
 <div class="stats" style="padding:0 24px;font-size:.8rem;color:#777" id="stats"></div>
@@ -138,10 +152,11 @@
       <div class="campo"><label>Categoría *</label><input id="f_cat" list="catsList" placeholder="Ej: Buzos"><datalist id="catsList"></datalist></div>
     </div>
     <div class="fila3">
-      <div class="campo"><label>Precio ($) *</label><input id="f_precio" type="number" min="0" placeholder="24900"></div>
+      <div class="campo"><label>Precio ($) *</label><input id="f_precio" type="number" min="0" step="1" inputmode="numeric" placeholder="24900" oninput="actualizarVistaPrecio()"></div>
       <div class="campo"><label>Stock *</label><input id="f_stock" type="number" min="0" placeholder="5"></div>
       <div class="campo"><label>Talle</label><input id="f_talle" placeholder="Ej: 12/36 M"></div>
     </div>
+    <div class="precio-preview" id="vistaPrecio" role="status" aria-live="polite">Ingresá un precio base neto para ver el importe final.</div>
     <div class="campo"><label>Descripción</label><textarea id="f_desc" placeholder="Descripción corta del producto…"></textarea></div>
     <div class="campo">
       <label>Foto</label>
@@ -172,7 +187,9 @@ const API_BASE = (localStorage.getItem("adminApi") || "https://backend-omega-smo
 let PRODUCTOS = [];
 let ORIGINAL = [];
 let TOKEN = localStorage.getItem("adminToken") || "";
+let catalogoSha = "";
 let categoriaFiltro = "";
+let pendienteFiltro = "";
 let fotoNueva = null;   // {filename, dataBase64} pendiente de subir
 let fotoSubida = null;  // path final asignado
 
@@ -202,9 +219,11 @@ async function login() {
 }
 
 async function recargar() {
+  if (hayCambios() && !confirm("Hay cambios sin publicar. ¿Descartarlos y cargar la versión de GitHub?")) return;
   try {
     const r = await api("/load");
     PRODUCTOS = r.productos || [];
+    catalogoSha = r.sha || "";
     ORIGINAL = JSON.parse(JSON.stringify(PRODUCTOS));
     renderCats();
     render();
@@ -223,14 +242,37 @@ function renderCats() {
   $("catsList").innerHTML = cats.map(c => `<option value="${c}">`).join("");
 }
 
+function sinPrecio(p) {
+  const valor = p.precio;
+  return valor == null || valor === "" || String(valor).trim().toLowerCase() === "consultar" || !Number.isFinite(Number(valor)) || Number(valor) <= 0;
+}
+function sinTalle(p) {
+  return (!p.talle || /consultar talle/i.test(p.talle)) && (!Array.isArray(p.talles) || !p.talles.length || p.talles.some(t => /consultar talle/i.test(t)));
+}
+function sinStock(p) { return !(Number(p.stock) > 0); }
+function filtrarPendientes(tipo) {
+  pendienteFiltro = pendienteFiltro === tipo ? "" : tipo;
+  categoriaFiltro = "";
+  $("busqueda").value = "";
+  renderCats(); render();
+}
 function render() {
+  const cantidadPrecio = PRODUCTOS.filter(sinPrecio).length;
+  $("headerPendientes").textContent = `Sin precio (${cantidadPrecio})`;
+  for (const [tipo, id, nombre, criterio] of [["precio","pendientesPrecio","Sin precio",sinPrecio],["talle","pendientesTalle","Sin talle",sinTalle],["stock","pendientesStock","Sin stock",sinStock]]) {
+    const el = $(id);
+    el.textContent = `${nombre} (${PRODUCTOS.filter(criterio).length})`;
+    el.classList.toggle("on", pendienteFiltro === tipo);
+    el.setAttribute("aria-pressed", String(pendienteFiltro === tipo));
+  }
   const q = $("busqueda").value.toLowerCase();
   const lista = PRODUCTOS.filter(p =>
     (!categoriaFiltro || p.cat === categoriaFiltro) &&
-    (!q || (p.nombre + " " + p.cat + " " + (p.talle || "")).toLowerCase().includes(q))
+    (!pendienteFiltro || (pendienteFiltro === "precio" ? sinPrecio(p) : pendienteFiltro === "talle" ? sinTalle(p) : sinStock(p))) &&
+    (!q || (p.id + " " + p.nombre + " " + p.cat + " " + (p.talle || "") + " " + (p.talles || []).join(" ")).toLowerCase().includes(q))
   );
   $("stats").textContent = `${lista.length} de ${PRODUCTOS.length} productos · cambios: ${hayCambios() ? "SÍ" : "no"} · fotos nuevas: ${fotoNueva ? 1 : 0}`;
-  $("grid").innerHTML = lista.map(p => card(p)).join("");
+  $("grid").innerHTML = lista.length ? lista.map(p => card(p)).join("") : '<p role="status">No hay productos en este filtro.</p>';
   $("estado").textContent = hayCambios() ? "⚠️ Hay cambios sin guardar" : "Sin cambios";
 }
 
@@ -240,7 +282,7 @@ function card(p) {
   return `<div class="card">
     <div class="foto">${foto ? `<img src="${foto}" style="width:100%;height:100%;object-fit:cover;border-radius:10px" onerror="this.outerHTML='📦'">` : "📦"}</div>
     <div class="nombre">${p.nombre} <span style="font-weight:400;color:#aaa;font-size:.7rem">${p.id}</span></div>
-    <div class="meta"><span>${p.cat}${p.talle ? " · " + p.talle : ""}</span><span class="precio">${fmt(p.precio)}</span></div>
+    <div class="meta"><span>${p.cat}${p.talle ? " · " + p.talle : ""}</span><span class="precio">${sinPrecio(p) ? "Consultar" : fmt(p.precio)}</span></div>
     <div class="meta"><span class="badge ${agotado ? "badge-agotado" : "badge-stock"}">${agotado ? "AGOTADO" : "stock: " + p.stock}</span></div>
     <div class="stock">Stock: <input type="number" min="0" value="${p.stock}" onchange="cambiarStock('${p.id}', this.value)">
       <button class="btn btn-claro" style="padding:5px 8px" onclick="cambiarStock('${p.id}', ${p.stock} - 1)">−1</button>
@@ -255,6 +297,13 @@ function card(p) {
 }
 
 function fmt(n) { return "$" + Number(n || 0).toLocaleString("es-AR"); }
+function actualizarVistaPrecio() {
+  const valor = $("f_precio").value.trim();
+  const base = Number(valor);
+  $("vistaPrecio").textContent = valor !== "" && Number.isInteger(base) && base > 0
+    ? `Base neto ${fmt(base)} · Lista ${fmt(Math.ceil(base * 1.254751 / 100) * 100)} · Transferencia (−20%) ${fmt(Math.round(Math.ceil(base * 1.254751 / 100) * 100 * .8))} · 3 cuotas sin interés de ${fmt(Math.round(Math.ceil(base * 1.254751 / 100) * 100 / 3))}`
+    : "Ingresá un precio base neto mayor a cero para ver lista, transferencia y cuotas.";
+}
 
 // ====== CUPONES ======
 const API_CUPONES = API_BASE.replace(/\/admin\/?$/, "") + "/cupones";
@@ -357,7 +406,7 @@ function cambiarStock(id, v) { const p = PRODUCTOS.find(x => x.id === id); if (!
 function nuevoProducto() {
   fotoNueva = null; fotoSubida = null;
   ["f_id", "f_nombre", "f_cat", "f_talle", "f_desc", "f_img"].forEach(i => $(i).value = "");
-  $("f_precio").value = ""; $("f_stock").value = "1";
+  $("f_precio").value = ""; $("f_stock").value = "1"; actualizarVistaPrecio();
   $("modalTitulo").textContent = "Nuevo producto";
   $("btnEliminar").style.display = "none";
   $("avisoVariantes").style.display = "none";
@@ -372,7 +421,7 @@ function editarProducto(id) {
   $("f_id").value = p.id;
   $("f_nombre").value = p.nombre || "";
   $("f_cat").value = p.cat || "";
-  $("f_precio").value = p.precio ?? "";
+  $("f_precio").value = p.precio ?? ""; actualizarVistaPrecio();
   $("f_stock").value = p.stock ?? 0;
   $("f_talle").value = p.talle || (p.talles ? p.talles.join(", ") : "");
   $("f_desc").value = p.desc || "";
@@ -420,7 +469,9 @@ function guardarProducto() {
   const existente = PRODUCTOS.find(x => x.id === id);
   const obj = existente ? JSON.parse(JSON.stringify(existente)) : { id };
   obj.nombre = nombre; obj.cat = cat;
-  obj.precio = parseInt($("f_precio").value) || 0;
+  const precioRaw = $("f_precio").value.trim();
+  if (precioRaw !== "" && (!Number.isSafeInteger(Number(precioRaw)) || Number(precioRaw) < 0)) { toast("Ingresá un precio base válido, entero y no negativo"); return; }
+  obj.precio = precioRaw === "" ? 0 : Number(precioRaw);
   obj.stock = Math.max(0, parseInt($("f_stock").value) || 0);
   const talle = $("f_talle").value.trim();
   if (talle) obj.talle = talle; else delete obj.talle;
@@ -456,10 +507,11 @@ async function guardar() {
     const r = await api("/save", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: TOKEN, productos: PRODUCTOS, fotos: fotoNueva ? [fotoNueva] : [] })
+      body: JSON.stringify({ token: TOKEN, baseSha: catalogoSha, productos: PRODUCTOS, fotos: fotoNueva ? [fotoNueva] : [] })
     });
     if (r.ok) {
       ORIGINAL = JSON.parse(JSON.stringify(PRODUCTOS));
+      catalogoSha = r.sha || catalogoSha;
       fotoNueva = null;
       render();
       toast("✅ Publicado. La web se actualiza en ~1 min");

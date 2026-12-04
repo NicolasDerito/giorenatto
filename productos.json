@@ -620,15 +620,15 @@
   "talles": [
    "6-9 meses",
    "14 meses",
-   "35 meses"
+   "36 meses"
   ],
   "img": "assets/products/conjunto-flowers-rosa.webp",
   "stockVar": {
    "|6-9 meses": 0,
    "|14 meses": 0,
-   "|35 meses": 0
+   "|36 meses": 0
   },
-  "talle": "6-9 meses, 14 meses, 35 meses"
+  "talle": "6-9 meses, 14 meses, 36 meses"
  },
  {
   "id": "GIO-0085",
@@ -929,7 +929,8 @@
   "precio": 9999,
   "stock": 2,
   "desc": "Pack x3 de medias color naranja para nena. Suaves y cómodas.",
-  "img": "assets/products/medias-naranja-pack3.webp"
+  "img": "assets/products/medias-naranja-pack3.webp",
+  "talle": "Único"
  },
  {
   "id": "GIO-0018",
@@ -953,10 +954,14 @@
    }
   ],
   "stockVar": {
-   "Celeste|": 1,
-   "Rosa|": 0,
-   "Blanco|": 1
-  }
+   "Celeste|Único": 1,
+   "Rosa|Único": 0,
+   "Blanco|Único": 1
+  },
+  "talles": [
+   "Único"
+  ],
+  "talle": "Único"
  },
  {
   "id": "GIO-0031",
@@ -1635,7 +1640,7 @@
  {
   "id": "GIO-0136",
   "nombre": "Set de Alimentación Koala",
-  "cat": "Juguetes",
+  "cat": "Accesorios",
   "precio": 24000,
   "stock": 2,
   "desc": "Set de alimentación con diseño de koala.",
@@ -1648,7 +1653,7 @@
  {
   "id": "GIO-0137",
   "nombre": "Set de Alimentación Osos",
-  "cat": "Juguetes",
+  "cat": "Accesorios",
   "precio": 24000,
   "stock": 2,
   "desc": "Set de alimentación con diseño de osos.",
@@ -1661,7 +1666,7 @@
  {
   "id": "GIO-0138",
   "nombre": "Toallón Unisex",
-  "cat": "Juguetes",
+  "cat": "Accesorios",
   "precio": 22000,
   "stock": 3,
   "desc": "Toallón unisex. Disponible en gris y beige.",
@@ -3480,11 +3485,11 @@
  },
  {
   "id": "GIO-0217",
-  "nombre": "Conjunto dinos gris Dino Saur Club",
+  "nombre": "Conjunto dinos gris Dinosaur Club",
   "cat": "Conjuntos",
   "precio": 20500,
   "stock": 2,
-  "desc": "Conjunto dinos gris Dino Saur Club.",
+  "desc": "Conjunto dinos gris Dinosaur Club.",
   "talles": [
    "6-9 meses",
    "9-12 meses"
@@ -3498,11 +3503,11 @@
  },
  {
   "id": "GIO-0218",
-  "nombre": "Conjunto Awe Some Dude marrón",
+  "nombre": "Conjunto Awesome Dude marrón",
   "cat": "Conjuntos",
   "precio": 22500,
   "stock": 1,
-  "desc": "Conjunto Awe Some Dude marrón.",
+  "desc": "Conjunto Awesome Dude marrón.",
   "talles": [
    "9-12 meses"
   ],
@@ -3514,11 +3519,11 @@
  },
  {
   "id": "GIO-0219",
-  "nombre": "Conjunto Awe Some Dude celeste",
+  "nombre": "Conjunto Awesome Dude celeste",
   "cat": "Conjuntos",
   "precio": 22500,
   "stock": 1,
-  "desc": "Conjunto Awe Some Dude celeste.",
+  "desc": "Conjunto Awesome Dude celeste.",
   "talles": [
    "9-12 meses"
   ],
@@ -3530,11 +3535,11 @@
  },
  {
   "id": "GIO-0220",
-  "nombre": "Conjunto Awe Some Dude verde",
+  "nombre": "Conjunto Awesome Dude verde",
   "cat": "Conjuntos",
   "precio": 22500,
   "stock": 1,
-  "desc": "Conjunto Awe Some Dude verde.",
+  "desc": "Conjunto Awesome Dude verde.",
   "talles": [
    "9-12 meses"
   ],

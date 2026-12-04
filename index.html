@@ -478,7 +478,8 @@ body.bloqueo-scroll{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .datos input:focus,.datos select:focus{outline:none;border-color:var(--oso);box-shadow:0 0 0 3px rgba(139,106,86,.18)}
 .datos input.err,.datos select.err{border-color:#e5484d;background:#fff5f5}
 .datos input.err:focus,.datos select.err:focus{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.12)}
-.entrega{display:flex;gap:8px;margin-bottom:10px}
+.entrega{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:760px){.entrega{grid-template-columns:1fr}}
 .entrega-ayuda,.datos-ayuda{font-size:.78rem;line-height:1.45;color:var(--tinta-3);margin:0 0 11px}
 .datos-ayuda{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--linea)}
 .entrega button{flex:1;border:1.5px solid var(--linea);background:var(--sup);border-radius:var(--r-xs);padding:9px;font-family:var(--texto);font-weight:700;font-size:.85rem;color:var(--tinta-2);cursor:pointer;transition:all .15s}
@@ -690,6 +691,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .ios-press,.card,.paso .ico,.item .ico,.chip,.pill,.wa-float,.cinta-pista{transition:none!important;animation:none!important}
   .card{transform:none!important}
 }
+
+/* Precios y selección: lectura clara en pantallas pequeñas */
+.price-stack{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card .price-stack .precio{font-size:clamp(1.13rem,3vw,1.5rem);line-height:1.15}
+.price-badge{font-size:.68rem;font-weight:800;color:var(--salvia-deep)}
+.price-quota{font-size:.75rem;font-weight:750;color:var(--tinta);line-height:1.25}
+.price-list{font-size:.7rem;color:var(--tinta-3)}
+.modal-price small{display:block;font:800 .78rem var(--texto);color:var(--salvia-deep)}
+.modal-price span{display:block;font:700 .85rem var(--texto);color:var(--tinta-2);margin-top:4px}
+.talle-note{display:block;color:var(--tinta-3);margin:4px 0 8px}
+.transfer-row{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--salvia-deep);font-weight:800;margin:6px 0}
+.cross-sell{font-size:.8rem;margin:7px 0}
+.cross-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--linea)}
+.cross-item button{flex-shrink:0;background:var(--salvia-soft);border:1px solid var(--salvia);border-radius:8px;padding:7px;font-weight:800;cursor:pointer}
+.quick-search{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700}
+.quick-search input,#filtroEdad{min-width:0;max-width:220px;border:1px solid var(--linea);border-radius:8px;padding:9px;background:var(--sup);font:inherit}
+.boxes-tab,.resenas{margin:20px auto;padding:20px;background:var(--papel-2);border:1px solid var(--linea);border-radius:16px}
+.boxes-tab h3,.resenas h2{font-size:1.4rem}
+.boxes-tab p,.resenas p{font-size:.85rem;color:var(--tinta-2);margin-top:5px}
+.resenas-grid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.resena{border:1px solid var(--linea);border-radius:12px;padding:16px;background:var(--sup)}
+.resena blockquote{margin:8px 0;font-style:italic}
+@media(max-width:760px){.quick-search{flex:1 1 100%}.quick-search input{flex:1;max-width:none}.checkout-payment-actions .checkout{margin-top:8px;font-size:.85rem}.drawer-foot.checkout-payment .cross-sell{max-height:80px;overflow:auto}}
+
+.pay-choice{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.pay-choice label{display:flex;align-items:center;gap:4px;cursor:pointer}
+@media(max-width:760px){.drawer-foot:not(.checkout-payment) .pay-choice,.drawer-foot:not(.checkout-payment) .cross-sell,.drawer-foot:not(.checkout-payment) .transfer-row,.drawer-foot:not(.checkout-payment) .pago-nota{display:none!important}}
 </style>
 <style id="mejoras-20260924">
 .modal-acciones{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
@@ -748,7 +776,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <!-- ══ barra superior ══ -->
 <div class="topbar">
   <div class="envoltura">
-    <span>🚚 <b>Envío GRATIS</b> desde $49.000</span>
+    <span>🚚 <b>Envío GRATIS en CABA y GBA (y $10.000 OFF en el resto del país)</b> desde $60.000 por transferencia o $75.000 en 3 cuotas</span>
     <i class="tb-sep" aria-hidden="true">·</i>
     <span>📍 Retiro sin cargo en <b>Outlet Quilmes, Av. Hipólito Yrigoyen 85, local J5</b>, Quilmes</span>
     <i class="tb-sep" aria-hidden="true">·</i>
@@ -760,8 +788,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 <!-- ══ encabezado ══ -->
 <div class="gio5-announcement" aria-label="Novedades de Giorenatto">
-  <div class="gio5-ticker" aria-hidden="true"><div class="gio5-ticker-track"><div class="gio5-ticker-group"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local J5</span><span>Consultas por WhatsApp</span></div><div class="gio5-ticker-group"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local J5</span><span>Consultas por WhatsApp</span></div></div></div>
-  <ul class="gio5-sr-only"><li>Ropita para sus primeros momentos</li><li>Envíos a todo el país</li><li>Retiro en Outlet de Quilmes, Local J5</li><li>Consultas por WhatsApp</li></ul>
+  <div class="gio5-ticker" aria-hidden="true"><div class="gio5-ticker-track"><div class="gio5-ticker-group"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local J5</span><span>20% OFF por transferencia · 3 cuotas sin interés</span></div><div class="gio5-ticker-group" aria-hidden="true"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local J5</span><span>20% OFF por transferencia · 3 cuotas sin interés</span></div></div></div>
+  <ul class="gio5-sr-only"><li>Ropita para sus primeros momentos</li><li>Envíos a todo el país</li><li>Retiro en Outlet de Quilmes, Local J5</li><li>20% OFF por transferencia · 3 cuotas sin interés</li></ul>
 </div>
 <header id="header" class="encabezado gio5-header">
   <div class="gio5-header-main gio5-wrap">
@@ -778,7 +806,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <main id="arriba">
 <!-- ══ hero ══ -->
 <section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BABY BOUTIQUE</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa de bebé y primera infancia para Navidad, Reyes y los días de calor. Elegí el talle, armá tu regalo y consultanos si necesitás una mano.</p><a href="#catalogo" class="gio5-primary">Ver ropa para regalar <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
-  <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>Consultá medios disponibles</small></div></article>
+  <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>20% OFF por transferencia · 3 cuotas sin interés</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h16v15H4zM20 14h5l4 5v5h-9M8 24a3 3 0 1 0 6 0m9 0a3 3 0 1 0 6 0"/></svg></span><div><strong>Envíos a todo el país</strong><small>Opciones según tu destino</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v14H5zM4 14l3-9h18l3 9M12 28V19h8v9"/></svg></span><div><strong>Retiro en Quilmes</strong><small>Outlet · Local J5</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 8v8c0 6-4 10-11 13C9 26 5 22 5 16V8zM11 16l4 4 7-8"/></svg></span><div><strong>Comprá con confianza</strong><small>Te ayudamos en cada paso</small></div></article>
@@ -808,7 +836,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <div class="catbar">
   <div class="envoltura catbar-inner" id="catbar" role="group" aria-label="Filtrar por categoría"></div>
 </div>
-<section class="catalogo" id="catalogo"><div class="cabecera"><p class="rotulo">Navidad · Reyes · verano</p><h2>Para sus primeras fiestas y todo el verano</h2><p>Bodies, conjuntos, enteritos, vestidos y accesorios para elegir según su edad y su estilo.</p></div><div id="grupos"></div></section>
+<section class="catalogo" id="catalogo"><div class="cabecera"><p class="rotulo">Navidad · Reyes · verano</p><h2>Para sus primeras fiestas y todo el verano</h2><p>Bodies, conjuntos, enteritos, vestidos y accesorios para elegir según su edad y su estilo.</p></div><div class="boxes-tab"><h3>Boxes de Regalo / Ajuar</h3><p>Podés combinar prendas del catálogo para armar un regalo. Consultanos por WhatsApp si necesitás ayuda con los talles.</p></div><div id="grupos"></div></section>
 
 <!-- ══ cómo comprar ══ -->
 <section class="pasos-tira bloque" id="como">
@@ -817,24 +845,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
       <p class="rotulo">Cómo comprar</p>
       <h2>Cuatro pasos y <em>listo</em></h2>
       <div class="raya"></div>
-      <p>Elegí las prendas y pagá desde el carrito con Mercado Pago. Si tenés dudas o preferís coordinar el pedido, consultanos por WhatsApp.</p>
+      <p>Elegí las prendas y el medio de pago: online con Mercado Pago al precio de lista, o por transferencia con 20% OFF enviando tu pedido por WhatsApp.</p>
     </div>
     <div class="pasos">
       <article class="paso"><p class="num">01</p><div class="ico">🛍️</div><h4>Elegís y sumás</h4><p>Armás el pedido con talle y color desde el catálogo.</p></article>
       <article class="paso"><p class="num">02</p><div class="ico">📝</div><h4>Completás tus datos</h4><p>Elegís envío o retiro en Quilmes antes de pagar.</p></article>
-      <article class="paso"><p class="num">03</p><div class="ico">💳</div><h4>Elegís cómo pagar</h4><p>Pagá en el carrito con Mercado Pago o consultanos por WhatsApp para coordinar.</p></article>
+      <article class="paso"><p class="num">03</p><div class="ico">💳</div><h4>Elegís cómo pagar</h4><p>Pagá online con Mercado Pago al precio de lista o enviá el pedido por WhatsApp para coordinar la transferencia con 20% OFF.</p></article>
       <article class="paso"><p class="num">04</p><div class="ico">📦</div><h4>Recibís o retirás</h4><p>Envío a todo el país por correo, o retiro sin cargo en el local.</p></article>
     </div>
     <div class="faq">
-      <details><summary>¿Hacen envíos a todo el país?</summary><p>Sí 🚚 Hacemos envíos a todo el país por correo. Coordinamos el envío por WhatsApp cuando confirmás tu pedido, y te pasamos el costo exacto según tu código postal.</p></details>
+      <details><summary>¿Hacen envíos a todo el país?</summary><p>Sí 🚚 Hacemos envíos a todo el país por correo. El costo se calcula según provincia y código postal; desde $75.000 de lista, el envío es gratis. Si no se puede cotizar, te lo confirmamos antes de cobrar.</p></details>
       <details><summary>¿Puedo retirar en el local?</summary><p>¡Claro! Podés retirar sin cargo en Outlet Quilmes, Av. Hipólito Yrigoyen 85, local J5, Quilmes. Te avisamos apenas esté listo tu pedido.</p></details>
-      <details><summary>¿Qué medios de pago aceptan?</summary><p>Podés pagar desde el carrito con Mercado Pago. Si preferís consultar por transferencia o coordinar el pedido, escribinos por WhatsApp. No se realiza ningún cobro hasta que elijas pagar.</p></details>
+      <details><summary>¿Qué medios de pago aceptan?</summary><p>Podés pagar online con Mercado Pago al precio de lista o enviar el pedido por WhatsApp para coordinar la transferencia con 20% OFF. Abrir WhatsApp no efectúa un pago.</p></details>
       <details id="politica-cambios"><summary>¿Puedo cambiar una prenda si el talle no le queda?</summary><p>¡Sí! Aceptamos cambios por talle o modelo dentro de los 15 días, con el producto sin usar y con su etiqueta. El cambio se coordina por WhatsApp — <a href="https://wa.me/5491162705378?text=%C2%A1Hola%20Giorenatto!%20Quiero%20consultar%20por%20un%20cambio" target="_blank" rel="noopener">escribinos</a>.</p></details>
       <details><summary>¿Cómo elijo el talle correcto?</summary><p>Mirá la <b>Guía de talles</b> tocando el botón redondo "TALLES" abajo a la derecha: ahí está la tabla por edad y medidas. Si tenés dudas, consultanos por WhatsApp y te ayudamos.</p></details>
       <details><summary>¿La ropa es apta para recién nacidos?</summary><p>Sí 🧸 Trabajamos con algodón suave e hipoalergénico, pensado para piel sensible de bebés. Muchas prendas tienen estampas no tóxicas y costuras cómodas.</p></details>
     </div>
   </div>
 </section>
+<section class="resenas envoltura" aria-labelledby="resenasTitle"><h2 id="resenasTitle">Reseñas de clientes</h2><p>Este espacio queda preparado para opiniones reales verificadas. Todavía no hay reseñas cargadas.</p><div class="resenas-grid" data-slots="4" hidden>
+  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
+  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
+  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
+  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
+</div></section>
 </main>
 
 <!-- ══ footer ══ -->
@@ -888,7 +922,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <button class="carrito-float" onclick="abrirCarrito()" title="Ver tu carrito" aria-label="Abrir tu carrito" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.6h2.3l2.6 11.1h11l2.1-8.1H6.3"/></svg>
     <span class="cart-count" id="cartFloatCount" style="display:none">0</span>
-    <span class="cart-cupon" id="cartCuponFloat" hidden>−10%</span>
+    <span class="cart-cupon" id="cartCuponFloat" hidden>20% OFF</span>
   </button>
   <button class="talles-float" onclick="abrirTalles()" title="Guía de talles de bebé" aria-label="Abrir guía de talles de bebé">
     <span class="talles-icon"><img src="logo.webp" alt="Giorenatto - Guía de talles" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -933,48 +967,50 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   </section>
   <section class="checkout-mobile-step" data-checkout-step="2">
   <div class="datos" id="datos">
-    <h4>2 · Elegí cómo recibirlo</h4><p class="entrega-ayuda" id="entregaAyuda">Envío a domicilio: completá la dirección para calcularlo. Gratis desde $49.000.</p>
+    <h4>2 · Elegí cómo recibirlo</h4><p class="entrega-ayuda" id="entregaAyuda">Elegí la entrega y completá provincia y CP para cotizar. Desde $75.000 de lista: hasta $10.000 de bonificación.</p>
     <div class="entrega">
-      <button type="button" id="btnEnvio" class="on" onclick="elegirEntrega('envio')">🚚 Envío a domicilio</button>
-      <button type="button" id="btnRetiro" onclick="elegirEntrega('retiro')">🏠 Retiro sin cargo en Quilmes</button>
+      <button type="button" id="btnEnvio" class="on" aria-pressed="true" onclick="elegirEntrega('envio')">🚚 Envío a domicilio</button>
+      <button type="button" id="btnSucursal" aria-pressed="false" onclick="elegirEntrega('sucursal')">📦 Envío a sucursal de correo</button>
+      <button type="button" id="btnRetiro" aria-pressed="false" onclick="elegirEntrega('retiro')">🏠 Retiro sin cargo en Quilmes</button>
     </div>
     <div class="grid">
       <div class="full show" id="campoDireccion"><label for="fCalle">Calle y número</label><input id="fCalle" placeholder="Av. Siempre Viva 123" autocomplete="street-address" aria-describedby="fCalleErr"><small class="field-err" id="fCalleErr" aria-live="polite"></small></div>
       <div class="full show" id="campoCiudad"><label for="fCiudad">Ciudad</label><input id="fCiudad" placeholder="Ciudad" autocomplete="address-level2" aria-describedby="fCiudadErr"><small class="field-err" id="fCiudadErr" aria-live="polite"></small></div>
       <div class="full show" id="campoCP"><label for="fCP">Código postal</label><input id="fCP" inputmode="numeric" placeholder="1878" autocomplete="postal-code" aria-describedby="fCPErr"><small class="field-err" id="fCPErr" aria-live="polite"></small></div>
       <div class="full show" id="campoProvincia"><label for="fProvincia">Provincia</label><select id="fProvincia" autocomplete="address-level1" aria-describedby="fProvinciaErr"><option value="">Elegí tu provincia</option><option>Buenos Aires</option><option>Ciudad Autónoma de Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><small class="field-err" id="fProvinciaErr" aria-live="polite"></small></div>
-      <p class="datos-ayuda">Usamos estos datos para preparar tu pedido y coordinar la entrega. No se realiza ningún cobro hasta que elijas “Pagar ahora con Mercado Pago”.</p>
+      <p class="datos-ayuda" id="ayudaSucursal" hidden>Coordinamos la sucursal de correo más cercana a tu código postal por WhatsApp</p>
+      <p class="datos-ayuda">Usamos estos datos para preparar tu pedido y coordinar la entrega. No se realiza ningún cobro hasta que confirmes el pago en Mercado Pago o coordines la transferencia por WhatsApp.</p>
     </div>
   </div>
   </section>
   <section class="checkout-mobile-step" data-checkout-step="3">
-    <div class="checkout-step-heading">3 · Pagá con Mercado Pago</div>
+    <div class="checkout-step-heading">3 · Elegí cómo pagar</div>
     <div class="checkout-summary-mobile"><span id="checkoutItemsCount">0 prendas</span><span id="checkoutStepTotal">$0</span></div>
   </section>
   </div>
   <div class="drawer-foot">
-    <div class="trust-row" aria-label="Información de compra"><span>🚚 Envío gratis desde $49.000</span><span>📦 Envíos a todo el país</span><span>🔁 Cambios hasta 15 días</span></div>
-    <div class="gift-help"><strong>¿Es un regalo? Te ayudamos con el talle.</strong> Mirá la guía o consultanos por WhatsApp antes de comprar. Retirá sin cargo en Quilmes o consultá el envío a tu domicilio.</div>
+    <div class="trust-row" aria-label="Información de compra"><span>🚚 Gratis en CABA/GBA y hasta $10.000 OFF en el resto desde $75.000 de lista</span><span>📦 Envíos a todo el país</span><span>🔁 Cambios hasta 15 días</span></div>
+    <div class="gift-help"><strong>¿Es un regalo? Te ayudamos con el talle.</strong> Mirá la guía o consultanos por WhatsApp antes de comprar. Retirá sin cargo en Quilmes o cotizá envío a domicilio o sucursal.</div>
     <div class="cupon-row" id="cuponRow"><input id="cuponInput" type="text" placeholder="¿Tenés un cupón?" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de cupón"><button type="button" class="cupon-btn ios-press" id="cuponBtn" onclick="aplicarCupon()">Aplicar</button></div>
     <div class="cupon-aplicado" id="cuponAplicado"><b id="cuponAplicadoTxt"></b><button type="button" onclick="quitarCupon()">Quitar</button></div>
     <div class="cupon-msg" id="cuponMsg" role="status" aria-live="polite"></div>
-    <div class="ship-progress" id="shipProgress" role="status" aria-live="polite"></div>
+    <div class="pay-choice"><label><input type="radio" name="pagoChoice" value="mp" checked onchange="elegirPago('mp')"> Mercado Pago</label><label><input type="radio" name="pagoChoice" value="transfer" onchange="elegirPago('transfer')"> Transferencia</label></div><div class="ship-progress" id="shipProgress" role="status" aria-live="polite"></div><div id="crossSell" class="cross-sell"></div>
     <div class="sub-row" id="subRow" style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-3);margin-bottom:3px"><span>Subtotal</span><span id="subtotal">$0</span></div>
     <div class="sub-row" id="cuponLine" style="display:none;justify-content:space-between;font-size:.85rem;color:var(--ink-3);margin-bottom:3px"><span id="cuponLbl">Cupón</span><span id="cuponTx" style="color:var(--salvia-deep);font-weight:800"></span></div>
     <div class="sub-row" id="envioRow" style="display:none;justify-content:space-between;font-size:.85rem;color:var(--ink-3);margin-bottom:3px"><span id="envioLbl">Envío</span><span id="envioTx"></span></div>
-    <div class="total-row"><span class="lbl">Total</span><span class="val" id="total">$0</span></div>
+    <div class="total-row"><span class="lbl">Total Mercado Pago (lista)</span><span class="val" id="total">$0</span></div><div class="transfer-row">Total por transferencia (20% OFF): <strong id="totalTransfer">$0</strong></div><small class="pago-nota">El envío se suma según tu dirección; el descuento aplica solo a prendas.</small>
     <div class="drawer-status" id="drawerStatus" role="status" aria-live="polite"></div>
     <div class="checkout-ok" id="checkoutOk">
-      <b>¡Pedido enviado! 🐻</b>
-      <p>Se abrió WhatsApp con tu pedido listo. Si no se abrió, <a href="#" id="waReintento" target="_blank" rel="noopener">reenviá el pedido desde acá</a>.</p>
+      <b>Pedido preparado 🐻</b>
+      <p>Se abrió WhatsApp con tu pedido preparado. Tocá Enviar para consultarnos. Si no se abrió, <a href="#" id="waReintento" target="_blank" rel="noopener">reenviá el pedido desde acá</a>.</p>
       <a href="#catalogo" role="button" onclick="cerrarCarrito();return false">Seguir comprando →</a>
     </div>
-    <div class="checkout-title" id="pasoTitle">3 · Pagá con Mercado Pago</div>
+    <div class="checkout-title" id="pasoTitle">3 · Elegí cómo pagar</div>
 
     <div class="checkout-quicklinks" aria-label="Ayuda para comprar"><button type="button" onclick="cerrarCarrito();abrirTalles()">Guía de talles</button><a href="#politica-cambios" onclick="cerrarCarrito()">Cambios dentro de 15 días</a></div>
     <div class="checkout-mobile-nav" aria-label="Navegación de compra"><button type="button" id="checkoutBack" onclick="moverPasoCheckout(-1)">Volver</button><button type="button" class="next" id="checkoutNext" onclick="moverPasoCheckout(1)">Continuar</button></div>
     <div class="checkout-payment-actions">
-      <button class="mp-btn ios-press" id="mp-btn" onclick="pagarMercadoPago()" disabled>Pagar ahora con Mercado Pago</button>
+      <button class="mp-btn ios-press" id="mp-btn" onclick="pagarMercadoPago()" disabled>Pagar online con Mercado Pago (3 cuotas sin interés)</button><button class="checkout ios-press" id="transfer-btn" onclick="finalizar()" disabled>Pagar por transferencia (20% OFF) por WhatsApp</button>
     </div>
   </div>
 </aside>
@@ -1612,15 +1648,15 @@ const PRODUCTOS = [
     "talles": [
       "6-9 meses",
       "14 meses",
-      "35 meses"
+      "36 meses"
     ],
     "img": "assets/products/conjunto-flowers-rosa.webp",
     "stockVar": {
       "|6-9 meses": 0,
       "|14 meses": 0,
-      "|35 meses": 0
+      "|36 meses": 0
     },
-    "talle": "6-9 meses, 14 meses, 35 meses"
+    "talle": "6-9 meses, 14 meses, 36 meses"
   },
   {
     "id": "GIO-0085",
@@ -1921,7 +1957,8 @@ const PRODUCTOS = [
     "precio": 9999,
     "stock": 2,
     "desc": "Pack x3 de medias color naranja para nena. Suaves y cómodas.",
-    "img": "assets/products/medias-naranja-pack3.webp"
+    "img": "assets/products/medias-naranja-pack3.webp",
+    "talle": "Único"
   },
   {
     "id": "GIO-0018",
@@ -1945,10 +1982,14 @@ const PRODUCTOS = [
       }
     ],
     "stockVar": {
-      "Celeste|": 1,
-      "Rosa|": 0,
-      "Blanco|": 1
-    }
+      "Celeste|Único": 1,
+      "Rosa|Único": 0,
+      "Blanco|Único": 1
+    },
+    "talles": [
+      "Único"
+    ],
+    "talle": "Único"
   },
   {
     "id": "GIO-0031",
@@ -2627,7 +2668,7 @@ const PRODUCTOS = [
   {
     "id": "GIO-0136",
     "nombre": "Set de Alimentación Koala",
-    "cat": "Juguetes",
+    "cat": "Accesorios",
     "precio": 24000,
     "stock": 2,
     "desc": "Set de alimentación con diseño de koala.",
@@ -2640,7 +2681,7 @@ const PRODUCTOS = [
   {
     "id": "GIO-0137",
     "nombre": "Set de Alimentación Osos",
-    "cat": "Juguetes",
+    "cat": "Accesorios",
     "precio": 24000,
     "stock": 2,
     "desc": "Set de alimentación con diseño de osos.",
@@ -2653,7 +2694,7 @@ const PRODUCTOS = [
   {
     "id": "GIO-0138",
     "nombre": "Toallón Unisex",
-    "cat": "Juguetes",
+    "cat": "Accesorios",
     "precio": 22000,
     "stock": 3,
     "desc": "Toallón unisex. Disponible en gris y beige.",
@@ -4472,11 +4513,11 @@ const PRODUCTOS = [
   },
   {
     "id": "GIO-0217",
-    "nombre": "Conjunto dinos gris Dino Saur Club",
+    "nombre": "Conjunto dinos gris Dinosaur Club",
     "cat": "Conjuntos",
     "precio": 20500,
     "stock": 2,
-    "desc": "Conjunto dinos gris Dino Saur Club.",
+    "desc": "Conjunto dinos gris Dinosaur Club.",
     "talles": [
       "6-9 meses",
       "9-12 meses"
@@ -4490,11 +4531,11 @@ const PRODUCTOS = [
   },
   {
     "id": "GIO-0218",
-    "nombre": "Conjunto Awe Some Dude marrón",
+    "nombre": "Conjunto Awesome Dude marrón",
     "cat": "Conjuntos",
     "precio": 22500,
     "stock": 1,
-    "desc": "Conjunto Awe Some Dude marrón.",
+    "desc": "Conjunto Awesome Dude marrón.",
     "talles": [
       "9-12 meses"
     ],
@@ -4506,11 +4547,11 @@ const PRODUCTOS = [
   },
   {
     "id": "GIO-0219",
-    "nombre": "Conjunto Awe Some Dude celeste",
+    "nombre": "Conjunto Awesome Dude celeste",
     "cat": "Conjuntos",
     "precio": 22500,
     "stock": 1,
-    "desc": "Conjunto Awe Some Dude celeste.",
+    "desc": "Conjunto Awesome Dude celeste.",
     "talles": [
       "9-12 meses"
     ],
@@ -4522,11 +4563,11 @@ const PRODUCTOS = [
   },
   {
     "id": "GIO-0220",
-    "nombre": "Conjunto Awe Some Dude verde",
+    "nombre": "Conjunto Awesome Dude verde",
     "cat": "Conjuntos",
     "precio": 22500,
     "stock": 1,
-    "desc": "Conjunto Awe Some Dude verde.",
+    "desc": "Conjunto Awesome Dude verde.",
     "talles": [
       "9-12 meses"
     ],
@@ -4658,58 +4699,75 @@ const DESTACADOS=["GIO-0048","GIO-0049","GIO-0018","GIO-0072","GIO-0111"];
 
 const ICONOS={Ajuar:"🧶",Buzos:"🧥",Babuchas:"👖",Pantalones:"👖",Remeras:"👕",Camperas:"🧥",Vestidos:"👗",Medias:"🧦",Babitas:"🍼",Mantas:"🧣",Sets:"🎁",Enteritos:"👶",Bodies:"👕",Pijamas:"🌙",Promos:"⭐"};
 const fmt=n=>"$"+n.toLocaleString("es-AR");
+// El catálogo conserva el precio base. Nunca cobrar el importe enviado por el navegador.
+const precioLista=p=>Number(p.precio)>0?Math.ceil((Number(p.precio)*1.254751)/100)*100:0;
+const precioTransferencia=p=>Math.round(precioLista(p)*0.80);
+const precioCuota=p=>Math.round(precioLista(p)/3);
+const subtotalLista=items=>items.reduce((s,i)=>s+i.cantidad*precioLista(i.producto),0);
+const ENVIO_GRATIS_DESDE=75000;
+let metodoPago="mp"; // Solo controla el progreso, no altera la cotización del servidor.
+function elegirPago(m){metodoPago=m;actualizarShipProgress(subtotalLista(Object.values(carrito)));}
 // Escapa texto del catálogo antes de meterlo en innerHTML (evita XSS si productos.json trae algo raro)
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const carrito={};
 // Persistencia del carrito en la pestaña (sobrevive a un refresh, no a cerrar el navegador)
 function guardarCarrito(){try{sessionStorage.setItem("gio_carrito",JSON.stringify(Object.entries(carrito).map(([k,i])=>[k,i.producto.id,i.color||"",i.talle||"",i.cantidad])));}catch(e){}}
-function restaurarCarrito(){try{const d=JSON.parse(sessionStorage.getItem("gio_carrito")||"[]");d.forEach(([k,id,color,talle,n])=>{const p=PRODUCTOS.find(x=>x.id===id);if(!p)return;const st=stockCombo(p,color||null,talle||null);if(st<=0)return;carrito[k]={producto:p,color,talle,cantidad:Math.min(n,st)};});}catch(e){}restaurarCupon();}
+function restaurarCarrito(){try{const d=JSON.parse(sessionStorage.getItem("gio_carrito")||"[]");d.forEach(([k,id,color,talle,n])=>{const p=PRODUCTOS.find(x=>x.id===id);if(!p||!(Number(p.precio)>0))return;const st=stockCombo(p,color||null,talle||null);if(st<=0)return;carrito[k]={producto:p,color,talle,cantidad:Math.min(n,st)};});}catch(e){}restaurarCupon();}
 const CATS=[...new Set(PRODUCTOS.map(p=>p.cat))];
-let filtroTalle="", busqueda="";
+let filtroTalle="", busqueda="", filtroEdad="";
+const TALLE_EQ={"0":"RN","1":"0-3m","2":"3-6m","3":"6-9m","4":"9-12m","5":"12-18m","6":"18-24m","0-3":"0-3m","0-3 meses":"0-3m","3-6 meses":"3-6m","6-9 meses":"6-9m","6-9":"6-9m","9-12 meses":"9-12m","9-12M":"9-12m","9-12":"9-12m","12-18 meses":"12-18m","12-18M":"12-18m","18 meses":"18-24m","18M":"18-24m","24 meses":"24-36m","24M":"24-36m","36 meses":"24-36m","36M":"24-36m"};
+const TALLE_ORDEN=["RN","0-3m","3-6m","6-9m","9-12m","12-18m","18-24m","24-36m","Talle 4","Talle 6","Talle 8","Talle 10","Talle 12","Talle 14","Único"];
+function esNino(p){const ts=p.talles||[];return ts.some(t=>["8","10","12","14"].includes(String(t))) || (!["Bodies","Enteritos","Ajuar"].includes(p.cat)&&ts.length>1&&ts.every(t=>["4","6","8","10","12","14"].includes(String(t)))&&ts.some(t=>["4","6"].includes(String(t))));}
+function talleVisible(p,t){const v=String(t);if(v==="Único")return v;if(esNino(p)&&/^(4|6|8|10|12|14)$/.test(v))return "Talle "+v;return TALLE_EQ[v]||v;}
+function tallesDe(p){return (p.talles||[]).map(t=>talleVisible(p,t));}
 
 function slug(c){return "cat-"+c.toLowerCase().normalize("NFD").replace(/[^a-z]/g,"")}
 
 function tallesDisponibles(){
   const set=new Set();
-  PRODUCTOS.forEach(p=>(p.talles||[]).forEach(t=>set.add(String(t))));
-  return [...set].sort((a,b)=>a.localeCompare(b,"es",{numeric:true}));
+  PRODUCTOS.filter(p=>Number(p.precio)>0).forEach(p=>tallesDe(p).forEach(t=>set.add(t)));
+  return [...set].sort((a,b)=>{const x=TALLE_ORDEN.indexOf(a),y=TALLE_ORDEN.indexOf(b);return (x<0?100:x)-(y<0?100:y)||a.localeCompare(b,"es",{numeric:true});});
 }
 function renderAtajosCategorias(){
   const el=document.getElementById("atajosCategorias");if(!el)return;
   const preferidas=["Ajuar","Bodies","Pijamas","Conjuntos"];
-  const visibles=preferidas.filter(cat=>CATS.includes(cat)&&PRODUCTOS.some(p=>p.cat===cat&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))));
+  const visibles=preferidas.filter(cat=>CATS.includes(cat)&&PRODUCTOS.some(p=>p.cat===cat&&Number(p.precio)>0&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))));
   el.innerHTML=visibles.map(cat=>{
-    const cantidad=PRODUCTOS.filter(p=>p.cat===cat&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))).length;
+    const cantidad=PRODUCTOS.filter(p=>p.cat===cat&&Number(p.precio)>0&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))).length;
     return `<a class="atajo-categoria" href="#${slug(cat)}">${esc(cat)} <span class="cantidad">${cantidad}</span></a>`;
   }).join("");
   el.parentElement.hidden=!visibles.length;
 }
 function renderNav(){
-  const catsConFoto=CATS.filter(cat=>PRODUCTOS.some(p=>p.cat===cat && (p.img||(p.colores&&p.colores.length))));
+  const catsConFoto=CATS.filter(cat=>PRODUCTOS.some(p=>p.cat===cat && Number(p.precio)>0 && (p.img||(p.colores&&p.colores.length))));
   document.getElementById("catbar").innerHTML=
     `<button type="button" class="chip pill on" aria-pressed="true" onclick="scrollTo0()">Todo</button>`+
     catsConFoto.map(c=>`<button type="button" class="chip pill" aria-pressed="false" onclick="irA('${slug(c)}')">${esc(c)}</button>`).join("")+
-    `<span class="conteo">${PRODUCTOS.length} prendas</span>`+
+    `<span class="conteo">${PRODUCTOS.filter(p=>Number(p.precio)>0).length} prendas</span>`+
+    `<label class="quick-search" for="catalogSearch">Buscar <input id="catalogSearch" type="search" placeholder="Nombre, categoría o talle" oninput="onSearch()" autocomplete="off"></label>`+
+    `<select id="filtroEdad" aria-label="Filtrar por edad" onchange="onEdad()"><option value="">Todas las edades</option><option value="bebe">Bebés (0–36m)</option><option value="nino">Niños (4–14)</option></select>`+
     `<div class="talle-filter"><label for="selTalle">Talle:</label><select id="selTalle" aria-label="Filtrar por talle" onchange="onTalle()"><option value="">Por talles</option>${tallesDisponibles().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select></div>`;
 }
 function scrollTo0(){window.scrollTo({top:0,behavior:'smooth'})}
 function irA(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 function onTalle(){filtroTalle=document.getElementById("selTalle").value;renderGrupos();}
-function onSearch(){busqueda=document.getElementById("search").value.toLowerCase().trim();renderGrupos();}
+function onSearch(){busqueda=((document.activeElement?.id==="catalogSearch"?document.getElementById("catalogSearch")?.value:document.getElementById("search")?.value)||"").toLowerCase().trim();renderGrupos();}
+function onEdad(){filtroEdad=document.getElementById("filtroEdad").value;renderGrupos();}
 
 function pasaFiltro(p){
-  if(filtroTalle && !(p.talles||[]).map(String).includes(filtroTalle))return false;
-  if(busqueda && !(p.nombre.toLowerCase().includes(busqueda)||p.cat.toLowerCase().includes(busqueda)))return false;
+  if(filtroTalle && !tallesDe(p).includes(filtroTalle))return false;
+  if(filtroEdad && (filtroEdad==="nino")!==esNino(p))return false;
+  if(busqueda && !(p.nombre.toLowerCase().includes(busqueda)||p.cat.toLowerCase().includes(busqueda)||tallesDe(p).some(t=>t.toLowerCase().includes(busqueda))))return false;
   return true;
 }
 
 // Etiqueta flotante del hero: se completa con datos reales del catálogo (nunca un precio en duro)
 function etiquetaHero(){
-  const p=PRODUCTOS.find(x=>x.id===DESTACADOS[0])||PRODUCTOS[0];if(!p)return;
+  const p=PRODUCTOS.find(x=>x.id===DESTACADOS[0]&&Number(x.precio)>0)||PRODUCTOS.find(x=>Number(x.precio)>0);if(!p)return;
   const cat=document.getElementById("heroEtqCat"),nom=document.getElementById("heroEtqNom"),pre=document.getElementById("heroEtqPre");
   if(cat)cat.textContent=p.cat||"";
   if(nom)nom.textContent=p.nombre||"";
-  if(pre)pre.textContent=p.precio>0?fmt(p.precio):"";
+  if(pre)pre.textContent=p.precio>0?fmt(precioTransferencia(p)):"";
 }
 // Destacados numerados (Propuesta A): fila editorial con foto, número y precio real
 function destacadoHTML(p,i){
@@ -4723,7 +4781,7 @@ function destacadoHTML(p,i){
       <p class="cat">${esc(p.cat)}</p>
       <h3>${esc(p.nombre)}</h3>
       <p>${esc(p.desc||"")}</p>
-      <div class="fila"><span class="precio">${p.precio>0?fmt(p.precio):'Consultar'}</span>${talle?`<span class="talle">${esc(talle)}</span>`:''}${agotado?'<span class="talle">Agotado</span>':''}</div>
+      <div class="fila"><span class="precio">${p.precio>0?fmt(precioTransferencia(p)):'Consultar'}</span>${talle?`<span class="talle">${esc(talle)}</span>`:''}${agotado?'<span class="talle">Agotado</span>':''}</div>
     </div>
     <div class="foto">${fotoHtml}<span class="ver">Ver ficha →</span></div>
   </article>`;
@@ -4734,26 +4792,27 @@ function renderDestacados(){
 }
 function renderGrupos(){
   const cont=document.getElementById("grupos");
-  const hayFiltro=filtroTalle||busqueda;
+  const hayFiltro=filtroTalle||busqueda||filtroEdad;
   let html="";
   let total=0;
   CATS.forEach(cat=>{
-    // Solo productos con foto (ya tienen precio y stock); los que no tienen nada no se muestran
-    const items=PRODUCTOS.filter(p=>p.cat===cat && stockTotal(p)>0 && (p.img||(p.colores&&p.colores.length)) && pasaFiltro(p));
+    // Los productos sin precio quedan pendientes en admin y fuera de la tienda pública.
+    const items=PRODUCTOS.filter(p=>p.cat===cat && Number(p.precio)>0 && stockTotal(p)>0 && (p.img||(p.colores&&p.colores.length)) && pasaFiltro(p));
     if(items.length===0)return;
     total+=items.length;
     html+=`<div class="cat-group" id="${slug(cat)}"><div class="group-head"><h2>${esc(cat)}</h2><span class="count">${items.length}</span><div class="rule"></div></div><div class="grid">${items.map(p=>cardHTML(p)).join("")}</div></div>`;
   });
   if(total===0){html=`<div class="no-results"><span class="e">🔍</span>No encontramos prendas con ese filtro.<br>Probá con otra búsqueda o talle.</div>`;}
   cont.innerHTML=html;
+  document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display='');
 }
 function cardHTML(p,fav){
   const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id).reduce((s,i)=>s+i.cantidad,0);
   const total=stockTotal(p);const agotado=total<=0||enCarrito>=total;const stockTag=total>0?`<span class="stock-tag ${total<=2?'stock-low':'stock-ok'}">${total<=2?(total===1?'¡Última!':'Quedan '+total):'Disponible'}</span>`:`<span class="stock-tag stock-out">Agotado</span>`;
-  const talleAlt=(p.talles||[]).length?`, talles del modelo: ${p.talles.join(', ')}`:'';
+  const talleAlt=(p.talles||[]).length?`, talles del modelo: ${tallesDe(p).join(', ')}`:'';
   const img=p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
   const COLOR_HEX={rosa:'#f2b8c6',celeste:'#a8d8ea',blanco:'#f7f4ef',azul:'#8db3d9',verde:'#b5cc9e','verde oliva':'#a9a083',bordo:'#8e3b3b',gris:'#b9b4ac',crudo:'#ede3d0',beige:'#e8dcc5',amarillo:'#f4d67a',naranja:'#f2a65a',lila:'#c9b8e0',negro:'#3a3a3a'};
-  const precio=p.precio>0?`<span class="precio">${fmt(p.precio)}</span>`:`<span class="precio consult">Consultar</span>`;
+  const precio=p.precio>0?`<div class="price-stack"><span class="precio">${fmt(precioTransferencia(p))}</span><span class="price-badge">20% OFF transferencia</span><span class="price-quota">3 cuotas sin interés de ${fmt(precioCuota(p))}</span><span class="price-list">Lista: ${fmt(precioLista(p))}</span></div>`:`<span class="precio consult">Consultar</span>`;
   return `<div class="card" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Ver ficha de ${esc(p.nombre)}" onclick="abrirModal('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModal('${esc(p.id)}')}">
     <div class="glare"></div>
     <div class="thumb">${img}
@@ -4763,9 +4822,9 @@ function cardHTML(p,fav){
     <div class="body">
       <div class="name">${esc(p.nombre)}</div>
       ${p.colores&&p.colores.length>1?`<div class="card-colores">${p.colores.map(c=>{const hex=COLOR_HEX[(c.nombre||'').toLowerCase()];return `<span class="c-dot" ${hex?`style="background:${hex}"`:`style="background-image:url('${esc(c.foto)}')"`} title="${esc(c.nombre)}"></span>`;}).join("")}</div>`:""}
-      <div class="talle">${p.talles?('Talles: '+esc(p.talles.join(' · '))):(p.talle?('Talle '+esc(p.talle)):'Consultar talle')}</div>
+      <div class="talle">${p.talles?('Talles: '+esc(tallesDe(p).join(' · '))):(p.id==='GIO-0018'?'Medida: 90 × 70 cm':(p.talle?('Talle '+esc(p.talle)):'Consultar talle'))}</div>
       <div class="foot">${precio}
-        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+p.nombre):('Agregar '+p.nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?`abrirModal('${esc(p.id)}')`:`agregar('${esc(p.id)}')`}" ${agotado?'disabled':''}>+</button>
+        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+p.nombre):('Agregar '+p.nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?`abrirModal('${esc(p.id)}')`:`agregar('${esc(p.id)}')`}" ${agotado||!p.precio?'disabled':''}>+</button>
       </div>
     </div>
   </div>`;
@@ -4799,8 +4858,8 @@ function selInit(p){
   return varSel[p.id];
 }
 function abrirModal(id){
-  const p=PRODUCTOS.find(x=>x.id===id);if(!p)return;
-  gioTrack("view_item",{item_id:id,item_name:p.nombre,value:p.precio,currency:"ARS"});
+  const p=PRODUCTOS.find(x=>x.id===id&&Number(x.precio)>0);if(!p)return;
+  gioTrack("view_item",{item_id:id,item_name:p.nombre,value:precioLista(p),currency:"ARS"});
   const sel=selInit(p);
   const ci=sel.ci,ti=sel.ti;
   const colorSel=p.colores&&p.colores.length?p.colores[ci].nombre:"";
@@ -4814,10 +4873,10 @@ function abrirModal(id){
   const img=foto0?`<img class="modal-img-foto" id="modalFoto" src="${esc(foto0)}" alt="${esc(p.nombre+(colorSel?', color '+colorSel:'')+(talleSel?', talle '+talleSel:''))}" decoding="async">`:(ICONOS[p.cat]||"🧸");
   const fotosExtras=Array.isArray(p.fotos)&&p.fotos.length>1?`<div class="modal-galeria" style="display:flex;gap:8px;overflow-x:auto;margin:8px 0">${p.fotos.map((f,i)=>`<button type="button" style="padding:0;border:1px solid #ddd;border-radius:8px;background:white;cursor:pointer" aria-label="Ver foto ${i+1} de ${esc(p.nombre)}" onclick="document.getElementById('modalFoto').src=this.querySelector('img').src"><img src="${esc(f)}" alt="" style="width:60px;height:75px;object-fit:cover;border-radius:7px" loading="lazy"></button>`).join("")}</div>`:"";
   // Estado de stock explícito y por combinación elegida (disponible / últimas / agotado)
-  const donde=[colorSel,talleSel?('Talle '+talleSel):''].filter(Boolean).join(' · ');
+  const donde=[colorSel,talleSel?talleVisible(p,talleSel):''].filter(Boolean).join(' · ');
   const estado=sinStock?{cls:'stock-out',txt:'Agotado'}:(st<=2?{cls:'stock-low',txt:(st===1?'¡Última unidad!':'Quedan '+st+' unidades')}:{cls:'stock-ok',txt:'Disponible'});
   const stockTag=`<span class="stock-tag ${estado.cls}">${sinStock?'Agotado':(st<=2?(st===1?'¡Última!':'Quedan '+st):'Disponible')}</span>`;
-  const precio=p.precio>0?`<div class="modal-price">${fmt(p.precio)}</div>`:`<div class="modal-price consult">Consultar precio</div>`;
+  const precio=p.precio>0?`<div class="modal-price">${fmt(precioTransferencia(p))} <small>20% OFF transferencia</small><span>3 cuotas sin interés de ${fmt(precioCuota(p))} · Lista: ${fmt(precioLista(p))}</span></div>`:`<div class="modal-price consult">Consultar precio</div>`;
   const stockState=`<div class="stock-state ${estado.cls}" role="status">${esc(estado.txt)}${sinStock?'':(' · '+esc(donde||'sin variantes')+(st>2?(' · '+st+' unidades'):''))}</div>`;
   const stockNote=enCarrito>0?`<div class="modal-stock-note">Ya tenés ${enCarrito} de esta combinación en el carrito.</div>`:'';
   const selectorColor=p.colores&&p.colores.length>1?`<div class="var-block"><div class="var-label">Color</div><div class="modal-colores">${p.colores.map((c,i)=>{
@@ -4826,16 +4885,16 @@ function abrirModal(id){
   }).join("")}</div></div>`:"";
   const selectorTalle=p.talles&&p.talles.length>1?`<div class="var-block"><div class="var-label">Talle</div><div class="modal-talles">${p.talles.map((t,i)=>{
     const disp=!p.stockVar||p.stockVar[colorSel+"|"+t]>0;
-    return `<button class="talle-btn ios-press ${i===ti?'on':''} ${disp?'':'off'}" onclick="elegirTalle('${esc(p.id)}',${i})" ${disp?'':'disabled'}>${esc(t)}</button>`;
+    return `<button class="talle-btn ios-press ${i===ti?'on':''} ${disp?'':'off'}" onclick="elegirTalle('${esc(p.id)}',${i})" ${disp?'':'disabled'}>${esc(talleVisible(p,t))}</button>`;
   }).join("")}</div></div>`:"";
-  // Combiná con: misma categoría, con stock, del más barato al más caro (la 2da prenda es puro margen)
+  // Combiná con: misma categoría y con stock, ordenado por precio base.
   const rel=PRODUCTOS.filter(function(q){return q.id!==p.id&&q.cat===p.cat&&Number(q.precio)>0&&stockTotal(q)>0;}).sort(function(a,b){return a.precio-b.precio;}).slice(0,4);
   let relHTML="";
   if(rel.length){
-    relHTML='<div class="modal-rel"><div class="modal-rel-t">Combiná con <span>· el envío te sale lo mismo</span></div><div class="modal-rel-l">';
+    relHTML='<div class="modal-rel"><div class="modal-rel-t">Combiná con</div><div class="modal-rel-l">';
     for(const q of rel){
       const frel=(q.colores&&q.colores.length)?q.colores[0].foto:(q.img||"");
-      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img src="'+esc(frel)+'" alt="" loading="lazy" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(q.precio)+'</span></button>';
+      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img src="'+esc(frel)+'" alt="" loading="lazy" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(precioTransferencia(q))+' transferencia</span></button>';
     }
     relHTML+='</div></div>';
   }
@@ -4846,13 +4905,14 @@ function abrirModal(id){
       <div class="modal-cat">${esc(p.cat)}</div>
       <h3>${esc(p.nombre)}</h3>
       ${precio}
+      <small class="talle-note">${p.id==="GIO-0018"?"Medida: 90 × 70 cm":"Talles por modelo: consultá la guía antes de elegir."}</small>
       ${stockState}
       ${stockNote}
       ${selectorColor}
       ${selectorTalle}
-      <button class="modal-add ios-press" id="modalAdd" onclick="agregarDesdeModal('${esc(p.id)}',this)" ${(sinStock||agotado)?'disabled':''}>${sinStock?'Sin stock en ese color y talle':(agotado?'Ya tenés todo el stock en el carrito':'Agregar al carrito')}</button>
+      <button class="modal-add ios-press" id="modalAdd" onclick="agregarDesdeModal('${esc(p.id)}',this)" ${(sinStock||agotado||!p.precio)?'disabled':''}>${sinStock?'Sin stock en ese color y talle':(agotado?'Ya tenés todo el stock en el carrito':'Agregar al carrito')}</button>
       <div class="modal-meta">
-        <div class="row"><b>Detalle</b> <span>${esc(p.desc||"")}</span></div>
+        <div class="row"><b>Detalle</b> <span>${esc(p.desc||"")}</span></div><div class="row"><b>¿Es un regalo?</b> <span>Cambios por talle o modelo dentro de 15 días, con etiqueta y sin uso.</span></div>
       </div>
       <div class="modal-acciones">
         <button type="button" class="modal-sec" onclick="abrirTalles()">📏 Tabla de talles</button>
@@ -4869,7 +4929,7 @@ function abrirModal(id){
   sincronizarBloqueo();
 }
 function elegirFoto(id,idx){
-  const p=PRODUCTOS.find(x=>x.id===id);if(!p||!p.colores)return;
+  const p=PRODUCTOS.find(x=>x.id===id&&Number(x.precio)>0);if(!p||!p.colores)return;
   const s=varSel[id]||{ci:0,ti:0};
   s.ci=idx;
   if(p.stockVar&&p.colores&&p.colores.length){
@@ -4921,7 +4981,7 @@ function volarAlCarrito(){
   if(from.classList.contains("add")){from.classList.remove("done");void from.offsetWidth;from.classList.add("done");}
 }
 function agregarVar(id){
-  const p=PRODUCTOS.find(x=>x.id===id);if(!p)return false;
+  const p=PRODUCTOS.find(x=>x.id===id);if(!p||!(p.precio>0))return false;
   const s=varSel[id]||{ci:0,ti:0};
   const color=p.colores&&p.colores.length?p.colores[s.ci].nombre:"";
   const talle=p.talles&&p.talles.length?p.talles[s.ti]:"";
@@ -4933,7 +4993,7 @@ function agregarVar(id){
   carrito[key]={producto:p,color,talle,cantidad:a+1};
   volarAlCarrito();actualizar();
   toast(p.nombre+(color?(' · '+color):'')+(talle?(' · Talle '+talle):'')+" agregado ✓");
-  gioTrack("add_to_cart",{item_id:id,item_name:p.nombre,item_variant:[color,talle].filter(Boolean).join(" / "),value:p.precio,currency:"ARS"});
+  gioTrack("add_to_cart",{item_id:id,item_name:p.nombre,item_variant:[color,talle].filter(Boolean).join(" / "),value:precioLista(p),currency:"ARS"});
   return true;
 }
 // Feedback en el botón de la ficha y recién ahí se cierra el modal
@@ -4944,32 +5004,43 @@ function agregarDesdeModal(id,btn){
 }
 function cerrarModal(e){if(e&&e.target!==document.getElementById("modalOv")&&e.type==="click"&&!e.target.classList.contains("modal-close"))return;const ov=document.getElementById("modalOv");ov.classList.remove("open");ov.inert=true;sincronizarBloqueo();if(ultimoFoco&&document.contains(ultimoFoco)){ultimoFoco.focus();ultimoFoco=null;}}
 
-function agregar(id){const p=PRODUCTOS.find(x=>x.id===id);const a=carrito[id]?.cantidad||0;if(a>=p.stock){toast("No hay más stock");return;}carrito[id]={producto:p,cantidad:a+1};volarAlCarrito();actualizar();toast(p.nombre+" agregado ✓");gioTrack("add_to_cart",{item_id:id,item_name:p.nombre,value:p.precio,currency:"ARS"});}
+function agregar(id){const p=PRODUCTOS.find(x=>x.id===id);const a=carrito[id]?.cantidad||0;if(!(p.precio>0)){toast("Consultá el precio antes de agregar");return;}if(a>=p.stock){toast("No hay más stock");return;}carrito[id]={producto:p,cantidad:a+1};volarAlCarrito();actualizar();toast(p.nombre+" agregado ✓");gioTrack("add_to_cart",{item_id:id,item_name:p.nombre,value:precioLista(p),currency:"ARS"});}
 function cambiar(id,d){if(!carrito[id])return;const it=carrito[id];const st=stockCombo(it.producto,it.color||null,it.talle||null);const n=it.cantidad+d;if(n<=0)delete carrito[id];else if(n>st){toast("Llegaste al stock disponible");return;}else it.cantidad=n;actualizar();}
 // Sacar un item entero del carrito (antes solo se podía bajando con "−" hasta 0)
 function borrarItem(id){if(!carrito[id])return;const nom=carrito[id].producto.nombre;delete carrito[id];actualizar();toast(nom+" · quitado del carrito");}
 function actualizar(){
   guardarCarrito();
-  const items=Object.values(carrito);const count=items.reduce((s,i)=>s+i.cantidad,0);const subtotal=items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+  const items=Object.values(carrito);const count=items.reduce((s,i)=>s+i.cantidad,0);const subtotal=subtotalLista(items);
   const badge=document.getElementById("cartCount");const prev=parseInt(badge.textContent)||0;badge.textContent=count;badge.style.display=count>0?"flex":"none";
   const badgeF=document.getElementById("cartFloatCount");if(badgeF){badgeF.textContent=count;badgeF.style.display=count>0?"flex":"none";}
   if(count>prev){badge.classList.remove("pop");void badge.offsetWidth;badge.classList.add("pop");if(badgeF){badgeF.classList.remove("pop");void badgeF.offsetWidth;badgeF.classList.add("pop");}const cb=document.querySelector(".cart-btn");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");}
   document.getElementById("subtotal").textContent=subtotal>0?fmt(subtotal):"$0";
   sincronizarCupon(subtotal);
   const descAplicado=descuentoVigente(subtotal);
-  const totalEl=document.getElementById("total");totalEl.textContent=subtotal>0?fmt(Math.max(0,subtotal-descAplicado)+(entrega==='envio'?costoEnvio:0)):"Consultar";
-  const mpBtn=document.getElementById("mp-btn");if(mpBtn){mpBtn.disabled=count===0||subtotal===0;mpBtn.style.display=(BACKEND_URL||MP_LINK)?"":"none";}
+  const totalEl=document.getElementById("total");totalEl.textContent=subtotal>0?fmt(Math.max(0,subtotal-descAplicado)+(entrega!=='retiro'?costoEnvio:0)):"Consultar";
+  const transferTotal=document.getElementById("totalTransfer");if(transferTotal)transferTotal.textContent=fmt(Math.max(0,items.reduce((s,i)=>s+precioTransferencia(i.producto)*i.cantidad,0)-descAplicado)+(entrega!=='retiro'?costoEnvio:0));
+  const mpBtn=document.getElementById("mp-btn");if(mpBtn){mpBtn.disabled=count===0||items.some(i=>!precioLista(i.producto));mpBtn.style.display=(BACKEND_URL||MP_LINK)?"":"none";}
+  const transBtn=document.getElementById("transfer-btn");if(transBtn)transBtn.disabled=count===0||items.some(i=>!precioLista(i.producto));
+  renderCrossSell(subtotal);
   recalcularEnvio();
   actualizarPaso();
   const cont=document.getElementById("items");
   if(items.length===0){cont.innerHTML=`<div class="empty"><span class="emoji">🧺</span>Tu carrito está vacío<br>¡Sumá algo lindo!<br><button class="empty-cta ios-press" onclick="cerrarCarrito();irA('catalogo')">Ver el catálogo</button></div>`;}
-  else{cont.innerHTML=items.map(i=>{const k=i.color||i.talle?`${i.producto.id}|${i.color||''}|${i.talle||''}`:i.producto.id;const foto=(i.producto.colores&&i.producto.colores.length)?((i.color&&i.producto.colores.find(c=>c.nombre===i.color)||i.producto.colores[0]).foto):(i.producto.img||"");const ico=foto?`<img src="${esc(foto)}" alt="" loading="lazy" decoding="async">`:(ICONOS[i.producto.cat]||"🧸");return `<div class="item"><div class="ico">${ico}</div><div class="info"><div class="n">${esc(i.producto.nombre)}</div><div class="p">${[i.color?esc(i.color):'',i.talle?('Talle '+esc(i.talle)):''].filter(Boolean).join(' · ')}${(i.color||i.talle)?' · ':''}${i.producto.precio>0?fmt(i.producto.precio)+" c/u":"Consultar"}</div></div><div class="qty"><button class="ios-press" onclick="cambiar('${esc(k)}',-1)">−</button><span>${i.cantidad}</span><button class="ios-press" onclick="cambiar('${esc(k)}',1)">+</button></div><button class="del ios-press" onclick="borrarItem('${esc(k)}')" aria-label="Quitar del carrito" title="Quitar">✕</button></div>`;}).join("");}
+  else{cont.innerHTML=items.map(i=>{const k=i.color||i.talle?`${i.producto.id}|${i.color||''}|${i.talle||''}`:i.producto.id;const foto=(i.producto.colores&&i.producto.colores.length)?((i.color&&i.producto.colores.find(c=>c.nombre===i.color)||i.producto.colores[0]).foto):(i.producto.img||"");const ico=foto?`<img src="${esc(foto)}" alt="" loading="lazy" decoding="async">`:(ICONOS[i.producto.cat]||"🧸");return `<div class="item"><div class="ico">${ico}</div><div class="info"><div class="n">${esc(i.producto.nombre)}</div><div class="p">${[i.color?esc(i.color):'',i.talle?esc(talleVisible(i.producto,i.talle)):''].filter(Boolean).join(' · ')}${(i.color||i.talle)?' · ':''}${i.producto.precio>0?fmt(precioLista(i.producto))+" lista c/u":"Consultar"}</div></div><div class="qty"><button class="ios-press" onclick="cambiar('${esc(k)}',-1)">−</button><span>${i.cantidad}</span><button class="ios-press" onclick="cambiar('${esc(k)}',1)">+</button></div><button class="del ios-press" onclick="borrarItem('${esc(k)}')" aria-label="Quitar del carrito" title="Quitar">✕</button></div>`;}).join("");}
   renderDestacados();renderGrupos();
 }
+function renderCrossSell(subtotal){
+  const el=document.getElementById("crossSell");if(!el)return;
+  if(!subtotal||subtotal>=ENVIO_GRATIS_DESDE||entrega==="retiro"){el.innerHTML="";return;}
+  const picks=PRODUCTOS.filter(p=>p.precio>0&&stockTotal(p)>0&&(p.img||p.colores?.length)&&!Object.values(carrito).some(i=>i.producto.id===p.id))
+    .sort((a,b)=>precioLista(a)-precioLista(b)).slice(0,3);
+  el.innerHTML=picks.length?`<b>Para completar tu pedido</b>${picks.map(p=>`<div class="cross-item"><span>${esc(p.nombre)} · ${fmt(precioLista(p))} lista</span><button type="button" onclick="abrirDesdeCarrito('${esc(p.id)}')">+ Sumar</button></div>`).join("")}`:"";
+}
+function abrirDesdeCarrito(id){cerrarCarrito();abrirModal(id);}
 function abrirCarrito(){const d=document.getElementById("drawer");ultimoFoco=document.activeElement;if(!cupon)restaurarCupon();d.inert=false;document.getElementById("overlay").classList.add("open");d.classList.add("open");sincronizarBloqueo();const c=d.querySelector(".close");if(c)c.focus();actualizarCheckoutMovil();}
 function cerrarCarrito(){const d=document.getElementById("drawer");d.classList.remove("open");d.inert=true;document.getElementById("overlay").classList.remove("open");sincronizarBloqueo();if(ultimoFoco&&document.contains(ultimoFoco)){ultimoFoco.focus();ultimoFoco=null;}}
 let entrega='envio';
-let costoEnvio=0;let envioGratis=false;let envioZona=''; // estado del envío calculado (0 si retiro/sin calcular)
+let costoEnvio=0;let envioGratis=false;let envioZona='';let envioBonificacion=0;let envioCalculado=false; // estado del envío calculado (0 si retiro/sin calcular)
 // ---- Cupones de descuento (el % SIEMPRE lo valida el backend, nunca la web) ----
 let cupon=null; // {codigo, porcentaje, descuento, minimo}
 function cuponDescuento(subtotal){return cupon?Math.round(subtotal*cupon.porcentaje/100):0;}
@@ -5043,7 +5114,7 @@ function aplicarCuponDesdeBanner(codigo){
   lluviaDeFlores();
   try{sessionStorage.setItem("gio_cupon",codigo);}catch(e){}
   const inp=document.getElementById("cuponInput");if(inp)inp.value=codigo;
-  const subtotal=Object.values(carrito).reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+  const subtotal=subtotalLista(Object.values(carrito));
   if(subtotal>0){aplicarCupon();}
   else{toast("Cupón "+codigo+" listo: se aplica solo en el carrito ✓");}
   try{gioTrack("cupon_banner",{codigo:codigo});}catch(e){}
@@ -5055,7 +5126,7 @@ async function validarCupon(codigo,subtotal){
 async function aplicarCupon(){
   const inp=document.getElementById("cuponInput"),btn=document.getElementById("cuponBtn");
   const codigo=((inp&&inp.value)||"").trim();if(!codigo)return;
-  const subtotal=Object.values(carrito).reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+  const subtotal=subtotalLista(Object.values(carrito));
   if(subtotal<=0){cuponAviso("Primero sumá algo al carrito.","err");return;}
   if(btn)btn.disabled=true;
   try{
@@ -5080,7 +5151,7 @@ function quitarCupon(){cupon=null;guardarCupon();cuponAviso("");pintarCuponUI();
 async function restaurarCupon(){
   try{
     const c=sessionStorage.getItem("gio_cupon");if(!c)return;
-    const subtotal=Object.values(carrito).reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+    const subtotal=subtotalLista(Object.values(carrito));
     if(subtotal<=0)return;
     const d=await validarCupon(c,subtotal);
     if(d&&d.ok){cupon={codigo:d.codigo,porcentaje:d.porcentaje,descuento:d.descuento,minimo:d.minimo||0};pintarCuponUI();actualizar();}
@@ -5088,66 +5159,69 @@ async function restaurarCupon(){
   }catch(e){}
 }
 function elegirEntrega(t){
-  entrega=t;
-  const ayuda=document.getElementById("entregaAyuda");if(ayuda)ayuda.textContent=t==="retiro"?"Retiro sin cargo en el local de Quilmes.":"Envío a domicilio: completá la dirección para calcularlo. Gratis desde $49.000.";
-  document.getElementById("btnEnvio").classList.toggle("on",t==='envio');
-  document.getElementById("btnRetiro").classList.toggle("on",t==='retiro');
-  document.getElementById("campoDireccion").classList.toggle("show",t==='envio');
-  document.getElementById("campoCiudad").classList.toggle("show",t==='envio');
-  document.getElementById("campoCP").classList.toggle("show",t==='envio');
-  document.getElementById("campoProvincia").classList.toggle("show",t==='envio');
+  if(!["envio","sucursal","retiro"].includes(t))return;
+  clearTimeout(envioTimer); // evita que una cotización pendiente para otra modalidad actualice el total
+  entrega=t; costoEnvio=0;envioGratis=false;envioZona='';envioBonificacion=0;envioCalculado=false;
+  const ayuda=document.getElementById("entregaAyuda");
+  if(ayuda)ayuda.textContent=t==="retiro"?"Retiro sin cargo en el local de Quilmes.":t==="sucursal"?"Envío a sucursal: indicá ciudad, provincia y CP. Coordinamos la sucursal exacta antes de despachar.":"Envío a domicilio: completá tu dirección para cotizar.";
+  for(const [id,seleccionado] of [["btnEnvio",t==="envio"],["btnSucursal",t==="sucursal"],["btnRetiro",t==="retiro"]]){
+    const boton=document.getElementById(id);boton.classList.toggle("on",seleccionado);boton.setAttribute("aria-pressed",String(seleccionado));
+  }
+  for(const id of ["campoDireccion","campoCiudad","campoCP","campoProvincia"])
+    document.getElementById(id).classList.toggle("show",id==="campoDireccion"?t==="envio":t!=="retiro");
+  document.getElementById("ayudaSucursal").hidden=t!=="sucursal";
   IDS_DATOS.forEach(limpiarErrorCampo);
-  aviso("");
-  actualizarPaso();
-  recalcularEnvio();
+  aviso("");actualizarPaso();renderCrossSell(subtotalLista(Object.values(carrito)));
+  pintarTotal(subtotalLista(Object.values(carrito)));recalcularEnvio();
 }
 let envioTimer=null;
 // Umbral de envío gratis; mantener igual al cálculo del backend al publicar
-const ENVIO_GRATIS_DESDE=49000;
+// Umbral compartido con backend: 75.000 sobre precios de lista.
 function recalcularEnvio(){
   clearTimeout(envioTimer);
   envioTimer=setTimeout(async()=>{
     const fila=document.getElementById("envioRow");const tx=document.getElementById("envioTx");
-    const items=Object.values(carrito);const subtotal=items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+    const items=Object.values(carrito);const subtotal=subtotalLista(items);
     actualizarShipProgress(subtotal);
-    if(entrega!=='envio'||subtotal<=0){costoEnvio=0;envioGratis=false;envioZona='';if(fila)fila.style.display='none';pintarTotal(subtotal);return;}
+    if(entrega==='retiro'||subtotal<=0){costoEnvio=0;envioGratis=false;envioZona='';envioBonificacion=0;envioCalculado=false;if(fila)fila.style.display='none';pintarTotal(subtotal);return;}
     const provincia=(document.getElementById("fProvincia").value||'').trim();
     const cp=(document.getElementById("fCP").value||'').trim();
-    if(!provincia||!cp){costoEnvio=0;envioGratis=false;envioZona='';if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='Completá provincia y CP';}pintarTotal(subtotal);return;}
+    if(!provincia||!cp){costoEnvio=0;envioGratis=false;envioZona='';envioBonificacion=0;envioCalculado=false;if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='Completá provincia y CP';}pintarTotal(subtotal);return;}
+    envioCalculado=false;envioBonificacion=0;
     if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='Calculando…';}
+    const modalidadActual=entrega, provinciaActual=provincia, cpActual=cp, subtotalActual=subtotal;
     try{
-      const r=await fetch(BACKEND_URL+"/api/envio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provincia,cp,subtotal})});
+      const r=await fetch(BACKEND_URL+"/api/envio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provincia,cp,subtotal,modalidad:entrega==='sucursal'?'sucursal':'domicilio'})});
       const d=await r.json();
-      if(d&&d.ok){costoEnvio=d.costo||0;envioGratis=!!d.gratis;envioZona=d.zonaLabel||'';
-        if(fila){fila.style.display='flex';tx.textContent=envioGratis?('GRATIS 🎉 · '+envioZona):fmt(costoEnvio)+' · '+envioZona;tx.style.color=envioGratis?'#2e7d32':'';}
-      }else{costoEnvio=0;if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='A confirmar por WhatsApp';}}
-    }catch(e){costoEnvio=0;if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='A confirmar por WhatsApp';}}
+      if(entrega!==modalidadActual||document.getElementById("fProvincia").value.trim()!==provinciaActual||document.getElementById("fCP").value.trim()!==cpActual||subtotalLista(Object.values(carrito))!==subtotalActual)return;
+      if(d&&d.ok){costoEnvio=d.costo||0;envioGratis=!!d.gratis;envioZona=d.zonaLabel||'';envioBonificacion=d.bonificacion||0;envioCalculado=true;
+        if(fila){fila.style.display='flex';tx.textContent=envioGratis?('GRATIS 🎉 · '+envioZona):(envioBonificacion?('Envío bonificado (−'+fmt(envioBonificacion)+'): '+fmt(costoEnvio)):fmt(costoEnvio))+' · '+envioZona;tx.style.color=envioGratis?'#2e7d32':'';}
+      }else{costoEnvio=0;envioBonificacion=0;envioCalculado=false;if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='A confirmar por WhatsApp';}}
+    }catch(e){if(entrega!==modalidadActual)return;costoEnvio=0;envioBonificacion=0;envioCalculado=false;if(fila){fila.style.display='flex';tx.style.color='';tx.textContent='A confirmar por WhatsApp';}}
     pintarTotal(subtotal);
   },350);
 }
 // Progreso hacia el envío gratis publicado: menos abandono en el paso del costo de envío
 function actualizarShipProgress(subtotal){
   const el=document.getElementById("shipProgress");if(!el)return;
-  if(entrega!=='envio'||subtotal<=0){el.className="ship-progress";el.textContent="";return;}
-  if(subtotal>=ENVIO_GRATIS_DESDE){el.className="ship-progress show ok";el.textContent="🎉 ¡Tenés envío gratis!";}
+  if(entrega==='retiro'||subtotal<=0){el.className="ship-progress";el.textContent="";return;}
+  const objetivo=metodoPago==="transfer"?60000:ENVIO_GRATIS_DESDE;
+  const monto=metodoPago==="transfer"?Object.values(carrito).reduce((sum,it)=>sum+precioTransferencia(it.producto)*it.cantidad,0):subtotal;
+  if(subtotal>=ENVIO_GRATIS_DESDE){el.className="ship-progress show ok";el.textContent="🚚 Tenés hasta $10.000 de bonificación: gratis si tu tarifa es hasta $10.000; si no, pagás la diferencia.";}
   else{
-    const faltan=ENVIO_GRATIS_DESDE-subtotal;
-    // Traducir los pesos a prendas (precio mediano real del catálogo): "$35.100" no le dice nada a nadie
-    const precios=PRODUCTOS.map(p=>Number(p.precio)||0).filter(v=>v>0).sort((a,b)=>a-b);
-    const med=precios.length?precios[Math.floor(precios.length/2)]:14900;
-    const n=Math.max(1,Math.ceil(faltan/med));
+    const faltan=Math.max(0,objetivo-monto);
     el.className="ship-progress show";
-    el.textContent=(n<=3)
-      ?("🚚 Te faltan "+n+(n===1?" prenda":" prendas")+" para el envío gratis ("+fmt(faltan)+")")
-      :("🏠 Retiro sin cargo en el local (Quilmes) · envío gratis desde "+fmt(ENVIO_GRATIS_DESDE));
+    el.textContent="🚚 "+(metodoPago==="transfer"?"Transferencia":"Mercado Pago")+": faltan "+fmt(faltan)+" en "+(metodoPago==="transfer"?"precios de transferencia":"precios de lista")+" para bonificar hasta $10.000 del envío (se calcula sobre "+fmt(ENVIO_GRATIS_DESDE)+" de lista).";
   }
 }
 function pintarTotal(subtotal){
   sincronizarCupon(subtotal);
   const desc=cuponDescuento(subtotal);
-  const totalFinal=Math.max(0,subtotal-desc)+(entrega==='envio'?costoEnvio:0);
+  const totalFinal=Math.max(0,subtotal-desc)+(entrega!=='retiro'?costoEnvio:0);
   const el=document.getElementById("total");if(el)el.textContent=totalFinal>0?fmt(totalFinal):(subtotal>0?fmt(subtotal):"Consultar");
   const sub=document.getElementById("subtotal");if(sub)sub.textContent=subtotal>0?fmt(subtotal):"$0";
+  const trans=document.getElementById("totalTransfer");if(trans)trans.textContent=fmt(Math.max(0,Object.values(carrito).reduce((s,i)=>s+precioTransferencia(i.producto)*i.cantidad,0)-desc)+(entrega!=='retiro'?costoEnvio:0));
+  actualizarCheckoutMovil();
 }
 document.getElementById("fProvincia")&&document.getElementById("fProvincia").addEventListener("input",recalcularEnvio);
 document.getElementById("fCP")&&document.getElementById("fCP").addEventListener("input",recalcularEnvio);
@@ -5208,17 +5282,17 @@ function actualizarPaso(){
   actualizarCheckoutMovil();
   const t=document.getElementById("pasoTitle");if(!t)return;
   if(!Object.keys(carrito).length){t.textContent="Para empezar: sumá prendas desde el catálogo";return;}
-  const ids=entrega==='envio'?IDS_DATOS:IDS_DATOS.slice(0,4);
+  const ids=entrega==='envio'?IDS_DATOS:entrega==='sucursal'?[...IDS_DATOS.slice(0,4),...IDS_DATOS.slice(5)]:IDS_DATOS.slice(0,4);
   const faltan=ids.filter(id=>{const el=document.getElementById(id);return el&&!(el.value||"").trim();});
   const etapa=document.querySelector(".checkout-stage-title");
   if(etapa)etapa.textContent="1 · Revisá tu pedido ("+Object.values(carrito).reduce((n,i)=>n+i.cantidad,0)+")";
-  t.textContent=faltan.length?("3 · Completá tus datos ("+faltan.length+" campo"+(faltan.length===1?"":"s")+") para pagar con Mercado Pago"):"3 · Pagá con Mercado Pago";
+  t.textContent=faltan.length?("3 · Completá tus datos ("+faltan.length+" campo"+(faltan.length===1?"":"s")+") para pagar"):"3 · Elegí cómo pagar";
 }
 // Valida los datos de entrega/envio. Devuelve {ok:true,datos} o {ok:false,msg}.
 // Si falta algo, marca cada campo con su mensaje y enfoca el primero.
 function validarDatos(){
   const esEnvio=entrega==='envio';
-  const ids=esEnvio?IDS_DATOS:IDS_DATOS.slice(0,4);
+  const ids=esEnvio?IDS_DATOS:entrega==='sucursal'?[...IDS_DATOS.slice(0,4),...IDS_DATOS.slice(5)]:IDS_DATOS.slice(0,4);
   IDS_DATOS.forEach(limpiarErrorCampo);
   const val={};
   ids.forEach(id=>{val[id]=(document.getElementById(id).value||"").trim();});
@@ -5228,8 +5302,8 @@ function validarDatos(){
   if(!val.fTelefono)fallas.push(["fTelefono",MSG_ERR.fTelefono]);
   if(!val.fMail)fallas.push(["fMail","Poné tu email"]);
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.fMail))fallas.push(["fMail",MSG_ERR.fMail]);
-  if(esEnvio){
-    if(!val.fCalle)fallas.push(["fCalle",MSG_ERR.fCalle]);
+  if(esEnvio||entrega==='sucursal'){
+    if(esEnvio&&!val.fCalle)fallas.push(["fCalle",MSG_ERR.fCalle]);
     if(!val.fCiudad)fallas.push(["fCiudad",MSG_ERR.fCiudad]);
     if(!val.fCP)fallas.push(["fCP",MSG_ERR.fCP]);
     if(!val.fProvincia)fallas.push(["fProvincia",MSG_ERR.fProvincia]);
@@ -5253,27 +5327,28 @@ function limpiarErrores(e){
 document.querySelectorAll("#datos input,#datos select,#datosContacto input").forEach(i=>i.addEventListener("input",limpiarErrores));
 document.getElementById("datos").addEventListener("change",limpiarErrores);
 function finalizar(){
-  const items=Object.values(carrito);if(!items.length)return;
+  const items=Object.values(carrito);if(!items.length||items.some(i=>!precioLista(i.producto)))return;
   const chk=validarDatos();if(!chk.ok)return;
   const {datos}=chk;
-  const total=items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+  const total=subtotalLista(items);
   const NL="\n";
   const descAplicado=descuentoVigente(total);
   // El envío viaja SIEMPRE en el mensaje: el local tiene que ver el mismo total que vio la clienta
-  const llevaEnvio=(typeof entrega!=="undefined"&&entrega==="envio");
-  const envioMonto=llevaEnvio?(envioGratis?0:(costoEnvio||0)):0;
-  const envioAConfirmar=(llevaEnvio&&!envioGratis&&!(costoEnvio>0));
-  const totalFinal=Math.max(0,total-descAplicado)+envioMonto;
+  const llevaEnvio=entrega!=="retiro";
+  const envioMonto=llevaEnvio?costoEnvio:0;
+  const envioAConfirmar=llevaEnvio&&!envioCalculado;
+  const totalFinal=Math.max(0,items.reduce((s,i)=>s+precioTransferencia(i.producto)*i.cantidad,0)-descAplicado)+envioMonto;
   let msg="¡Hola Giorenatto! 🐻 Quiero hacer este pedido:"+NL+NL;
-  items.forEach(i=>{const importe=i.producto.precio>0?fmt(i.producto.precio*i.cantidad):"Consultar";msg+=`• ${i.cantidad}x ${i.producto.nombre}${i.color?(' · '+i.color):''}${i.talle?(' (Talle '+i.talle+')'):''} — ${importe}`+NL;});
+  items.forEach(i=>{const importe=i.producto.precio>0?fmt(precioTransferencia(i.producto)*i.cantidad):"Consultar";msg+=`• ${i.cantidad}x ${i.producto.nombre}${i.color?(' · '+i.color):''}${i.talle?(' ('+talleVisible(i.producto,i.talle)+')'):''} — ${importe}`+NL;});
+  msg+=`*Subtotal lista:* ${fmt(total)}${NL}*20% OFF transferencia:* −${fmt(total-items.reduce((s,i)=>s+precioTransferencia(i.producto)*i.cantidad,0))}${NL}`;
   if(cupon&&descAplicado>0)msg+=`*Cupón ${cupon.codigo}:* −${fmt(descAplicado)} (−${cupon.porcentaje}%)`+NL;
-  if(llevaEnvio)msg+=`*Envío:* ${envioGratis?'GRATIS 🎉':(costoEnvio>0?fmt(costoEnvio):'A confirmar por WhatsApp')}${envioZona?(' · '+envioZona):''}`+NL;
-  msg+=NL+`*Total: ${total>0?(fmt(totalFinal)+(envioAConfirmar?' + envío a confirmar':'')):"Consultar"}*`+NL+NL;
-  msg+=`*Entrega:* ${datos.entrega==='envio'?'🚚 Envío':'🏠 Retiro'}`+NL;
+  if(llevaEnvio)msg+=`*Envío a ${entrega==='sucursal'?'sucursal':'domicilio'}:* ${envioAConfirmar?'A confirmar por WhatsApp':(envioGratis?'GRATIS 🎉':(envioBonificacion?('Bonificado −'+fmt(envioBonificacion)+' · '):'')+fmt(costoEnvio))}${envioZona?(' · '+envioZona):''}`+NL;
+  msg+=NL+`*Total por transferencia: ${total>0?(fmt(totalFinal)+(envioAConfirmar?' + envío a confirmar':'')):"Consultar"}*`+NL+NL;
+  msg+=`*Entrega:* ${datos.entrega==='envio'?'🚚 Envío a domicilio':datos.entrega==='sucursal'?'📦 Envío a sucursal de correo':'🏠 Retiro'}`+NL;
   msg+=`*Nombre:* ${datos.nombre}`+NL;
   msg+=`*Teléfono:* ${datos.telefono}`+NL;
   msg+=`*Email:* ${datos.mail}`+NL;
-  if(datos.entrega==='envio'&&datos.direccion)msg+=`*Dirección:* ${datos.direccion}`+NL;
+  if(datos.entrega!=='retiro'&&datos.direccion)msg+=`*Dirección:* ${datos.direccion}`+NL;
   gioTrack("whatsapp_click",{origen:"pedido",value:totalFinal,currency:"ARS",items:items.length});
   const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   window.open(url,"_blank");
@@ -5282,21 +5357,21 @@ function finalizar(){
   // Éxito visible + enlace de reintento (por si el navegador bloquea la ventana emergente)
   const relink=document.getElementById("waReintento");if(relink)relink.href=url;
   const okPanel=document.getElementById("checkoutOk");if(okPanel)okPanel.classList.add("show");
-  aviso("Pedido enviado por WhatsApp. Si no se abrió, usá el enlace del cartel verde.","ok");
+  aviso("Se abrió WhatsApp con el pedido preparado. Tocá Enviar; si no se abrió, usá el enlace del cartel verde.","ok");
 }
 // Mercado Pago: link de pago configurable (se completa cuando Nicolas tenga su cuenta MP)
 const MP_LINK=""; // sin backend, dejalo vacío: el botón de MP se oculta solo. Si tenés un link de pago real de MP, pegalo acá.
 const BACKEND_URL="https://backend-omega-smoky-28.vercel.app"; // backend en Vercel: /api/preference crea el pago de MP con el total del carrito (MP_ACCESS_TOKEN ya activo)
 function pagarMercadoPago(){
-  const items=Object.values(carrito);if(!items.length)return;
+  const items=Object.values(carrito);if(!items.length||items.some(i=>!precioLista(i.producto)))return;
   const chk=validarDatos();if(!chk.ok)return;
   const {datos}=chk;
-  const total=items.reduce((s,i)=>s+i.cantidad*i.producto.precio,0);
+  const total=subtotalLista(items);
   const btn=document.getElementById("mp-btn");
-  const setLoad=(on)=>{if(!btn)return;btn.classList.toggle("btn-load",!!on);btn.disabled=!!on;if(on)btn.textContent="Conectando con Mercado Pago";else btn.textContent="Pagar con Mercado Pago";};
+  const setLoad=(on)=>{if(!btn)return;btn.classList.toggle("btn-load",!!on);btn.disabled=!!on;if(on)btn.textContent="Conectando con Mercado Pago";else btn.textContent="Pagar online con Mercado Pago (3 cuotas sin interés)";};
   if(BACKEND_URL){
     setLoad(true);aviso("Te estamos llevando a Mercado Pago…","info");
-    const payload={items:items.map(i=>({id:i.producto.id,nombre:i.producto.nombre,cantidad:i.cantidad,precio:i.producto.precio,color:i.color||"",talle:i.talle||""})),total,cupon:cupon?cupon.codigo:"",nombre:datos.nombreSolo,apellido:datos.apellido,email:datos.mail,telefono:datos.telefono,entrega:datos.entrega,direccion:datos.direccion,calle:datos.calle,ciudad:datos.ciudad,cp:datos.cp,provincia:datos.provincia};
+    const payload={items:items.map(i=>({id:i.producto.id,nombre:i.producto.nombre,cantidad:i.cantidad,precio:precioLista(i.producto),color:i.color||"",talle:i.talle||""})),total,cupon:cupon?cupon.codigo:"",nombre:datos.nombreSolo,apellido:datos.apellido,email:datos.mail,telefono:datos.telefono,entrega:datos.entrega,direccion:datos.direccion,calle:datos.calle,ciudad:datos.ciudad,cp:datos.cp,provincia:datos.provincia};
     fetch(BACKEND_URL+"/api/preference",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
       .then(r=>r.json()).then(d=>{if(d&&d.init_point){window.location.href=d.init_point;return;}
         setLoad(false);
@@ -5363,5 +5438,5 @@ function abrirTalles(){const ov=document.getElementById("tallesOv");ultimoFoco=d
 function cerrarTalles(e){if(e&&e.target!==document.getElementById("tallesOv")&&e.type==="click"&&!e.target.classList.contains("talles-close"))return;const ov=document.getElementById("tallesOv");ov.classList.remove("open");ov.inert=true;sincronizarBloqueo();if(ultimoFoco&&document.contains(ultimoFoco)){ultimoFoco.focus();ultimoFoco=null;}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarModal();cerrarTalles();cerrarCarrito();}});
 </script>
-<script>function gio5Filtrar(cat){const names=cat==='Accesorios'?['Juguetes','Medias','Mantas']:[cat];document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display=!cat||names.some(n=>'cat-'+n.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')===g.id)?'':'none');document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}</script></body>
+<script>function gio5Filtrar(cat){filtroTalle="";filtroEdad="";busqueda="";const age=document.getElementById("filtroEdad"),size=document.getElementById("selTalle"),search=document.getElementById("catalogSearch");if(age)age.value="";if(size)size.value="";if(search)search.value="";renderGrupos();document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display=!cat||g.id===slug(cat)?'':'none');document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}</script></body>
 </html>
