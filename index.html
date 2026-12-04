@@ -10,10 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giorenatto">
-<title>Giorenatto · Ropa de bebé en Quilmes | Envíos a todo el país</title>
-<meta name="description" content="Ropa de bebé y primera infancia en Quilmes: bodies, buzos, pijamas, ajuares y más en algodón hipoalergénico. Envíos a todo el país y envío gratis desde $49.000.">
-<meta property="og:title" content="Giorenatto · Ropa de bebé en Quilmes">
-<meta property="og:description" content="Bodies, buzos, pijamas, ajuares y más. Algodón hipoalergénico. Envíos a todo el país · Envío gratis desde $49.000.">
+<title>Ropa de bebé en Quilmes | Regalos de Navidad y verano · Giorenatto</title>
+<meta name="description" content="Ropa de bebé en Quilmes: regalería infantil, ajuares, bodies y conjuntos para Navidad y verano. Retiro en Quilmes y envíos a todo el país. Elegí el talle online.">
+<meta property="og:title" content="Ropa de bebé en Quilmes | Regalos de Navidad y verano · Giorenatto">
+<meta property="og:description" content="Regalería infantil, ajuares, bodies y conjuntos de bebé para Navidad y verano. Retiro en Quilmes y envíos a todo el país.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,11 +41,11 @@
 <meta property="og:image" content="https://giorenatto.com.ar/assets/og-giorenatto.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Giorenatto · Ropa de bebé en Quilmes">
+<meta property="og:image:alt" content="Giorenatto, ropa de bebé y ajuares en Quilmes">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Giorenatto · Ropa de bebé en Quilmes">
-<meta name="twitter:description" content="Bodies, buzos, pijamas, ajuares y más. Envíos a todo el país · Envío gratis desde $49.000.">
+<meta name="twitter:title" content="Ropa de bebé en Quilmes | Regalos de Navidad y verano · Giorenatto">
+<meta name="twitter:description" content="Regalería infantil, ajuares, bodies y conjuntos de bebé para Navidad y verano. Retiro en Quilmes y envíos a todo el país.">
 <meta name="twitter:image" content="https://giorenatto.com.ar/assets/og-giorenatto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,6 +425,8 @@ body.bloqueo-scroll{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .drawer-foot{padding:18px var(--gutter) 22px;border-top:1px solid var(--linea);background:var(--sup);flex-shrink:0}
 .trust-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .trust-row span{font-size:.72rem;font-weight:700;color:var(--tinta-2);background:var(--papel-2);border:1px solid var(--linea);border-radius:999px;padding:5px 10px}
+.gift-help{font-size:.78rem;line-height:1.4;color:var(--tinta-2);margin-bottom:10px}
+.checkout-quicklinks{display:none}
 .ship-progress{display:none;align-items:center;gap:8px;font-size:.83rem;font-weight:800;border-radius:var(--r-sm);padding:9px 13px;margin-bottom:10px;background:var(--oso-soft);border:1px dashed var(--oso);color:#5e4629}
 .ship-progress.show{display:flex}
 .ship-progress.ok{background:var(--salvia-soft);border-style:solid;border-color:var(--salvia);color:var(--salvia-deep)}
@@ -644,6 +646,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .drawer-head h3{font-size:1.3rem}
   .drawer-foot{padding:10px var(--gutter) max(12px, env(safe-area-inset-bottom))}
   .drawer-foot .trust-row{display:none}
+  .drawer-foot .gift-help{display:none}
+  .checkout-quicklinks{display:flex;gap:8px;align-items:stretch;margin:4px 0 6px}
+  .checkout-quicklinks button,.checkout-quicklinks a{flex:1;min-width:0;min-height:44px;padding:8px 5px;border:1px solid var(--linea);border-radius:var(--r-xs);background:var(--papel);color:var(--oso-deep);font:700 .76rem var(--texto);text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .checkout-mobile-progress{display:flex}
   .checkout-mobile-step{display:none}
   .checkout-mobile-step.current{display:block}
@@ -656,6 +661,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .drawer-foot:not(.checkout-payment) .drawer-status{margin:6px 0}
   .drawer-foot:not(.checkout-payment) .sub-row,.drawer-foot:not(.checkout-payment) .total-row,.drawer-foot:not(.checkout-payment) .ship-progress{display:none!important}
   .drawer-foot{max-height:38dvh;overflow-y:auto;overscroll-behavior:contain}
+  #politica-cambios{scroll-margin-top:85px}
   .drawer-body{padding-bottom:8px}
   .checkout-mobile-nav{display:flex;gap:9px;margin-top:8px}
   .checkout-mobile-nav button{flex:1;border:1px solid var(--linea);border-radius:var(--r-xs);font:700 .92rem var(--texto);background:var(--papel);color:var(--tinta);padding:10px}
@@ -771,7 +777,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 </header>
 <main id="arriba">
 <!-- ══ hero ══ -->
-<section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito beige vestido con jardinero celeste pastel" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BABY BOUTIQUE</p><h1 id="gio5-hero-title">Pequeñas prendas, <em>grandes momentos</em></h1><p>Ropita para acompañar sus primeros momentos, con toda la ternura que merecen.</p><a href="#catalogo" class="gio5-primary">Ver colección <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
+<section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BABY BOUTIQUE</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa de bebé y primera infancia para Navidad, Reyes y los días de calor. Elegí el talle, armá tu regalo y consultanos si necesitás una mano.</p><a href="#catalogo" class="gio5-primary">Ver ropa para regalar <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>Consultá medios disponibles</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h16v15H4zM20 14h5l4 5v5h-9M8 24a3 3 0 1 0 6 0m9 0a3 3 0 1 0 6 0"/></svg></span><div><strong>Envíos a todo el país</strong><small>Opciones según tu destino</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v14H5zM4 14l3-9h18l3 9M12 28V19h8v9"/></svg></span><div><strong>Retiro en Quilmes</strong><small>Outlet · Local J5</small></div></article>
@@ -802,7 +808,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <div class="catbar">
   <div class="envoltura catbar-inner" id="catbar" role="group" aria-label="Filtrar por categoría"></div>
 </div>
-<section class="catalogo" id="catalogo"><div id="grupos"></div></section>
+<section class="catalogo" id="catalogo"><div class="cabecera"><p class="rotulo">Navidad · Reyes · verano</p><h2>Para sus primeras fiestas y todo el verano</h2><p>Bodies, conjuntos, enteritos, vestidos y accesorios para elegir según su edad y su estilo.</p></div><div id="grupos"></div></section>
 
 <!-- ══ cómo comprar ══ -->
 <section class="pasos-tira bloque" id="como">
@@ -811,19 +817,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
       <p class="rotulo">Cómo comprar</p>
       <h2>Cuatro pasos y <em>listo</em></h2>
       <div class="raya"></div>
-      <p>Sin vueltas: la coordinación final es por WhatsApp.</p>
+      <p>Elegí las prendas y pagá desde el carrito con Mercado Pago. Si tenés dudas o preferís coordinar el pedido, consultanos por WhatsApp.</p>
     </div>
     <div class="pasos">
       <article class="paso"><p class="num">01</p><div class="ico">🛍️</div><h4>Elegís y sumás</h4><p>Armás el pedido con talle y color desde el catálogo.</p></article>
-      <article class="paso"><p class="num">02</p><div class="ico">💬</div><h4>Enviás el pedido</h4><p>Se abre WhatsApp con todo el detalle cargado.</p></article>
-      <article class="paso"><p class="num">03</p><div class="ico">💳</div><h4>Coordinás el pago</h4><p>Mercado Pago o transferencia bancaria.</p></article>
+      <article class="paso"><p class="num">02</p><div class="ico">📝</div><h4>Completás tus datos</h4><p>Elegís envío o retiro en Quilmes antes de pagar.</p></article>
+      <article class="paso"><p class="num">03</p><div class="ico">💳</div><h4>Elegís cómo pagar</h4><p>Pagá en el carrito con Mercado Pago o consultanos por WhatsApp para coordinar.</p></article>
       <article class="paso"><p class="num">04</p><div class="ico">📦</div><h4>Recibís o retirás</h4><p>Envío a todo el país por correo, o retiro sin cargo en el local.</p></article>
     </div>
     <div class="faq">
       <details><summary>¿Hacen envíos a todo el país?</summary><p>Sí 🚚 Hacemos envíos a todo el país por correo. Coordinamos el envío por WhatsApp cuando confirmás tu pedido, y te pasamos el costo exacto según tu código postal.</p></details>
       <details><summary>¿Puedo retirar en el local?</summary><p>¡Claro! Podés retirar sin cargo en Outlet Quilmes, Av. Hipólito Yrigoyen 85, local J5, Quilmes. Te avisamos apenas esté listo tu pedido.</p></details>
-      <details><summary>¿Qué medios de pago aceptan?</summary><p>Mercado Pago (tarjeta de crédito, débito y transferencia) o transferencia bancaria directa. Te pasamos los datos por WhatsApp al confirmar.</p></details>
-      <details><summary>¿Puedo cambiar una prenda si el talle no le queda?</summary><p>¡Sí! Aceptamos cambios por talle o modelo dentro de los 15 días, con el producto sin usar y con su etiqueta. El cambio se coordina por WhatsApp — <a href="https://wa.me/5491162705378?text=%C2%A1Hola%20Giorenatto!%20Quiero%20consultar%20por%20un%20cambio" target="_blank" rel="noopener">escribinos</a>.</p></details>
+      <details><summary>¿Qué medios de pago aceptan?</summary><p>Podés pagar desde el carrito con Mercado Pago. Si preferís consultar por transferencia o coordinar el pedido, escribinos por WhatsApp. No se realiza ningún cobro hasta que elijas pagar.</p></details>
+      <details id="politica-cambios"><summary>¿Puedo cambiar una prenda si el talle no le queda?</summary><p>¡Sí! Aceptamos cambios por talle o modelo dentro de los 15 días, con el producto sin usar y con su etiqueta. El cambio se coordina por WhatsApp — <a href="https://wa.me/5491162705378?text=%C2%A1Hola%20Giorenatto!%20Quiero%20consultar%20por%20un%20cambio" target="_blank" rel="noopener">escribinos</a>.</p></details>
       <details><summary>¿Cómo elijo el talle correcto?</summary><p>Mirá la <b>Guía de talles</b> tocando el botón redondo "TALLES" abajo a la derecha: ahí está la tabla por edad y medidas. Si tenés dudas, consultanos por WhatsApp y te ayudamos.</p></details>
       <details><summary>¿La ropa es apta para recién nacidos?</summary><p>Sí 🧸 Trabajamos con algodón suave e hipoalergénico, pensado para piel sensible de bebés. Muchas prendas tienen estampas no tóxicas y costuras cómodas.</p></details>
     </div>
@@ -948,6 +954,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   </div>
   <div class="drawer-foot">
     <div class="trust-row" aria-label="Información de compra"><span>🚚 Envío gratis desde $49.000</span><span>📦 Envíos a todo el país</span><span>🔁 Cambios hasta 15 días</span></div>
+    <div class="gift-help"><strong>¿Es un regalo? Te ayudamos con el talle.</strong> Mirá la guía o consultanos por WhatsApp antes de comprar. Retirá sin cargo en Quilmes o consultá el envío a tu domicilio.</div>
     <div class="cupon-row" id="cuponRow"><input id="cuponInput" type="text" placeholder="¿Tenés un cupón?" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de cupón"><button type="button" class="cupon-btn ios-press" id="cuponBtn" onclick="aplicarCupon()">Aplicar</button></div>
     <div class="cupon-aplicado" id="cuponAplicado"><b id="cuponAplicadoTxt"></b><button type="button" onclick="quitarCupon()">Quitar</button></div>
     <div class="cupon-msg" id="cuponMsg" role="status" aria-live="polite"></div>
@@ -964,6 +971,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
     </div>
     <div class="checkout-title" id="pasoTitle">3 · Pagá con Mercado Pago</div>
 
+    <div class="checkout-quicklinks" aria-label="Ayuda para comprar"><button type="button" onclick="cerrarCarrito();abrirTalles()">Guía de talles</button><a href="#politica-cambios" onclick="cerrarCarrito()">Cambios dentro de 15 días</a></div>
     <div class="checkout-mobile-nav" aria-label="Navegación de compra"><button type="button" id="checkoutBack" onclick="moverPasoCheckout(-1)">Volver</button><button type="button" class="next" id="checkoutNext" onclick="moverPasoCheckout(1)">Continuar</button></div>
     <div class="checkout-payment-actions">
       <button class="mp-btn ios-press" id="mp-btn" onclick="pagarMercadoPago()" disabled>Pagar ahora con Mercado Pago</button>
@@ -4742,7 +4750,8 @@ function renderGrupos(){
 function cardHTML(p,fav){
   const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id).reduce((s,i)=>s+i.cantidad,0);
   const total=stockTotal(p);const agotado=total<=0||enCarrito>=total;const stockTag=total>0?`<span class="stock-tag ${total<=2?'stock-low':'stock-ok'}">${total<=2?(total===1?'¡Última!':'Quedan '+total):'Disponible'}</span>`:`<span class="stock-tag stock-out">Agotado</span>`;
-  const img=p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
+  const talleAlt=(p.talles||[]).length?`, talles del modelo: ${p.talles.join(', ')}`:'';
+  const img=p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
   const COLOR_HEX={rosa:'#f2b8c6',celeste:'#a8d8ea',blanco:'#f7f4ef',azul:'#8db3d9',verde:'#b5cc9e','verde oliva':'#a9a083',bordo:'#8e3b3b',gris:'#b9b4ac',crudo:'#ede3d0',beige:'#e8dcc5',amarillo:'#f4d67a',naranja:'#f2a65a',lila:'#c9b8e0',negro:'#3a3a3a'};
   const precio=p.precio>0?`<span class="precio">${fmt(p.precio)}</span>`:`<span class="precio consult">Consultar</span>`;
   return `<div class="card" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Ver ficha de ${esc(p.nombre)}" onclick="abrirModal('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModal('${esc(p.id)}')}">
@@ -4802,7 +4811,7 @@ function abrirModal(id){
   const sinStock=st<=0;
   const total=stockTotal(p);
   const foto0=p.colores&&p.colores.length?p.colores[ci].foto:(p.img||"");
-  const img=foto0?`<img class="modal-img-foto" id="modalFoto" src="${esc(foto0)}" alt="${esc(p.nombre)}" decoding="async">`:(ICONOS[p.cat]||"🧸");
+  const img=foto0?`<img class="modal-img-foto" id="modalFoto" src="${esc(foto0)}" alt="${esc(p.nombre+(colorSel?', color '+colorSel:'')+(talleSel?', talle '+talleSel:''))}" decoding="async">`:(ICONOS[p.cat]||"🧸");
   const fotosExtras=Array.isArray(p.fotos)&&p.fotos.length>1?`<div class="modal-galeria" style="display:flex;gap:8px;overflow-x:auto;margin:8px 0">${p.fotos.map((f,i)=>`<button type="button" style="padding:0;border:1px solid #ddd;border-radius:8px;background:white;cursor:pointer" aria-label="Ver foto ${i+1} de ${esc(p.nombre)}" onclick="document.getElementById('modalFoto').src=this.querySelector('img').src"><img src="${esc(f)}" alt="" style="width:60px;height:75px;object-fit:cover;border-radius:7px" loading="lazy"></button>`).join("")}</div>`:"";
   // Estado de stock explícito y por combinación elegida (disponible / últimas / agotado)
   const donde=[colorSel,talleSel?('Talle '+talleSel):''].filter(Boolean).join(' · ');
