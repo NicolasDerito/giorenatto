@@ -1583,7 +1583,7 @@
   "nombre": "Body Color Crudo",
   "cat": "Bodies",
   "precio": 10000,
-  "stock": 4,
+  "stock": 3,
   "desc": "Body en color crudo.",
   "talles": [
    "2",
@@ -1592,7 +1592,7 @@
   ],
   "img": "assets/products/body-color-crudo.webp",
   "stockVar": {
-   "|2": 1,
+   "|2": 0,
    "|3": 2,
    "|4": 1
   },
