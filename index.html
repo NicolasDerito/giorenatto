@@ -4744,16 +4744,6 @@ function tallesDisponibles(){
   PRODUCTOS.filter(p=>Number(p.precio)>0).forEach(p=>tallesDe(p).forEach(t=>set.add(t)));
   return [...set].sort((a,b)=>{const x=TALLE_ORDEN.indexOf(a),y=TALLE_ORDEN.indexOf(b);return (x<0?100:x)-(y<0?100:y)||a.localeCompare(b,"es",{numeric:true});});
 }
-function renderAtajosCategorias(){
-  const el=document.getElementById("atajosCategorias");if(!el)return;
-  const preferidas=["Ajuar","Bodies","Pijamas","Conjuntos"];
-  const visibles=preferidas.filter(cat=>CATS.includes(cat)&&PRODUCTOS.some(p=>p.cat===cat&&Number(p.precio)>0&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))));
-  el.innerHTML=visibles.map(cat=>{
-    const cantidad=PRODUCTOS.filter(p=>p.cat===cat&&Number(p.precio)>0&&stockTotal(p)>0&&(p.img||(p.colores&&p.colores.length))).length;
-    return `<a class="atajo-categoria" href="#${slug(cat)}">${esc(cat)} <span class="cantidad">${cantidad}</span></a>`;
-  }).join("");
-  el.parentElement.hidden=!visibles.length;
-}
 function renderNav(){
   const catsConFoto=CATS.filter(cat=>PRODUCTOS.some(p=>p.cat===cat && Number(p.precio)>0 && (p.img||(p.colores&&p.colores.length))));
   document.getElementById("catbar").innerHTML=
@@ -4777,14 +4767,6 @@ function pasaFiltro(p){
   return true;
 }
 
-// Etiqueta flotante del hero: se completa con datos reales del catálogo (nunca un precio en duro)
-function etiquetaHero(){
-  const p=PRODUCTOS.find(x=>x.id===DESTACADOS[0]&&Number(x.precio)>0)||PRODUCTOS.find(x=>Number(x.precio)>0);if(!p)return;
-  const cat=document.getElementById("heroEtqCat"),nom=document.getElementById("heroEtqNom"),pre=document.getElementById("heroEtqPre");
-  if(cat)cat.textContent=p.cat||"";
-  if(nom)nom.textContent=p.nombre||"";
-  if(pre)pre.textContent=p.precio>0?fmt(precioTransferencia(p)):"";
-}
 // Destacados numerados (Propuesta A): fila editorial con foto, número y precio real
 function destacadoHTML(p,i){
   const total=stockTotal(p);const enCarrito=Object.values(carrito).filter(x=>x.producto.id===p.id).reduce((s,x)=>s+x.cantidad,0);const agotado=total<=0||enCarrito>=total;
@@ -4804,7 +4786,6 @@ function destacadoHTML(p,i){
 }
 function renderDestacados(){
   // Sección retirada por pedido; mantener la llamada legacy sin renderizar nada.
-  etiquetaHero();
 }
 function renderGrupos(){
   const cont=document.getElementById("grupos");
@@ -5404,12 +5385,12 @@ function waConsulta(){gioTrack("whatsapp_click",{origen:"consulta"});window.open
 let toastTimer;
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1700);}
 
-restaurarCarrito();renderNav();renderAtajosCategorias();renderDestacados();renderGrupos();actualizar();
+restaurarCarrito();renderNav();renderDestacados();renderGrupos();actualizar();
 // A11Y: los diálogos cerrados no deben ser alcanzables con Tab
 ["drawer","modalOv","tallesOv"].forEach(id=>{const el=document.getElementById(id);if(el&&"inert" in el)el.inert=true;});
 // Catálogo dinámico: si existe productos.json (editado desde el Admin), se usa en vez del array fijo.
 fetch("productos.json").then(r=>r.ok?r.json():null).then(lista=>{
-  if(lista&&Array.isArray(lista)&&lista.length){PRODUCTOS.splice(0,PRODUCTOS.length,...lista);CATS.length=0;CATS.push(...new Set(PRODUCTOS.map(p=>p.cat)));Object.keys(carrito).forEach(k=>delete carrito[k]);restaurarCarrito();renderNav();renderAtajosCategorias();renderDestacados();renderGrupos();actualizar();}
+  if(lista&&Array.isArray(lista)&&lista.length){PRODUCTOS.splice(0,PRODUCTOS.length,...lista);CATS.length=0;CATS.push(...new Set(PRODUCTOS.map(p=>p.cat)));Object.keys(carrito).forEach(k=>delete carrito[k]);restaurarCarrito();renderNav();renderDestacados();renderGrupos();actualizar();}
 }).catch(()=>{});
 // Vuelta desde Mercado Pago
 (function(){const q=new URLSearchParams(location.search);const pago=q.get("pago");if(!pago)return;
