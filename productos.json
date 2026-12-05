@@ -2946,7 +2946,7 @@
   "nombre": "Shorcito de nena rosa",
   "cat": "Pantalones",
   "precio": 8500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Shorcito de nena rosa.",
   "talles": [
    "1",
@@ -2957,7 +2957,7 @@
   ],
   "img": "assets/products/ingreso-20261127-shorcito-de-nena-rosa.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|2": 1,
    "|3": 1,
    "|4": 1,
