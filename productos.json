@@ -2900,7 +2900,7 @@
   "nombre": "Conjunto Alicia rosa",
   "cat": "Conjuntos",
   "precio": 14500,
-  "stock": 2,
+  "stock": 1,
   "desc": "Conjunto Alicia rosa.",
   "talles": [
    "1",
@@ -2913,7 +2913,7 @@
    "|1": 0,
    "|2": 1,
    "|3": 0,
-   "|4": 1
+   "|4": 0
   },
   "talle": "1, 2, 3, 4"
  },
