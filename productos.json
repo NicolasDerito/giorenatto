@@ -2804,7 +2804,7 @@
   "nombre": "Body Cali de Morley",
   "cat": "Bodies",
   "precio": 13500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Body Cali de Morley.",
   "talles": [
    "1",
@@ -2815,7 +2815,7 @@
   ],
   "img": "assets/products/ingreso-20261127-body-cali-de-morley.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|2": 1,
    "|3": 1,
    "|4": 1,
