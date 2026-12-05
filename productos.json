@@ -3060,7 +3060,7 @@
   "nombre": "Vestido princesa rosa",
   "cat": "Vestidos",
   "precio": 12000,
-  "stock": 5,
+  "stock": 4,
   "desc": "Vestido princesa rosa.",
   "talles": [
    "1",
@@ -3075,7 +3075,7 @@
    "|2": 1,
    "|3": 1,
    "|4": 1,
-   "|5": 1
+   "|5": 0
   },
   "talle": "1, 2, 3, 4, 5"
  },
