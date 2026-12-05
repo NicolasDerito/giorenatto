@@ -403,12 +403,30 @@
     return "$" + (Math.round(Number(n) || 0)).toLocaleString("es-AR");
   }
 
+  function alquilerPuesto(desde, hasta){
+    var guardados;
+    try { guardados = JSON.parse(localStorage.getItem("gio_feriados")); } catch(e) {}
+    var feriados = Array.isArray(guardados) ? guardados : ["2026-10-12"];
+    var monto = 0, dias = 0;
+    var inicio = new Date(desde + "T12:00:00"), fin = new Date(hasta + "T12:00:00");
+    for(var fecha = inicio; fecha <= fin; fecha.setDate(fecha.getDate() + 1)){
+      var iso = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth()+1)).slice(-2) + "-" + ("0" + fecha.getDate()).slice(-2);
+      var semana = fecha.getDay();
+      if(semana === 5 || semana === 6 || semana === 0 || feriados.indexOf(iso) >= 0){
+        dias++;
+        monto += iso >= "2026-11-27" ? 60000 : 38000;
+      }
+    }
+    return {dias:dias, monto:monto};
+  }
+
   function pintarResumen(){
     var h = (resumenDia && resumenDia.hoy) || {};
     var r = resumenDia || {};
-    var neto = Number(h.neto) || 0;
+    var renta = alquilerPuesto(r.desde || rangoPeriodo().desde, r.hasta || rangoPeriodo().hasta);
+    var neto = (Number(h.ganancia) || 0) - renta.monto;
     var cant = Number(h.cantidad) || 0, und = Number(h.unidades) || 0;
-    var dias = Number(h.dias) || 1;
+    var dias = renta.dias;
     var cuando = (r.desde && r.hasta && r.desde !== r.hasta) ? (fechaCorta(r.desde) + " al " + fechaCorta(r.hasta)) : fechaCorta(r.desde || h.dia);
     $("resumen").innerHTML = ''
       + '<h2>' + esc(tituloPeriodo()) + '</h2>'
@@ -416,7 +434,7 @@
       + '<div class="fila"><span>Vendí</span><b>' + dinero(h.facturado) + '</b></div>'
       + '<div class="fila"><span>Me costó</span><b>' + dinero(h.costo) + '</b></div>'
       + '<div class="fila"><span>Ganancia</span><b>' + dinero(h.ganancia) + '</b></div>'
-      + '<div class="fila"><span>Alquiler' + (dias > 1 ? ' (' + dias + ' días)' : ' del día') + '</span><b>−' + dinero(h.alquiler) + '</b></div>'
+      + '<div class="fila"><span>Alquiler (' + dias + ' día' + (dias === 1 ? '' : 's') + ' de puesto)</span><b>−' + dinero(renta.monto) + '</b></div>'
       + '<div class="fila grande"><span>Me quedó</span><b class="neto ' + (neto >= 0 ? 'bien' : 'malo') + '">' + dinero(neto) + '</b></div>';
   }
 
