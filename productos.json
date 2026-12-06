@@ -3398,7 +3398,7 @@
   "nombre": "Bermuda cargo azul",
   "cat": "Pantalones",
   "precio": 12500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Bermuda cargo azul.",
   "talles": [
    "4",
@@ -3413,7 +3413,7 @@
    "|6": 1,
    "|8": 1,
    "|10": 1,
-   "|12": 1
+   "|12": 0
   },
   "talle": "4, 6, 8, 10, 12"
  },
