@@ -2632,7 +2632,7 @@
   "nombre": "Biker helados",
   "cat": "Pantalones",
   "precio": 10000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Biker helados.",
   "talles": [
    "0",
@@ -2641,7 +2641,7 @@
   ],
   "img": "assets/products/biker-helados.webp",
   "stockVar": {
-   "|0": 1,
+   "|0": 0,
    "|4": 1,
    "|3": 1
   },
