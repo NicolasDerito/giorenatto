@@ -3242,7 +3242,7 @@
   "nombre": "Musculosa mariposa blanca de niña",
   "cat": "Remeras",
   "precio": 14500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Musculosa mariposa blanca de niña.",
   "talles": [
    "6",
@@ -3254,7 +3254,7 @@
   "stockVar": {
    "|6": 0,
    "|8": 1,
-   "|10": 1,
+   "|10": 0,
    "|12": 1
   },
   "talle": "6, 8, 10, 12"
