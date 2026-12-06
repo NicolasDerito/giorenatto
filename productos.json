@@ -3466,7 +3466,7 @@
   "nombre": "Remera cute girl de niña negra",
   "cat": "Remeras",
   "precio": 9500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera cute girl de niña negra.",
   "talles": [
    "6",
@@ -3477,7 +3477,7 @@
   "img": "assets/products/ingreso-20261127-0047.webp",
   "stockVar": {
    "|6": 1,
-   "|8": 1,
+   "|8": 0,
    "|10": 1,
    "|12": 1
   },
