@@ -533,14 +533,14 @@
   "nombre": "Body Short Musculosa Azul",
   "cat": "Bodies",
   "precio": 19900,
-  "stock": 1,
+  "stock": 0,
   "desc": "Body short musculosa azul, algodón suave.",
   "talles": [
    "0-3 meses"
   ],
   "img": "assets/products/body-short-musculosa-azul.webp",
   "stockVar": {
-   "|0-3 meses": 1
+   "|0-3 meses": 0
   },
   "talle": "0-3 meses"
  },
