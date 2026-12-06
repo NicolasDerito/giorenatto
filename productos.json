@@ -3664,5 +3664,165 @@
    "|12": 1
   },
   "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0226",
+  "nombre": "Pack x2 bodys Básicos beige y gris talle 5",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys básicos beige y gris. Talle 5.",
+  "talles": [
+   "5"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0041.webp",
+  "stockVar": {
+   "|5": 1
+  },
+  "talle": "5"
+ },
+ {
+  "id": "GIO-0227",
+  "nombre": "Pack x2 bodys Básicos azul y gris talle 3",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys básicos azul y gris. Talle 3.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0043.webp",
+  "stockVar": {
+   "|3": 1
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0228",
+  "nombre": "Pack x2 bodys Básicos gris y negro talle 3",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys básicos gris y negro. Talle 3.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0045.webp",
+  "stockVar": {
+   "|3": 1
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0229",
+  "nombre": "Pack x2 bodys Básicos gris y azul talle 4",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys básicos gris y azul. Talle 4.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0046.webp",
+  "stockVar": {
+   "|4": 1
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0230",
+  "nombre": "Pack x2 bodys Básicos azul y gris talle 4",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys básicos azul y gris. Talle 4.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0051.webp",
+  "stockVar": {
+   "|4": 1
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0231",
+  "nombre": "Pack x2 bodys Animales celeste y blanco talle 5",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys animales celeste y blanco. Talle 5.",
+  "talles": [
+   "5"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0050.webp",
+  "stockVar": {
+   "|5": 1
+  },
+  "talle": "5"
+ },
+ {
+  "id": "GIO-0232",
+  "nombre": "Pack x2 bodys Animales verde y coral talle 1",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys animales verde y coral. Talle 1.",
+  "talles": [
+   "1"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0052.webp",
+  "stockVar": {
+   "|1": 1
+  },
+  "talle": "1"
+ },
+ {
+  "id": "GIO-0233",
+  "nombre": "Pack x2 bodys Animales rosa y gris talle 1",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys animales rosa y gris. Talle 1.",
+  "talles": [
+   "1"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0053.webp",
+  "stockVar": {
+   "|1": 1
+  },
+  "talle": "1"
+ },
+ {
+  "id": "GIO-0234",
+  "nombre": "Pack x2 bodys Celeste talle 0-3 meses",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys celeste. Talle 0-3 meses.",
+  "talles": [
+   "0-3 meses"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0054.webp",
+  "stockVar": {
+   "|0-3 meses": 1
+  },
+  "talle": "0-3 meses"
+ },
+ {
+  "id": "GIO-0235",
+  "nombre": "Pack x2 bodys Verde talle 4",
+  "cat": "Bodies",
+  "precio": 15000,
+  "stock": 1,
+  "desc": "Pack x2 de bodys verde. Talle 4.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/pack-x2-bodys-20261204-0055.webp",
+  "stockVar": {
+   "|4": 1
+  },
+  "talle": "4"
  }
 ]
