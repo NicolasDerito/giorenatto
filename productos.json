@@ -3446,7 +3446,7 @@
   "nombre": "Remera cute girl de niña blanca",
   "cat": "Remeras",
   "precio": 9500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Remera cute girl de niña blanca.",
   "talles": [
    "6",
@@ -3455,7 +3455,7 @@
   ],
   "img": "assets/products/ingreso-20261127-0046.webp",
   "stockVar": {
-   "|6": 1,
+   "|6": 0,
    "|10": 1,
    "|12": 1
   },
