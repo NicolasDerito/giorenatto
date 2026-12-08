@@ -4160,5 +4160,37 @@
    "|12": 1
   },
   "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0251",
+  "nombre": "Ajuar algodón pima Celeste (modelo nuevo)",
+  "cat": "Ajuar",
+  "precio": 17500,
+  "stock": 2,
+  "desc": "Ajuar algodón pima Celeste (modelo nuevo).",
+  "talles": [
+   "0-3"
+  ],
+  "img": "assets/products/ajuar-pima-otro-modelo-celeste-20261207.webp",
+  "stockVar": {
+   "|0-3": 2
+  },
+  "talle": "0-3"
+ },
+ {
+  "id": "GIO-0252",
+  "nombre": "Ajuar algodón pima Rosa (modelo nuevo)",
+  "cat": "Ajuar",
+  "precio": 17500,
+  "stock": 2,
+  "desc": "Ajuar algodón pima Rosa (modelo nuevo).",
+  "talles": [
+   "0-3"
+  ],
+  "img": "assets/products/ajuar-pima-otro-modelo-rosa-20261207.webp",
+  "stockVar": {
+   "|0-3": 2
+  },
+  "talle": "0-3"
  }
 ]
