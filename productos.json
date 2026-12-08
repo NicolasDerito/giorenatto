@@ -2852,7 +2852,7 @@
   "nombre": "Musculosa Tokio",
   "cat": "Remeras",
   "precio": 10000,
-  "stock": 4,
+  "stock": 3,
   "desc": "Musculosa Tokio.",
   "talles": [
    "2",
@@ -2863,7 +2863,7 @@
   ],
   "img": "assets/products/ingreso-20261127-musculosa-tokio.webp",
   "stockVar": {
-   "|2": 1,
+   "|2": 0,
    "|3": 1,
    "|4": 0,
    "|5": 1,
