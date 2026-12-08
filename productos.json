@@ -439,7 +439,7 @@
   "nombre": "Enterito Good Vibes Celeste",
   "cat": "Enteritos",
   "precio": 22000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Enterito celeste con estampa Good Vibes, algodón suave.",
   "talles": [
    "3-6 meses",
@@ -448,7 +448,7 @@
   "img": "assets/products/enterito-good-vibes-celeste.webp",
   "stockVar": {
    "|3-6 meses": 0,
-   "|6-9 meses": 1
+   "|6-9 meses": 0
   },
   "talle": "3-6 meses, 6-9 meses"
  },
