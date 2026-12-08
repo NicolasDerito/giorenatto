@@ -3646,7 +3646,7 @@
   "nombre": "Remera a rayas verde",
   "cat": "Remeras",
   "precio": 14900,
-  "stock": 5,
+  "stock": 4,
   "desc": "Remera a rayas verde.",
   "talles": [
    "4",
@@ -3661,7 +3661,7 @@
    "|6": 1,
    "|8": 1,
    "|10": 1,
-   "|12": 1
+   "|12": 0
   },
   "talle": "4, 6, 8, 10, 12"
  },
