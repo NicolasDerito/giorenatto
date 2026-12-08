@@ -3824,5 +3824,341 @@
    "|4": 1
   },
   "talle": "4"
+ },
+ {
+  "id": "GIO-0236",
+  "nombre": "Vestido Milenka",
+  "cat": "Vestidos",
+  "precio": 18500,
+  "stock": 5,
+  "desc": "Vestido Milenka.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0240.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0237",
+  "nombre": "Vestido Plumeti rojo",
+  "cat": "Vestidos",
+  "precio": 10500,
+  "stock": 4,
+  "desc": "Vestido Plumeti rojo.",
+  "talles": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0239.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0238",
+  "nombre": "Enterito rojo",
+  "cat": "Enteritos",
+  "precio": 10000,
+  "stock": 3,
+  "desc": "Enterito rojo.",
+  "talles": [
+   "3",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0238.webp",
+  "stockVar": {
+   "|3": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "3, 5, 6"
+ },
+ {
+  "id": "GIO-0239",
+  "nombre": "Remera Mi lugar seguro roja",
+  "cat": "Remeras",
+  "precio": 12000,
+  "stock": 4,
+  "desc": "Remera Mi lugar seguro roja.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0236.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0240",
+  "nombre": "Remera Mi lugar seguro blanca",
+  "cat": "Remeras",
+  "precio": 12000,
+  "stock": 4,
+  "desc": "Remera Mi lugar seguro blanca.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0237.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0241",
+  "nombre": "Remera blanca Tachas Kids",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Remera blanca Tachas Kids.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0246.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0242",
+  "nombre": "Remera beba roja",
+  "cat": "Remeras",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Remera beba roja.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261207-wa0247.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0243",
+  "nombre": "Remera roja Salchicha",
+  "cat": "Remeras",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Remera roja Salchicha.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0017.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0244",
+  "nombre": "Remera blanca Patitos",
+  "cat": "Remeras",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Remera blanca Patitos.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0004.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0245",
+  "nombre": "Conjunto de frutas",
+  "cat": "Conjuntos",
+  "precio": 12500,
+  "stock": 8,
+  "desc": "Conjunto de frutas.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0005.webp",
+  "stockVar": {
+   "|2": 2,
+   "|3": 2,
+   "|4": 2,
+   "|5": 2
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0246",
+  "nombre": "Short de algodón rosa",
+  "cat": "Pantalones",
+  "precio": 10500,
+  "stock": 5,
+  "desc": "Short de algodón rosa.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0006.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0247",
+  "nombre": "Body americano Rosi",
+  "cat": "Bodies",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Body americano Rosi.",
+  "talles": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0007.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 4, 5"
+ },
+ {
+  "id": "GIO-0248",
+  "nombre": "Body americano Dinosaurios",
+  "cat": "Bodies",
+  "precio": 8500,
+  "stock": 6,
+  "desc": "Body americano Dinosaurios.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0010.webp",
+  "stockVar": {
+   "|0": 1,
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0249",
+  "nombre": "Body americano Pollito",
+  "cat": "Bodies",
+  "precio": 8500,
+  "stock": 2,
+  "desc": "Body americano Pollito.",
+  "talles": [
+   "0",
+   "2"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0011.webp",
+  "stockVar": {
+   "|0": 1,
+   "|2": 1
+  },
+  "talle": "0, 2"
+ },
+ {
+  "id": "GIO-0250",
+  "nombre": "Remera blanca Kids",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Remera blanca Kids.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261208-wa0015.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
  }
 ]
