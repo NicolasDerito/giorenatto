@@ -2922,7 +2922,7 @@
   "nombre": "Conjunto Alicia verde",
   "cat": "Conjuntos",
   "precio": 14500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Conjunto Alicia verde.",
   "talles": [
    "1",
@@ -2937,7 +2937,7 @@
    "|2": 1,
    "|3": 0,
    "|4": 0,
-   "|5": 1
+   "|5": 0
   },
   "talle": "1, 2, 3, 4, 5"
  },
