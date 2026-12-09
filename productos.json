@@ -2130,7 +2130,7 @@
   "nombre": "Vestido Alegría Coral",
   "cat": "Vestidos",
   "precio": 12000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Vestido coral de mangas cortas.",
   "talles": [
    "0",
@@ -2145,7 +2145,7 @@
    "|0": 0,
    "|1": 1,
    "|2": 0,
-   "|3": 1,
+   "|3": 0,
    "|4": 0,
    "|5": 1
   },
