@@ -48,9 +48,18 @@
  const close=document.getElementById("gioHelpClose");
  const fallback=document.querySelector(".flotantes .wa-float");
  if(fallback)fallback.hidden=true;
+ const oso=launch.querySelector(".gio-bear-dance");let frame=0;
+ function bailar(){
+  if(!oso||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  cancelAnimationFrame(frame);oso.classList.remove("is-dancing");
+  frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>oso.classList.add("is-dancing"));});
+ }
+ oso?.addEventListener("animationend",e=>{if(e.animationName==="gio-bear-frames")oso.classList.remove("is-dancing");});
  help.hidden=false;
+ bailar();
+ launch.addEventListener("pointerenter",bailar);
  function toggle(open,focus=true){
-  panel.hidden=!open;launch.setAttribute("aria-expanded",String(open));
+  panel.hidden=!open;launch.setAttribute("aria-expanded",String(open));if(open)bailar();
   if(focus)(open?close:launch)?.focus({preventScroll:true});
  }
  launch.addEventListener("click",()=>toggle(panel.hidden));
@@ -69,43 +78,86 @@
  function accion(label,fn){
   const b=document.createElement("button");b.type="button";b.className="gio-help-action";b.textContent=label;b.addEventListener("click",fn);log.append(b);log.scrollTop=log.scrollHeight;
  }
- const stop=new Set("a al bien buenas con cual cuales de del el en es esta estan estas este hay hola la las los me necesito para por puedo quiero se si son su sus tatu talla tallas talle tenes tienen tu un una unos unas vos venden venden stock disponible disponibles tienen precio sale cuanto busco favor saber saber".split(" "));
+ const aliases={bodys:"body",bodis:"body",bodies:"body",enteritos:"enterito",ajuares:"ajuar",mantas:"manta",vestidos:"vestido",remeras:"remera",conjuntos:"conjunto",pantalones:"pantalon"};
+ const stop=new Set("a al algo alguna algunas alguno algunos ahi bien buena buenas busco buscaba busca buscame con cual cuales cuesta cuesta de del decime donde el ella en es esta estan estas este hay hola idea ideas la las le lindo lo los mandame marcamelo me menos mi mira mirame modelo mostra mostrame necesitas necesito para por podes podrias precio prendas presentame puedo que queres queria quiero recomendacion recomendaciones recomendame recomendar regalo regalar se si son stock sugerime talle talles talla tallas tenes tienen tu un una unas unos ustedes vende venden ver vez vos cuanto sale hasta desde mejor muestra gustaria bueno paso puedes podés argentina pesos rs mil porfa favor disponible disponibles".split(" "));
+ const regaloCats=["Ajuar","Conjuntos","Enteritos","Mantas"];
+ let contexto=null,modo="";
+ function precioTope(q){
+  const found=q.match(/(?:hasta|menos de|presupuesto(?: de)?|\$)\s*\$?\s*(\d[\d.,]*)\s*(mil|k)?\b/i)||q.match(/^(\d[\d.,]*)\s*(mil|k)\b/i);
+  if(!found)return 0;
+  const n=Number(found[1].replace(/[.,]/g,""));
+  return n>0? n*(found[2]?1000:1):0;
+ }
+ function opcionesProducto(p,terms,talle){
+  const colores=p.colores?.length?p.colores.map(c=>c.nombre):[""];
+  const talles=p.talles?.length?p.talles:[""];
+  const out=[];
+  colores.forEach(c=>talles.forEach(t=>{
+   const v=talleVisible(p,t);
+   if(Number(stockCombo(p,c,t))<=0||talle&&textoBusqueda(v)!==talle&&textoBusqueda(t)!==talle)return;
+   const corpus=textoBusqueda([p.nombre,p.cat,c,t,v].join(" "));
+   if(terms.every(k=>corpus.includes(k)||k==="body"&&corpus.includes("bodies")))out.push({color:c,talle:v});
+  }));
+  return out;
+ }
+ function tarjeta(p,variantes){
+   const e=document.createElement("div");e.className="gio-help-card";
+   const raw=p.img||p.colores?.find(c=>c.foto)?.foto;
+   let u;try{u=new URL(raw,location.href)}catch{}
+   const im=document.createElement(u?.origin===location.origin&&u.pathname.startsWith("/assets/products/")?"img":"span");
+   im.className="gio-help-thumb";
+   if(im.tagName==="IMG"){im.src=u.href;im.alt="";im.loading="lazy";}
+   const txt=document.createElement("div"), title=document.createElement("strong"), meta=document.createElement("small");
+   title.textContent=p.nombre;
+   const details=[...new Set(variantes.map(({color,talle})=>[color,talle].filter(Boolean).join(" · ")).filter(Boolean))];
+   meta.textContent=[fmt(precioLista(p)),...details.slice(0,2)].join(" · ");
+   txt.append(title,meta);
+   const open=document.createElement("button");open.type="button";open.className="gio-help-action";open.textContent="Ver prenda";open.setAttribute("aria-label","Ver "+p.nombre);
+   open.addEventListener("click",()=>{toggle(false,false);abrirModal(p.id);});
+   e.append(im,txt,open);log.append(e);
+ }
  function responder(text){
-  const q=textoBusqueda(text).replace(/[^a-z0-9 -]/g," ").replace(/\s+/g," ").trim();
-  if(!q)return "Escribime una prenda o tocá un tema para empezar.";
-  if(/(^| )(envio|envios|correo|entrega|entregas|envian|mandan)( |$)/.test(q))return "Hacemos envíos a todo el país. El costo se calcula con tu provincia y código postal antes de pagar. También podés retirar sin cargo en Quilmes.";
-  if(/(^| )(retiro|retirar|retirolo|local|direccion|ubicacion|quilmes)( |$)/.test(q))return "Podés retirar sin cargo en Outlet Quilmes, local G1, Av. Hipólito Yrigoyen 85. La tienda te avisa cuando tu pedido está listo.";
-  if(/(^| )(pago|pagos|pagar|transferencia|cuotas|mercado pago)( |$)/.test(q))return "Podés pagar online con Mercado Pago o coordinar por WhatsApp una transferencia con 20% de descuento en prendas. La ficha muestra los dos importes antes de agregar al carrito.";
-  if(/(^| )(cambio|cambios|devolucion)( |$)/.test(q))return "Hay cambios por talle o modelo dentro de 15 días, con etiqueta y sin uso. Para coordinar, escribinos por WhatsApp.";
-  if(/^(stock|disponibles?|hay stock)$/.test(q))return "Decime el nombre o tipo de prenda. Por ejemplo: «ajuar celeste» o «enterito 3-6».";
-  if(/^(talles?|tallas?|guia de talles)( |$)/.test(q)&&q.split(" ").length<=4){accion("Abrir guía de talles",()=>{toggle(false,false);abrirTalles();});return "Los talles varían según el modelo. Mirá la guía de medidas o escribime el nombre de la prenda para ver qué talles tiene.";}
-  const terms=q.split(" ").filter(x=>x.length>1&&!stop.has(x)).map(x=>({bodys:"body",bodis:"body",enteritos:"enterito",ajuares:"ajuar"}[x]||x));
-  let opciones=terms.length?PRODUCTOS.filter(enVenta).filter(p=>{
-    const colores=p.colores?.length?p.colores.map(c=>c.nombre):[""];
-    const talles=p.talles?.length?p.talles:[""];
-    return colores.some(color=>talles.some(talle=>{
-      if(Number(stockCombo(p,color,talle))<=0)return false;
-      const t=textoBusqueda([p.nombre,p.cat,color,talle,talleVisible(p,talle)].join(" "));
-      return terms.every(k=>t.includes(k)||k==="body"&&t.includes("bodies"));
-    }));
-  }).slice(0,3):[];
-  if(opciones.length){
-    opciones.forEach(p=>accion("Ver "+p.nombre,()=>{toggle(false,false);abrirModal(p.id);}));
-    return "Encontré estas opciones con stock en el catálogo:\n"+opciones.map(p=>{
-      const ts=(p.talles||[]).filter(t=>hayVariante(p,t)).map(t=>talleVisible(p,t));
-      return "• "+p.nombre+(ts.length?" · "+ts.join(", "):"")+" · "+fmt(precioLista(p));
-    }).join("\n")+"\nAbrí la ficha para confirmar el color y talle.";
+  const raw=textoBusqueda(text).replace(/[–—]/g,"-").replace(/\s+/g," ").trim();
+  const q=raw.replace(/[^a-z0-9 -]/g," ").replace(/\s+/g," ").trim();
+  const pedirGuia=/^(talles?|tallas?|guia de talles)$/.test(q);
+  if(!q)return ["Contame qué buscás, o tocá «Ideas de regalo»."];
+  if(/\b(cambios?|devolucion)\b/.test(q))return ["¿No le quedó? Hay cambios de talle o modelo dentro de 15 días, con etiqueta y sin uso. El equipo te ayuda a coordinar por WhatsApp."];
+  if(/\b(seguimiento|mi pedido|mi compra|tracking)\b/.test(q))return ["No puedo ver pedidos ni datos personales. El equipo puede revisar tu compra por WhatsApp."];
+  if(/\b(envios?|correo|entregas?|envian|mandan|despacho)\b/.test(q))return ["Enviamos a todo el país. En la compra podés calcular el costo con provincia y código postal antes de pagar. Si estás cerca, también podés retirar sin cargo en Quilmes."];
+  if(/\b(retiro|retirar|direccion|ubicacion|local)\b/.test(q))return ["Retirás sin cargo en Outlet Quilmes, local G1, Av. Hipólito Yrigoyen 85. Te avisan cuando tu pedido esté listo."];
+  if(/\b(pagos?|pagar|transferencia|cuotas|mercado pago)\b/.test(q))return ["En cada ficha ves el precio de lista y el de transferencia por separado. Podés pagar online con Mercado Pago o coordinar por WhatsApp una transferencia con 20% de descuento en prendas."];
+  if(pedirGuia){return ["Los talles cambian según el modelo. Podés comparar las medidas en la guía o decirme qué prenda y talle estás buscando.",null,true];}
+  if(/^(tengo un presupuesto|por presupuesto)$/.test(q)){
+    modo=contexto?.gift?"regalo":"presupuesto";
+    return ["¿Hasta cuánto querés gastar? Por ejemplo: «hasta $25.000». Si sabés el talle o el tipo de prenda, agregalo y te muestro opciones."];
   }
-  if(/^(hola|buenas|gracias|buenos dias|buenas tardes)$/.test(q))return "¡Hola! Puedo ayudarte con stock, talles, envíos, retiro o medios de pago.";
-  return "No encontré una respuesta segura para eso. Probá con el nombre de una prenda o tocá «Prefiero hablar por WhatsApp» para que te ayude una persona.";
+  if(/^(stock|disponibles?|hay stock|hola|buenas|gracias|buenos dias|buenas tardes)$/.test(q))return ["Decime qué estás buscando. Por ejemplo: «ajuar celeste», «enterito 3-6 meses» o «regalo para recién nacido hasta $25.000»."];
+  let tope=precioTope(raw);
+  const range=q.match(/\b(0|3|6|9|12|18|24)\s*(?:a|-)\s*(3|6|9|12|18|24|36)\s*(?:m|meses)?\b/);
+  let talle=range?range[1]+"-"+range[2]+"m":/\b(rn|recien nacido|recien nacida)\b/.test(q)?"rn":"";
+  let gift=modo==="regalo"||/\b(regal[oa]r?|regalito|nacimiento|baby shower|primer regalo)\b/.test(q);
+  let query=q.replace(/\b(recien nacido|recien nacida|rn|baby shower)\b/g," ");
+  if(range)query=query.replace(range[0]," ");
+  let terms=query.split(" ").filter(x=>x.length>1&&!stop.has(x)&&!/^[0-9-]+$/.test(x)&&!/^\d+[km]$/.test(x)&&x!=="meses").map(x=>aliases[x]||x);
+  if(contexto&&(modo||tope||talle)&&terms.length===0&&!/\b(regalo|regalito)\b/.test(q)){talle=talle||contexto.talle;gift=gift||contexto.gift;terms=contexto.terms;}
+  modo="";
+  if(!terms.length&&!talle&&!gift&&!tope)return ["Para recomendarte algo, necesito un dato más: el talle, qué tipo de prenda buscás o cuánto querés gastar. Si preferís hablar con alguien, tenés WhatsApp acá abajo."];
+  if(!gioCatalogListo)return ["Todavía no pude confirmar el stock del catálogo. Podés intentar de nuevo en un momento o consultar por WhatsApp."];
+  contexto={talle,gift,terms};
+  const productos=PRODUCTOS.filter(enVenta).filter(p=>!tope||precioLista(p)<=tope).map(p=>[p,opcionesProducto(p,terms,talle)]).filter(([,v])=>v.length);
+  if(gift&&!terms.length)productos.sort(([a],[b])=>(Number(!regaloCats.includes(a.cat))-Number(!regaloCats.includes(b.cat)))||precioLista(a)-precioLista(b));
+  else if(tope)productos.sort(([a],[b])=>precioLista(a)-precioLista(b));
+  const seleccion=productos.slice(0,3);
+  if(!seleccion.length)return ["No veo opciones con stock que cumplan esos filtros. Si tenés flexibilidad, probemos otro talle o presupuesto. También podés preguntarle al equipo por WhatsApp."];
+  return [(gift?"Para regalar, miraría estas opciones":"Encontré estas opciones con stock")+(tope?" hasta "+fmt(tope)+" a precio de lista":"")+". Tocá «Ver prenda» para elegir el talle o el color.",seleccion];
  }
  function consulta(text){
    agregarBurbuja(text,true);
-   const before=log.children.length;
-   const respuesta=responder(text);
-   const acciones=[...log.children].slice(before);
-   agregarBurbuja(respuesta,false);
-   acciones.forEach(n=>log.append(n));while(log.children.length>24)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;
+   const [mensaje,productos,guia]=responder(text);
+   agregarBurbuja(mensaje,false);
+   if(guia)accion("Abrir guía de talles",()=>{toggle(false,false);abrirTalles();});
+   productos?.forEach(([p,v])=>tarjeta(p,v));
+   while(log.children.length>24)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;
  }
  form.addEventListener("submit",e=>{e.preventDefault();const text=input.value.trim();if(!text)return;input.value="";consulta(text);});
  help.querySelectorAll("[data-help-topic]").forEach(b=>b.addEventListener("click",()=>consulta(b.dataset.helpTopic)));

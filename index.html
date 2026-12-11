@@ -875,6 +875,24 @@ body.bloqueo-scroll #gioHelp{display:none}
 .flotantes .wa-float[hidden]{display:none!important}
 .flotantes:has(.wa-float[hidden]){bottom:calc(74px + env(safe-area-inset-bottom))}
 body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
+
+/* Personaje animado y recomendaciones: no invade el carrito. */
+#gioHelp .gio-help-launch{flex-direction:column;gap:0;padding:0;min-width:82px;background:transparent;border:0;box-shadow:none}
+#gioHelp .gio-help-tag{display:block;font-size:.7rem;background:#fffdfa;border:1px solid #dfc0af;border-radius:999px;padding:5px 8px;box-shadow:0 5px 15px #5f342618}
+.gio-bear-dance{width:76px;height:76px;display:block;background:url("assets/osito-giorenatto-baile.webp") no-repeat 0 0/200% 200%;filter:drop-shadow(0 4px 4px #58352124);transform-origin:center 85%;transform:rotate(var(--gio-tilt,0deg));transition:transform .2s ease}
+.gio-help .gio-bear-dance.is-dancing{animation:gio-bear-frames .9s steps(1,end) 1,gio-bear-bounce .9s ease-out 1}
+@keyframes gio-bear-frames{0%,100%{background-position:0 0}25%{background-position:100% 0}50%{background-position:0 100%}75%{background-position:100% 100%}}
+@keyframes gio-bear-bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-4deg)}55%{transform:translateY(-8px) rotate(3deg)}78%{transform:translateY(-3px) rotate(-2deg)}}
+#gioHelp .gio-help-panel{bottom:104px;max-height:min(575px,calc(100dvh - 125px));width:min(377px,calc(100vw - 24px))}
+#gioHelp #gioHelpLog{min-height:70px;max-height:282px}
+#gioHelp .gio-help-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px;border:1px solid #e6cfc0;border-radius:10px;background:#fffaf7}
+.gio-help-card img,.gio-help-thumb{width:44px;height:48px;object-fit:cover;border-radius:7px;background:#f1dfd3}
+.gio-help-card strong,.gio-help-card small{display:block;line-height:1.3;overflow-wrap:anywhere}
+.gio-help-card strong{font-size:.78rem}.gio-help-card small{font-size:.71rem;color:#725145;margin-top:3px}
+.gio-help-card .gio-help-action{padding-inline:8px;white-space:nowrap}
+.flotantes:has(.wa-float[hidden]){bottom:calc(111px + env(safe-area-inset-bottom))}
+@media(max-width:450px){.gio-bear-dance{width:58px;height:58px}#gioHelp .gio-help-launch{min-width:66px}#gioHelp .gio-help-tag{font-size:.64rem;padding:4px 6px}#gioHelp .gio-help-panel{bottom:84px;max-height:calc(100dvh - 106px)}.flotantes:has(.wa-float[hidden]){bottom:calc(91px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#gioHelp .gio-bear-dance{animation:none!important}}
 </style>
 <style id="mejoras-20260924">
 .modal-acciones{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
@@ -936,7 +954,7 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 @media(max-height:550px){.modal-navidad-imagen{height:100px}.modal-navidad-cuerpo{padding:10px 15px}.modal-navidad-titulo{font-size:1.35rem;margin-bottom:5px}.modal-navidad-detalle{margin-bottom:8px}}
 </style>
 <link rel="stylesheet" href="assets/giorenatto5.css?v=93">
-<script defer src="assets/giorenatto5.js?v=93"></script>
+<script defer src="assets/giorenatto5.js?v=94"></script>
 <script defer src="assets/gio5-banner.js"></script>
 </head>
 <body>
@@ -1102,14 +1120,14 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 
 <!-- Ayuda de compra: solo abre por iniciativa del visitante. -->
 <div class="gio-help" id="gioHelp" hidden>
-  <button class="gio-help-launch" id="gioHelpLaunch" type="button" aria-label="Ayuda con el osito de Giorenatto" aria-expanded="false" aria-controls="gioHelpPanel"><span class="gio-bear-avatar" aria-hidden="true"></span><span class="gio-help-tag" aria-hidden="true">¿Te ayudo?</span></button>
+  <button class="gio-help-launch" id="gioHelpLaunch" type="button" aria-label="Ayuda con el osito de Giorenatto" aria-expanded="false" aria-controls="gioHelpPanel"><span class="gio-bear-dance" aria-hidden="true"></span><span class="gio-help-tag" aria-hidden="true">Te ayudo a elegir</span></button>
   <section class="gio-help-panel" id="gioHelpPanel" aria-label="Ayuda de Giorenatto" hidden>
     <div class="gio-help-head"><div class="gio-bear-avatar" aria-hidden="true"></div><div><strong>El osito de Giorenatto</strong><small>Ayuda automática de la tienda</small></div><button type="button" id="gioHelpClose" aria-label="Cerrar ayuda">×</button></div>
-    <div id="gioHelpLog" role="log" aria-live="polite" aria-relevant="additions"><p class="gio-help-bubble">¡Hola! ¿Buscás una prenda o necesitás ayuda con talles, envíos o retiro?</p></div>
+    <div id="gioHelpLog" role="log" aria-live="polite" aria-relevant="additions"><p class="gio-help-bubble">¡Hola! Soy el osito de Giorenatto. Decime para quién es, qué talle usás o cuánto querés gastar y te muestro opciones con stock.</p></div>
     <div class="gio-help-topics" aria-label="Consultas rápidas">
-      <button type="button" data-help-topic="Stock">Stock</button><button type="button" data-help-topic="Talles">Talles</button><button type="button" data-help-topic="Envíos">Envíos</button><button type="button" data-help-topic="Retiro">Retiro</button>
+      <button type="button" data-help-topic="Busco un regalo">Ideas de regalo</button><button type="button" data-help-topic="Tengo un presupuesto">Por presupuesto</button><button type="button" data-help-topic="Talles">Talles</button><button type="button" data-help-topic="Envíos y retiro">Envíos y retiro</button>
     </div>
-    <form id="gioHelpForm" class="gio-help-form"><label class="gio-help-sr" for="gioHelpInput">Tu consulta</label><input id="gioHelpInput" maxlength="140" autocomplete="off" placeholder="Ej.: ¿Hay ajuar celeste?" required><button type="submit">Enviar</button></form>
+    <form id="gioHelpForm" class="gio-help-form"><label class="gio-help-sr" for="gioHelpInput">Tu consulta</label><input id="gioHelpInput" maxlength="140" autocomplete="off" placeholder="Ej.: regalo para RN hasta $25.000" required><button type="submit">Enviar</button></form>
     <button type="button" class="gio-help-human" id="gioHelpHuman">Prefiero hablar por WhatsApp <span aria-hidden="true">↗</span></button>
   </section>
 </div>
@@ -6148,8 +6166,9 @@ restaurarCarrito();renderNav();renderDestacados();renderGrupos();actualizar();
 // A11Y: los diálogos cerrados no deben ser alcanzables con Tab
 ["drawer","modalOv","tallesOv"].forEach(id=>{const el=document.getElementById(id);if(el&&"inert" in el)el.inert=true;});
 // Catálogo dinámico: si existe productos.json (editado desde el Admin), se usa en vez del array fijo.
+let gioCatalogListo=false;
 fetch("productos.json").then(r=>r.ok?r.json():null).then(lista=>{
-  if(lista&&Array.isArray(lista)&&lista.length){PRODUCTOS.splice(0,PRODUCTOS.length,...lista);CATS.length=0;CATS.push(...new Set(PRODUCTOS.map(p=>p.cat)));Object.keys(carrito).forEach(k=>delete carrito[k]);restaurarCarrito();renderNav();renderDestacados();renderGrupos();actualizar();}
+  if(lista&&Array.isArray(lista)&&lista.length){gioCatalogListo=true;PRODUCTOS.splice(0,PRODUCTOS.length,...lista);CATS.length=0;CATS.push(...new Set(PRODUCTOS.map(p=>p.cat)));Object.keys(carrito).forEach(k=>delete carrito[k]);restaurarCarrito();renderNav();renderDestacados();renderGrupos();actualizar();}
 }).catch(()=>{});
 // Vuelta desde Mercado Pago
 (function(){const q=new URLSearchParams(location.search);const pago=q.get("pago");if(!pago)return;
