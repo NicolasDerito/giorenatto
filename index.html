@@ -793,6 +793,88 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 #drawer.gio-checkout-full #mp-btn:hover{background:#613d2e;border-color:#613d2e}
 #drawer.gio-checkout-full #transfer-btn{background:#fffdfa;color:#684031;border:1px solid #ba9481}
 #drawer.gio-checkout-full #transfer-btn:hover{background:#f3e5dc}
+
+/* Categorías sin recortes y un camino claro a la compra. */
+#catbar[role="group"]{display:block;padding-block:12px 8px;overflow:visible}
+#catbar .gio-catalog-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:10px;margin-bottom:14px}
+#catbar .gio-catalog-search{display:grid;gap:5px;min-width:0;font-weight:800;font-size:.84rem;color:#4a3228}
+#catbar .gio-catalog-search input,#catbar .gio-catalog-tools select{width:100%;min-width:0;min-height:46px;border:1px solid #bd9c89;border-radius:10px;background:#fffdfa;color:#39251e;padding:9px 12px;font:500 1rem var(--texto)}
+#catbar .gio-search-clear{grid-row:2;grid-column:1/-1;justify-self:start;background:transparent;border:0;padding:4px 0;font-weight:700;color:#6c3a2a;text-decoration:underline;cursor:pointer}
+#catbar [hidden],.gio5-cat[hidden],#gio5-menu [hidden]{display:none!important}
+#catbar .gio-category-list{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#catbar .gio-category-list .chip{min-height:42px;padding:8px 13px;white-space:nowrap;background:#fffdfa;border:1px solid #ceb4a4;color:#513429;border-radius:999px}
+#catbar .gio-category-list .chip.on{background:#713e30;border-color:#713e30;color:white}
+#catbar .gio-results-count{margin-top:8px;color:#71564a;font-size:.8rem}
+.catbar:has(.gio-category-list){position:static!important}
+#catalogo{scroll-margin-top:124px}
+.gio5-header .gio5-cart.cart-btn,#modalAdd,.gio5-hero .gio5-primary,.card .add:not(:disabled),#drawer #checkoutNext:not(:disabled){background:#713e30!important;color:#fff!important;border:1px solid #713e30!important;min-height:44px;font-weight:800}
+.gio5-header .gio5-cart.cart-btn:hover,#modalAdd:not(:disabled):hover,.gio5-hero .gio5-primary:hover,.card .add:not(:disabled):hover,#drawer #checkoutNext:not(:disabled):hover{background:#572d21!important;border-color:#572d21!important}
+#modalAdd:disabled{background:#e8ddd6!important;color:#5e4b43!important;border-color:#e8ddd6!important}
+#modalAdd{width:100%;min-height:49px}
+.gio5-header .gio5-cart #cartCount{background:#fff5ed;color:#602e22}
+.gio5-header .gio5-search input{font-size:1rem}
+.gio5-header .gio5-search{border-color:#bd9c89;background:#fffdfa}
+#catbar :focus-visible,#modalAdd:focus-visible,.gio5-cart:focus-visible{outline:2px solid #9a573f;outline-offset:3px}
+@media(max-width:680px){
+ #catbar .gio-catalog-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #catbar .gio-catalog-search{grid-column:1/-1}
+ #catbar .gio-category-list .chip{font-size:.78rem;padding-inline:11px}
+ #catalogo{scroll-margin-top:88px}
+ .gio5-header .gio5-cart.cart-btn{padding:8px 9px!important;min-width:44px}
+}
+
+.card .foot{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.card .add{width:100%;height:auto;min-height:44px;padding:8px;font:800 .88rem/1.2 var(--texto)}
+.card .add:disabled{background:#e8ddd6!important;color:#5e4b43!important;border:1px solid #e8ddd6!important}
+.card .price-badge,.modal-price small{color:#754b39;font-weight:700}
+.modal-price .gio-price-main{display:block;font-weight:600;line-height:1.14;margin-bottom:4px}
+#modalBox .modal-sec{background:transparent;border:1px solid #cfb6a6;box-shadow:none;color:#684839}
+#modalBox .modal-sec:hover{background:#f5e9e1}
+
+/* El osito de portada acompaña cada paso; cuatro vistas con un solo archivo WebP. */
+#como .pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#como .paso{padding:0 0 14px;min-height:0;overflow:hidden;border-radius:18px;background:#fffdfa}
+#como .paso::before,#como .paso::after{display:none}
+.gio-paso-escena{width:100%;aspect-ratio:1;position:relative;background:#f3dbcf url("assets/osito-giorenatto-4-pasos.webp") no-repeat;background-size:200% 200%;border-bottom:1px solid #ead2c4}
+.gio-paso-carrito{background-position:0 0}.gio-paso-datos{background-position:100% 0}.gio-paso-pago{background-position:0 100%}.gio-paso-entrega{background-position:100% 100%}
+.gio-paso-escena span{position:absolute;left:10px;bottom:10px;min-width:31px;padding:5px 7px;text-align:center;border:1px solid #ead2c4;border-radius:999px;background:#fffdfa;color:#724733;font-weight:800;font-size:.73rem}
+#como .paso h4{margin:12px 12px 5px;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.18}
+#como .paso>p{padding:0 12px;margin:0;font-size:.82rem;line-height:1.42}
+@media(max-width:800px){#como .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){#como .pasos{gap:8px}#como .paso h4{margin-inline:8px}#como .paso>p{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#como .paso{transition:none}#como .paso:hover{transform:none}}
+
+/* Una ayuda accesible que no interrumpe ni cubre los controles de compra. */
+#gioHelp[hidden],#gioHelpPanel[hidden]{display:none!important}
+body.bloqueo-scroll #gioHelp{display:none}
+.gio-help{position:fixed;right:clamp(12px,2.4vw,27px);bottom:max(12px,env(safe-area-inset-bottom));z-index:72;font-family:var(--texto)}
+.gio-help-launch{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;min-height:50px;background:#fffdfa;color:#644032;border:1px solid #dcbba8;box-shadow:0 8px 24px #4c2e1b22;border-radius:999px;cursor:pointer;font:800 .79rem var(--texto)}
+.gio-bear-avatar{width:41px;height:41px;flex:none;border-radius:50%;background:#f5ddcf url("assets/hero-osito-celeste.webp") 12% 8%/390% auto no-repeat;border:1px solid #eed7ca;transform:rotate(var(--gio-tilt,0deg));transition:transform .22s ease}
+.gio-help-launch:hover .gio-bear-avatar{transform:rotate(var(--gio-tilt,-7deg)) scale(1.07)}
+.gio-help-panel{width:min(352px,calc(100vw - 24px));max-height:min(540px,calc(100dvh - 82px));position:absolute;right:0;bottom:61px;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#fffdfa;color:#492e24;border:1px solid #e1c7b8;box-shadow:0 14px 48px #45271930;animation:gio-menu-reveal .22s ease-out both}
+.gio-help-head{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#f8e9df;border-bottom:1px solid #eedacf}
+.gio-help-head strong,.gio-help-head small{display:block}.gio-help-head strong{font-size:.93rem}.gio-help-head small{font-size:.72rem;color:#79574a}
+.gio-help-head .gio-bear-avatar{animation:gio-bear-wave .48s ease 1}
+@keyframes gio-bear-wave{0%,100%{transform:rotate(0)}38%{transform:rotate(-9deg) scale(1.07)}70%{transform:rotate(6deg)}}
+#gioHelpClose{margin-left:auto;width:38px;height:38px;border:1px solid #e2c7b8;border-radius:50%;background:#fffdfa;color:#674231;font-size:20px;cursor:pointer}
+#gioHelpLog{display:flex;flex-direction:column;gap:7px;min-height:86px;max-height:246px;overflow:auto;overscroll-behavior:contain;padding:12px}
+.gio-help-bubble{margin:0;max-width:95%;padding:8px 10px;border-radius:10px;background:#f5e9df;font-size:.85rem;line-height:1.43;overflow-wrap:anywhere;white-space:pre-line}
+.gio-help-bubble.is-visitor{background:#713e30;color:#fff;align-self:flex-end}
+.gio-help-topics{display:flex;gap:5px;flex-wrap:wrap;padding:3px 10px 8px}
+.gio-help-topics button,.gio-help-action{background:#fffdfa;color:#713e30;border:1px solid #ddc2b2;border-radius:999px;min-height:36px;padding:4px 8px;font:700 .78rem var(--texto);cursor:pointer}
+.gio-help-action{align-self:flex-start;border-radius:9px}
+.gio-help-form{display:flex;gap:6px;padding:0 10px 4px}
+.gio-help-form input{width:100%;min-width:0;min-height:42px;border:1px solid #c6a896;color:#442c22;border-radius:9px;font:500 16px var(--texto);padding:6px 8px;background:white}
+.gio-help-form button{min-height:42px;border:0;border-radius:9px;background:#713e30;color:white;font:800 .82rem var(--texto);padding:5px 10px;cursor:pointer}
+.gio-help-human{margin:0 10px 5px;padding:6px 0;min-height:34px;text-align:left;background:none;border:0;color:#714634;font:700 .77rem var(--texto);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#gioHelp :focus-visible{outline:2px solid #985238;outline-offset:2px}
+.gio-help-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:460px){.gio-help-tag{display:none}.gio-help-launch{padding:4px}.gio-help-panel{bottom:57px}}
+@media(prefers-reduced-motion:reduce){.gio-help-panel,.gio-help-head .gio-bear-avatar{animation:none}.gio-help .gio-bear-avatar{transition:none;transform:none}}
+
+.flotantes .wa-float[hidden]{display:none!important}
+.flotantes:has(.wa-float[hidden]){bottom:calc(74px + env(safe-area-inset-bottom))}
+body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 </style>
 <style id="mejoras-20260924">
 .modal-acciones{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
@@ -853,8 +935,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .modal-navidad :is(button):focus-visible{outline:3px solid #4a3729;outline-offset:2px}
 @media(max-height:550px){.modal-navidad-imagen{height:100px}.modal-navidad-cuerpo{padding:10px 15px}.modal-navidad-titulo{font-size:1.35rem;margin-bottom:5px}.modal-navidad-detalle{margin-bottom:8px}}
 </style>
-<link rel="stylesheet" href="assets/giorenatto5.css?v=90">
-<script defer src="assets/giorenatto5.js?v=90"></script>
+<link rel="stylesheet" href="assets/giorenatto5.css?v=93">
+<script defer src="assets/giorenatto5.js?v=93"></script>
 <script defer src="assets/gio5-banner.js"></script>
 </head>
 <body>
@@ -885,18 +967,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <header id="header" class="encabezado gio5-header">
   <div class="gio5-header-main gio5-wrap">
     <div class="gio5-left"><button type="button" class="gio5-iconbutton gio5-menu-btn" id="gio5-menu-btn" aria-controls="gio5-menu" aria-expanded="false" aria-label="Abrir menú">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="gio5-mini">GIORENATTO · BEBÉS Y NIÑOS</span></div>
+      <svg class="gio5-menu-glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="gio-line-top" d="M5 8h14"/><path class="gio-line-mid" d="M5 12h14"/><path class="gio-line-bottom" d="M5 16h14"/></svg><span class="gio-menu-label" aria-hidden="true">Menú</span></button><span class="gio5-mini">GIORENATTO · BEBÉS Y NIÑOS</span></div>
     <a class="gio5-logo" href="#arriba" aria-label="Giorenatto · inicio"><img src="logo.webp" alt="Logo original de Giorenatto" width="185" height="76" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span class="gio5-wordmark">Giorenatto<span class="gio5-logoline">PRENDAS PARA LOS MÁS PEQUEÑOS</span></span></a>
-    <div class="gio5-right"><label class="gio5-search" aria-label="Buscar productos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="search" autocomplete="off" placeholder="Buscar prendas" oninput="onSearch()"></label>
+    <div class="gio5-right"><label class="gio5-search" aria-label="Buscar productos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="search" autocomplete="off" placeholder="Buscar prendas o talles" aria-label="Buscar prendas o talles" oninput="onSearch(this)"></label>
       <button type="button" class="gio5-iconbutton gio5-search-btn" id="gio5-search-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
       <button type="button" class="gio5-cart cart-btn" onclick="abrirCarrito()" aria-haspopup="dialog" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.5h11.6l2.2-8.5H6"/><circle cx="10" cy="20" r="1.1"/><circle cx="18" cy="20" r="1.1"/></svg><span>Mi carrito</span><span class="cart-count" id="cartCount" style="display:none">0</span><span class="cart-cupon" id="cartCupon" hidden>Descuento</span></button>
     </div>
   </div>
-  <nav class="gio5-menu" id="gio5-menu" aria-label="Navegación principal"><a href="#arriba">Inicio</a><a href="#catalogo" onclick="gio5Filtrar('Bodies')">Bodies</a><a href="#catalogo" onclick="gio5Filtrar('Conjuntos')">Conjuntos</a><a href="#catalogo" onclick="gio5Filtrar('Enteritos')">Enteritos</a><a href="#catalogo" onclick="gio5Filtrar('Vestidos')">Vestidos</a><a href="#catalogo" onclick="gio5Filtrar('Accesorios')">Accesorios</a><a href="nosotros.html">Nosotros</a></nav>
+  <nav class="gio5-menu" id="gio5-menu" aria-label="Navegación principal"><div class="gio5-menu-inner"><div class="gio5-menu-intro"><span>Giorenatto · Bebés y niños</span><strong>Encontrá algo lindo</strong></div><div class="gio5-menu-links"><a href="#arriba" onclick="seleccionarCategoria('')">Inicio</a><a href="#catalogo" data-gio-available="Bodies" onclick="gio5Filtrar('Bodies')">Bodies</a><a href="#catalogo" data-gio-available="Conjuntos" onclick="gio5Filtrar('Conjuntos')">Conjuntos</a><a href="#catalogo" data-gio-available="Enteritos" onclick="gio5Filtrar('Enteritos')">Enteritos</a><a href="#catalogo" data-gio-available="Vestidos" onclick="gio5Filtrar('Vestidos')">Vestidos</a><a href="#catalogo" data-gio-available="@accesorios" onclick="gio5Filtrar('Accesorios')">Accesorios</a><a href="nosotros.html" class="gio5-menu-story">Nosotros <span aria-hidden="true">↗</span></a></div></div></nav>
 </header>
 <main id="arriba">
 <!-- ══ hero ══ -->
-<section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BEBÉS Y NIÑOS</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa de bebé y primera infancia para Navidad, Reyes y los días de calor. Elegí el talle, armá tu regalo y consultanos si necesitás una mano.</p><a href="#catalogo" class="gio5-primary">Ver ropa para regalar <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
+<section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BEBÉS Y NIÑOS</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa para bebés y niños, para regalar o para todos los días. Encontrá su talle y elegí envío o retiro sin cargo en Quilmes.</p><a href="#catalogo" class="gio5-primary">Ver prendas disponibles <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>20% OFF por transferencia · 3 cuotas sin interés</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h16v15H4zM20 14h5l4 5v5h-9M8 24a3 3 0 1 0 6 0m9 0a3 3 0 1 0 6 0"/></svg></span><div><strong>Envíos a todo el país</strong><small>Opciones según tu destino</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v14H5zM4 14l3-9h18l3 9M12 28V19h8v9"/></svg></span><div><strong>Retiro en Quilmes</strong><small>Outlet · Local G1</small></div></article>
@@ -936,13 +1018,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
       <p class="rotulo">Cómo comprar</p>
       <h2>Cuatro pasos y <em>listo</em></h2>
       <div class="raya"></div>
-      <p>Elegí las prendas y el medio de pago: online con Mercado Pago al precio de lista, o por transferencia con 20% OFF enviando tu pedido por WhatsApp.</p>
+      <p>Desde elegir su talle hasta recibir el paquete: te mostramos cómo comprar en Giorenatto.</p>
     </div>
     <div class="pasos">
-      <article class="paso"><p class="num">01</p><div class="ico">🛍️</div><h4>Elegís y sumás</h4><p>Armás el pedido con talle y color desde el catálogo.</p></article>
-      <article class="paso"><p class="num">02</p><div class="ico">📝</div><h4>Completás tus datos</h4><p>Elegís envío o retiro en Quilmes antes de pagar.</p></article>
-      <article class="paso"><p class="num">03</p><div class="ico">💳</div><h4>Elegís cómo pagar</h4><p>Pagá online con Mercado Pago al precio de lista o enviá el pedido por WhatsApp para coordinar la transferencia con 20% OFF.</p></article>
-      <article class="paso"><p class="num">04</p><div class="ico">📦</div><h4>Recibís o retirás</h4><p>Envío a todo el país por correo, o retiro sin cargo en el local.</p></article>
+      <article class="paso"><div class="gio-paso-escena gio-paso-carrito" aria-hidden="true"><span>01</span></div><h4>Elegís y sumás</h4><p>Elegí la prenda, el talle y el color. Sumala al carrito.</p></article>
+      <article class="paso"><div class="gio-paso-escena gio-paso-datos" aria-hidden="true"><span>02</span></div><h4>Completás tus datos</h4><p>Dejanos tus datos y elegí envío o retiro en Quilmes.</p></article>
+      <article class="paso"><div class="gio-paso-escena gio-paso-pago" aria-hidden="true"><span>03</span></div><h4>Elegís cómo pagar</h4><p>Pagá online con Mercado Pago o coordiná por WhatsApp una transferencia con 20% OFF.</p></article>
+      <article class="paso"><div class="gio-paso-escena gio-paso-entrega" aria-hidden="true"><span>04</span></div><h4>Recibís o retirás</h4><p>Envío a todo el país por correo, o retiro sin cargo en el local.</p></article>
     </div>
     <div class="faq">
       <details><summary>¿Hacen envíos a todo el país?</summary><p>Sí 🚚 Hacemos envíos a todo el país por correo. El costo se calcula según provincia y código postal; desde $75.000 de lista, el envío es gratis. Si no se puede cotizar, te lo confirmamos antes de cobrar.</p></details>
@@ -954,12 +1036,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
     </div>
   </div>
 </section>
-<section class="resenas envoltura" aria-labelledby="resenasTitle"><h2 id="resenasTitle">Reseñas de clientes</h2><p>Este espacio queda preparado para opiniones reales verificadas. Todavía no hay reseñas cargadas.</p><div class="resenas-grid" data-slots="4" hidden>
-  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
-  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
-  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
-  <article class="resena"><h3 data-nombre="">Nombre real</h3><p data-localidad="">Localidad real</p><blockquote data-comentario="">Comentario verificado</blockquote></article>
-</div></section>
 </main>
 
 <!-- ══ footer ══ -->
@@ -1022,6 +1098,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <a class="wa-float" href="#" role="button" onclick="waConsulta();return false" title="Escribinos por WhatsApp" aria-label="Escribinos por WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16.003 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.257.59 4.463 1.71 6.408L3.2 28.8l6.56-1.71a12.74 12.74 0 0 0 6.24 1.59h.005c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.332-6.635-3.75-9.052A12.716 12.716 0 0 0 16.003 3.2Zm0 23.36h-.004a10.63 10.63 0 0 1-5.42-1.485l-.388-.23-4.028 1.055 1.075-3.928-.253-.403a10.6 10.6 0 0 1-1.626-5.67c0-5.867 4.774-10.64 10.646-10.64a10.57 10.57 0 0 1 7.522 3.122 10.57 10.57 0 0 1 3.116 7.526c0 5.868-4.774 10.646-10.64 10.646Zm5.837-7.972c-.32-.16-1.893-.934-2.186-1.04-.293-.107-.507-.16-.72.16-.213.32-.826 1.04-1.013 1.253-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.573-1.588-.951-.848-1.593-1.895-1.78-2.215-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.539-.72-.549l-.613-.011c-.213 0-.56.08-.853.4-.293.32-1.12 1.094-1.12 2.667 0 1.573 1.146 3.093 1.306 3.307.16.213 2.253 3.44 5.46 4.823.763.33 1.358.526 1.822.674.766.243 1.463.209 2.014.127.614-.092 1.893-.774 2.16-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373Z"/></svg>
   </a>
+</div>
+
+<!-- Ayuda de compra: solo abre por iniciativa del visitante. -->
+<div class="gio-help" id="gioHelp" hidden>
+  <button class="gio-help-launch" id="gioHelpLaunch" type="button" aria-label="Ayuda con el osito de Giorenatto" aria-expanded="false" aria-controls="gioHelpPanel"><span class="gio-bear-avatar" aria-hidden="true"></span><span class="gio-help-tag" aria-hidden="true">¿Te ayudo?</span></button>
+  <section class="gio-help-panel" id="gioHelpPanel" aria-label="Ayuda de Giorenatto" hidden>
+    <div class="gio-help-head"><div class="gio-bear-avatar" aria-hidden="true"></div><div><strong>El osito de Giorenatto</strong><small>Ayuda automática de la tienda</small></div><button type="button" id="gioHelpClose" aria-label="Cerrar ayuda">×</button></div>
+    <div id="gioHelpLog" role="log" aria-live="polite" aria-relevant="additions"><p class="gio-help-bubble">¡Hola! ¿Buscás una prenda o necesitás ayuda con talles, envíos o retiro?</p></div>
+    <div class="gio-help-topics" aria-label="Consultas rápidas">
+      <button type="button" data-help-topic="Stock">Stock</button><button type="button" data-help-topic="Talles">Talles</button><button type="button" data-help-topic="Envíos">Envíos</button><button type="button" data-help-topic="Retiro">Retiro</button>
+    </div>
+    <form id="gioHelpForm" class="gio-help-form"><label class="gio-help-sr" for="gioHelpInput">Tu consulta</label><input id="gioHelpInput" maxlength="140" autocomplete="off" placeholder="Ej.: ¿Hay ajuar celeste?" required><button type="submit">Enviar</button></form>
+    <button type="button" class="gio-help-human" id="gioHelpHuman">Prefiero hablar por WhatsApp <span aria-hidden="true">↗</span></button>
+  </section>
 </div>
 
 <!-- ══ modal guía de talles ══ -->
@@ -5338,7 +5428,7 @@ const carrito={};
 function guardarCarrito(){try{sessionStorage.setItem("gio_carrito",JSON.stringify(Object.entries(carrito).map(([k,i])=>[k,i.producto.id,i.color||"",i.talle||"",i.cantidad])));}catch(e){}}
 function restaurarCarrito(){try{const d=JSON.parse(sessionStorage.getItem("gio_carrito")||"[]");d.forEach(([k,id,color,talle,n])=>{const p=PRODUCTOS.find(x=>x.id===id);if(!p||!(Number(p.precio)>0))return;const st=stockCombo(p,color||null,talle||null);if(st<=0)return;carrito[k]={producto:p,color,talle,cantidad:Math.min(n,st)};});}catch(e){}restaurarCupon();}
 const CATS=[...new Set(PRODUCTOS.map(p=>p.cat))];
-let filtroTalle="", busqueda="", filtroEdad="";
+let filtroTalle="", busqueda="", filtroEdad="", filtroCategoria="";
 const TALLE_EQ={"0":"RN","1":"0-3m","2":"3-6m","3":"6-9m","4":"9-12m","5":"12-18m","6":"18-24m","0-3":"0-3m","0-3 meses":"0-3m","3-6 meses":"3-6m","6-9 meses":"6-9m","6-9":"6-9m","9-12 meses":"9-12m","9-12M":"9-12m","9-12":"9-12m","12-18 meses":"12-18m","12-18M":"12-18m","18 meses":"18-24m","18M":"18-24m","24 meses":"24-36m","24M":"24-36m","36 meses":"24-36m","36M":"24-36m"};
 const TALLE_ORDEN=["RN","0-3m","3-6m","6-9m","9-12m","12-18m","18-24m","24-36m","Talle 4","Talle 6","Talle 8","Talle 10","Talle 12","Talle 14","Único"];
 function esNino(p){const ts=p.talles||[];return ts.some(t=>["8","10","12","14"].includes(String(t))) || (!["Bodies","Enteritos","Ajuar"].includes(p.cat)&&ts.length>1&&ts.every(t=>["4","6","8","10","12","14"].includes(String(t)))&&ts.some(t=>["4","6"].includes(String(t))));}
@@ -5349,30 +5439,71 @@ function slug(c){return "cat-"+c.toLowerCase().normalize("NFD").replace(/[^a-z]/
 
 function tallesDisponibles(){
   const set=new Set();
-  PRODUCTOS.filter(p=>Number(p.precio)>0).forEach(p=>tallesDe(p).forEach(t=>set.add(t)));
+  PRODUCTOS.filter(enVenta).forEach(p=>(p.talles||[]).forEach(t=>{if(hayVariante(p,t))set.add(talleVisible(p,t));}));
   return [...set].sort((a,b)=>{const x=TALLE_ORDEN.indexOf(a),y=TALLE_ORDEN.indexOf(b);return (x<0?100:x)-(y<0?100:y)||a.localeCompare(b,"es",{numeric:true});});
 }
+const categoriasMenu={Accesorios:["Accesorios","Juguetes","Medias","Mantas"]};
+function hayVariante(p,t){
+  return (p.colores?.length?p.colores.map(c=>c.nombre):[""]).some(c=>Number(stockCombo(p,c,t))>0);
+}
+function enVenta(p){
+  return Number(p.precio)>0 && !!(p.img||p.colores?.some(c=>c.foto)) &&
+    (p.talles?.length?p.talles:[""]).some(t=>hayVariante(p,t));
+}
+function catsPara(c){return c==="@accesorios"?categoriasMenu.Accesorios:[c];}
+function textoBusqueda(v){return v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
 function renderNav(){
-  const catsConFoto=CATS.filter(cat=>PRODUCTOS.some(p=>p.cat===cat && Number(p.precio)>0 && (p.img||(p.colores&&p.colores.length))));
-  document.getElementById("catbar").innerHTML=
-    `<button type="button" class="chip pill on" aria-pressed="true" onclick="scrollTo0()">Todo</button>`+
-    catsConFoto.map(c=>`<button type="button" class="chip pill" aria-pressed="false" onclick="irA('${slug(c)}')">${esc(c)}</button>`).join("")+
-    `<span class="conteo">${PRODUCTOS.filter(p=>Number(p.precio)>0).length} prendas</span>`+
-    `<label class="quick-search" for="catalogSearch">Buscar <input id="catalogSearch" type="search" placeholder="Nombre, categoría o talle" oninput="onSearch()" autocomplete="off"></label>`+
-    `<select id="filtroEdad" aria-label="Filtrar por edad" onchange="onEdad()"><option value="">Todas las edades</option><option value="bebe">Bebés (0–36m)</option><option value="nino">Niños (4–14)</option></select>`+
-    `<div class="talle-filter"><label for="selTalle">Talle:</label><select id="selTalle" aria-label="Filtrar por talle" onchange="onTalle()"><option value="">Por talles</option>${tallesDisponibles().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select></div>`;
+  const productos=PRODUCTOS.filter(enVenta);
+  const disponibles=[...new Set(productos.map(p=>p.cat))];
+  if(filtroCategoria&&!catsPara(filtroCategoria).some(c=>disponibles.includes(c)))filtroCategoria="";
+  const catbar=document.getElementById("catbar");
+  catbar.innerHTML=
+    `<div class="gio-catalog-tools"><label class="gio-catalog-search" for="catalogSearch"><span>Buscar en la tienda</span><input id="catalogSearch" type="search" placeholder="Ej.: enterito, manta o talle RN" oninput="onSearch(this)" autocomplete="off"></label><button type="button" class="gio-search-clear" id="gioSearchClear" onclick="limpiarBusqueda()" hidden>Borrar búsqueda</button>
+    <select id="filtroEdad" aria-label="Filtrar por edad" onchange="onEdad()"><option value="">Todas las edades</option><option value="bebe">Bebés</option><option value="nino">Niños</option></select>
+    <select id="selTalle" aria-label="Filtrar por talle" onchange="onTalle()"><option value="">Todos los talles</option>${tallesDisponibles().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select></div>
+    <div class="gio-category-list" role="group" aria-label="Categorías con stock">${["",...disponibles].map(c=>`<button type="button" class="chip pill" data-gio-cat="${esc(c)}" aria-pressed="false">${esc(c||"Todo")}</button>`).join("")}</div>
+    <p class="gio-results-count" role="status" id="gioResults"></p>`;
+  catbar.querySelectorAll("[data-gio-cat]").forEach(btn=>btn.onclick=()=>seleccionarCategoria(btn.dataset.gioCat));
+  document.getElementById("catalogSearch").value=document.getElementById("search")?.value||"";
+  document.getElementById("gioSearchClear").hidden=!busqueda;
+  document.getElementById("selTalle").value=filtroTalle;
+  document.getElementById("filtroEdad").value=filtroEdad;
+  document.querySelectorAll("#gio5-menu [data-gio-available], .gio5-cat[data-gio-available]").forEach(el=>{
+    el.hidden=!catsPara(el.dataset.gioAvailable).some(c=>disponibles.includes(c));
+  });
 }
 function scrollTo0(){window.scrollTo({top:0,behavior:'smooth'})}
 function irA(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+function seleccionarCategoria(c,scroll=false){
+  filtroCategoria=c;filtroTalle="";filtroEdad="";limpiarBusqueda(false);
+  const a=document.getElementById("selTalle"),b=document.getElementById("filtroEdad");
+  if(a)a.value="";if(b)b.value="";
+  renderGrupos();
+  if(scroll)irA("catalogo");
+}
+function gio5Filtrar(c){seleccionarCategoria(c==="Accesorios"?"@accesorios":c||"",true);}
 function onTalle(){filtroTalle=document.getElementById("selTalle").value;renderGrupos();}
-function onSearch(){busqueda=((document.activeElement?.id==="catalogSearch"?document.getElementById("catalogSearch")?.value:document.getElementById("search")?.value)||"").toLowerCase().trim();renderGrupos();}
 function onEdad(){filtroEdad=document.getElementById("filtroEdad").value;renderGrupos();}
-
+function limpiarBusqueda(render=true){
+  ["search","catalogSearch"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  busqueda="";const b=document.getElementById("gioSearchClear");if(b)b.hidden=true;
+  if(render){renderGrupos();document.getElementById("catalogSearch")?.focus();}
+}
+function onSearch(el){
+  const v=el?.value||"";
+  ["search","catalogSearch"].forEach(id=>{const other=document.getElementById(id);if(other&&other!==el)other.value=v;});
+  busqueda=textoBusqueda(v);
+  if(busqueda)filtroCategoria="";
+  const b=document.getElementById("gioSearchClear");if(b)b.hidden=!busqueda;
+  renderGrupos();
+  if(el?.id==="search"&&busqueda)irA("catalogo");
+}
 function pasaFiltro(p){
-  if(filtroTalle && !tallesDe(p).includes(filtroTalle))return false;
-  if(filtroEdad && (filtroEdad==="nino")!==esNino(p))return false;
-  if(busqueda && !(p.nombre.toLowerCase().includes(busqueda)||p.cat.toLowerCase().includes(busqueda)||tallesDe(p).some(t=>t.toLowerCase().includes(busqueda))))return false;
-  return true;
+  if(filtroCategoria&&!catsPara(filtroCategoria).includes(p.cat))return false;
+  if(filtroTalle&&!(p.talles||[]).some(t=>talleVisible(p,t)===filtroTalle&&hayVariante(p,t)))return false;
+  if(filtroEdad&&(filtroEdad==="nino")!==esNino(p))return false;
+  const corpus=textoBusqueda([p.nombre,p.cat,...tallesDe(p)].join(" "));
+  return busqueda.split(/\s+/).every(t=>corpus.includes(t));
 }
 
 // Destacados numerados (Propuesta A): fila editorial con foto, número y precio real
@@ -5387,7 +5518,7 @@ function destacadoHTML(p,i){
       <p class="cat">${esc(p.cat)}</p>
       <h3>${esc(p.nombre)}</h3>
       <p>${esc(p.desc||"")}</p>
-      <div class="fila"><span class="precio">${p.precio>0?fmt(precioTransferencia(p)):'Consultar'}</span>${talle?`<span class="talle">${esc(talle)}</span>`:''}${agotado?'<span class="talle">Agotado</span>':''}</div>
+      <div class="fila"><span class="precio">${p.precio>0?fmt(precioLista(p)):'Consultar'}</span>${talle?`<span class="talle">${esc(talle)}</span>`:''}${agotado?'<span class="talle">Agotado</span>':''}</div>
     </div>
     <div class="foto">${fotoHtml}<span class="ver">Ver ficha →</span></div>
   </article>`;
@@ -5402,14 +5533,23 @@ function renderGrupos(){
   let total=0;
   CATS.forEach(cat=>{
     // Los productos sin precio quedan pendientes en admin y fuera de la tienda pública.
-    const items=PRODUCTOS.filter(p=>p.cat===cat && Number(p.precio)>0 && stockTotal(p)>0 && (p.img||(p.colores&&p.colores.length)) && pasaFiltro(p));
+    const items=PRODUCTOS.filter(p=>p.cat===cat && enVenta(p) && pasaFiltro(p));
     if(items.length===0)return;
     total+=items.length;
     html+=`<div class="cat-group" id="${slug(cat)}"><div class="group-head"><h2>${esc(cat)}</h2><span class="count">${items.length}</span><div class="rule"></div></div><div class="grid">${items.map(p=>cardHTML(p)).join("")}</div></div>`;
   });
-  if(total===0){html=`<div class="no-results"><span class="e">🔍</span>No encontramos prendas con ese filtro.<br>Probá con otra búsqueda o talle.</div>`;}
+  if(total===0){html=`<div class="no-results"><span class="e">🔍</span>No encontramos prendas con ese filtro.<br>Probá con otra búsqueda o talle, o tocá «Todo» para volver a ver el catálogo.</div>`;}
   cont.innerHTML=html;
-  document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display='');
+  document.querySelectorAll("#catbar [data-gio-cat]").forEach(btn=>{
+    const on=btn.dataset.gioCat===filtroCategoria;
+    btn.classList.toggle("on",on);btn.setAttribute("aria-pressed",String(on));
+  });
+  document.querySelectorAll("#gio5-menu a").forEach(link=>{
+    const selected=link.dataset.gioAvailable?link.dataset.gioAvailable===filtroCategoria:link.getAttribute("href")==="#arriba"&&!filtroCategoria&&!busqueda&&!filtroTalle&&!filtroEdad;
+    if(selected)link.setAttribute("aria-current","true");else link.removeAttribute("aria-current");
+  });
+  const cuenta=document.getElementById("gioResults");
+  if(cuenta)cuenta.textContent=total===1?"1 producto disponible":total+" productos disponibles";
 }
 function cardHTML(p,fav){
   const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id).reduce((s,i)=>s+i.cantidad,0);
@@ -5417,7 +5557,7 @@ function cardHTML(p,fav){
   const talleAlt=(p.talles||[]).length?`, talles del modelo: ${tallesDe(p).join(', ')}`:'';
   const img=p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
   const COLOR_HEX={rosa:'#f2b8c6',celeste:'#a8d8ea',blanco:'#f7f4ef',azul:'#8db3d9',verde:'#b5cc9e','verde oliva':'#a9a083',bordo:'#8e3b3b',gris:'#b9b4ac',crudo:'#ede3d0',beige:'#e8dcc5',amarillo:'#f4d67a',naranja:'#f2a65a',lila:'#c9b8e0',negro:'#3a3a3a'};
-  const precio=p.precio>0?`<div class="price-stack"><span class="precio">${fmt(precioTransferencia(p))}</span><span class="price-badge">20% OFF transferencia</span><span class="price-quota">3 cuotas sin interés de ${fmt(precioCuota(p))}</span><span class="price-list">Lista: ${fmt(precioLista(p))}</span></div>`:`<span class="precio consult">Consultar</span>`;
+  const precio=p.precio>0?`<div class="price-stack"><span class="precio">${fmt(precioLista(p))}</span><span class="price-badge">${fmt(precioTransferencia(p))} por transferencia (20% OFF)</span><span class="price-quota">3 cuotas sin interés de ${fmt(precioCuota(p))}</span></div>`:`<span class="precio consult">Consultar</span>`;
   return `<div class="card" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Ver ficha de ${esc(p.nombre)}" onclick="abrirModal('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModal('${esc(p.id)}')}">
     <div class="glare"></div>
     <div class="thumb">${img}
@@ -5429,7 +5569,7 @@ function cardHTML(p,fav){
       ${p.colores&&p.colores.length>1?`<div class="card-colores">${p.colores.map(c=>{const hex=COLOR_HEX[(c.nombre||'').toLowerCase()];return `<span class="c-dot" ${hex?`style="background:${hex}"`:`style="background-image:url('${esc(c.foto)}')"`} title="${esc(c.nombre)}"></span>`;}).join("")}</div>`:""}
       <div class="talle">${p.talles?('Talles: '+esc(tallesDe(p).join(' · '))):(p.id==='GIO-0018'?'Medida: 90 × 70 cm':(p.talle?('Talle '+esc(p.talle)):'Consultar talle'))}</div>
       <div class="foot">${precio}
-        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+p.nombre):('Agregar '+p.nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?`abrirModal('${esc(p.id)}')`:`agregar('${esc(p.id)}')`}" ${agotado||!p.precio?'disabled':''}>+</button>
+        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+p.nombre):('Agregar '+p.nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?`abrirModal('${esc(p.id)}')`:`agregar('${esc(p.id)}')`}" ${agotado||!p.precio?'disabled':''}>${agotado?'Agotado':p.talles||p.colores?'Elegir talle':'Agregar'}</button>
       </div>
     </div>
   </div>`;
@@ -5481,7 +5621,7 @@ function abrirModal(id){
   const donde=[colorSel,talleSel?talleVisible(p,talleSel):''].filter(Boolean).join(' · ');
   const estado=sinStock?{cls:'stock-out',txt:'Agotado'}:(st<=2?{cls:'stock-low',txt:(st===1?'¡Última unidad!':'Quedan '+st+' unidades')}:{cls:'stock-ok',txt:'Disponible'});
   const stockTag=`<span class="stock-tag ${estado.cls}">${sinStock?'Agotado':(st<=2?(st===1?'¡Última!':'Quedan '+st):'Disponible')}</span>`;
-  const precio=p.precio>0?`<div class="modal-price">${fmt(precioTransferencia(p))} <small>20% OFF transferencia</small><span>3 cuotas sin interés de ${fmt(precioCuota(p))} · Lista: ${fmt(precioLista(p))}</span></div>`:`<div class="modal-price consult">Consultar precio</div>`;
+  const precio=p.precio>0?`<div class="modal-price"><strong class="gio-price-main">${fmt(precioLista(p))}</strong><small>${fmt(precioTransferencia(p))} por transferencia (20% OFF)</small><span>3 cuotas sin interés de ${fmt(precioCuota(p))}</span></div>`:`<div class="modal-price consult">Consultar precio</div>`;
   const stockState=`<div class="stock-state ${estado.cls}" role="status">${esc(estado.txt)}${sinStock?'':(' · '+esc(donde||'sin variantes')+(st>2?(' · '+st+' unidades'):''))}</div>`;
   const stockNote=enCarrito>0?`<div class="modal-stock-note">Ya tenés ${enCarrito} de esta combinación en el carrito.</div>`:'';
   const selectorColor=p.colores&&p.colores.length>1?`<div class="var-block"><div class="var-label">Color</div><div class="modal-colores">${p.colores.map((c,i)=>{
@@ -5499,7 +5639,7 @@ function abrirModal(id){
     relHTML='<div class="modal-rel"><div class="modal-rel-t">Combiná con</div><div class="modal-rel-l">';
     for(const q of rel){
       const frel=(q.colores&&q.colores.length)?q.colores[0].foto:(q.img||"");
-      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img src="'+esc(frel)+'" alt="" loading="lazy" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(precioTransferencia(q))+' transferencia</span></button>';
+      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img src="'+esc(frel)+'" alt="" loading="lazy" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(precioLista(q))+'</span></button>';
     }
     relHTML+='</div></div>';
   }
@@ -5520,8 +5660,8 @@ function abrirModal(id){
         <div class="row"><b>Detalle</b> <span>${esc(p.desc||"")}</span></div><div class="row"><b>¿Es un regalo?</b> <span>Cambios por talle o modelo dentro de 15 días, con etiqueta y sin uso.</span></div>
       </div>
       <div class="modal-acciones">
-        <button type="button" class="modal-sec" onclick="abrirTalles()">📏 Tabla de talles</button>
-        <button type="button" class="modal-sec" onclick="waConsulta()">💬 Preguntar por WhatsApp</button>
+        <button type="button" class="modal-sec" onclick="abrirTalles()">Guía de talles</button>
+        <button type="button" class="modal-sec" onclick="waConsulta()">Consultar por WhatsApp</button>
       </div>
       ${relHTML}
     </div>`;
@@ -6054,7 +6194,7 @@ function abrirTalles(){const ov=document.getElementById("tallesOv");ultimoFoco=d
 function cerrarTalles(e){if(e&&e.target!==document.getElementById("tallesOv")&&e.type==="click"&&!e.target.classList.contains("talles-close"))return;const ov=document.getElementById("tallesOv");ov.classList.remove("open");ov.inert=true;sincronizarBloqueo();if(ultimoFoco&&document.contains(ultimoFoco)){ultimoFoco.focus();ultimoFoco=null;}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarModal();cerrarTalles();cerrarCarrito();}});
 </script>
-<script>function gio5Filtrar(cat){filtroTalle="";filtroEdad="";busqueda="";const age=document.getElementById("filtroEdad"),size=document.getElementById("selTalle"),search=document.getElementById("catalogSearch");if(age)age.value="";if(size)size.value="";if(search)search.value="";renderGrupos();document.querySelectorAll('#grupos .cat-group').forEach(g=>g.style.display=!cat||g.id===slug(cat)?'':'none');document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})}</script>
+
 <script>
 // Esta página es la única que inserta el modal: admin.html no carga este código.
 (function(){

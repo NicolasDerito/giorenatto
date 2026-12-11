@@ -95,3 +95,38 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #8b6
 @media(max-width:760px){.card .thumb{aspect-ratio:4/5}}
 
 #gio5-menu[hidden]{display:none!important}
+
+/* Boutique navigation: clear current category and a quick, calm reveal. */
+#gio5-menu{padding:0!important;overflow:visible}
+#gio5-menu[hidden]{display:none!important}
+#gio5-menu.is-open{animation:gio-menu-reveal .25s cubic-bezier(.22,.8,.32,1) both;transform-origin:top center}
+@keyframes gio-menu-reveal{from{opacity:0;transform:translateY(-7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.gio5-menu-inner{width:min(100%,1150px);margin:auto;padding:6px 18px 9px}
+.gio5-menu-intro{display:none}
+.gio5-menu-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px}
+#gio5-menu .gio5-menu-links a{display:inline-flex;align-items:center;gap:6px;position:relative;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:999px;color:#634135;font-weight:750;text-decoration:none;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+#gio5-menu .gio5-menu-links a:hover{background:#f6e9e0;border-color:#e7d1c0;color:#633426;transform:translateY(-1px)}
+#gio5-menu .gio5-menu-links a[aria-current]{color:#713e30;background:#f4e4db;border-color:#e2cbbd}
+#gio5-menu .gio5-menu-links a[aria-current]::before{content:"";width:5px;height:5px;border-radius:50%;background:#87513d;flex:none}
+#gio5-menu .gio5-menu-links .gio5-menu-story{margin-left:4px;background:transparent;color:#775445;border-color:#e7d1c0}
+#gio5-menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding-inline:9px;border:1px solid #e7d1c0;border-radius:12px;background:#fffdfa;color:#684435}
+#gio5-menu-btn:hover,#gio5-menu-btn[aria-expanded="true"]{background:#f9eee6;color:#713e30}
+#gio5-menu-btn .gio-menu-label{font:700 .79rem/1 Manrope,system-ui,sans-serif}
+#gio5-menu-btn path{transform-box:fill-box;transform-origin:center;transition:transform .2s ease, opacity .15s ease}
+#gio5-menu-btn[aria-expanded="true"] .gio-line-top{transform:translateY(4px) rotate(45deg)}
+#gio5-menu-btn[aria-expanded="true"] .gio-line-mid{opacity:0}
+#gio5-menu-btn[aria-expanded="true"] .gio-line-bottom{transform:translateY(-4px) rotate(-45deg)}
+#gio5-menu-btn:focus-visible,#gio5-menu a:focus-visible{outline:2px solid #9a573f;outline-offset:2px}
+@media(max-width:620px){
+ #gio5-menu{left:10px;right:10px;background:#fffdfa;box-shadow:0 18px 44px #53302029}
+ #gio5-menu.is-open{display:block;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain}
+ #gio5-menu .gio5-menu-inner{padding:14px}
+ .gio5-menu-intro{display:grid;gap:3px;padding:5px 5px 13px;border-bottom:1px solid #ecdfd4;margin-bottom:11px}
+ .gio5-menu-intro span{color:#825749;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+ .gio5-menu-intro strong{font:500 1.62rem/1.1 Georgia,serif;color:#442d22}
+ .gio5-menu-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #gio5-menu .gio5-menu-links a{min-height:43px;padding:8px 10px;border-radius:10px;border-color:#ecded4;font-size:.83rem;white-space:normal}
+ #gio5-menu .gio5-menu-links .gio5-menu-story{margin:0;grid-column:1/-1;justify-content:space-between}
+ #gio5-menu-btn .gio-menu-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){#gio5-menu.is-open{animation:none}#gio5-menu-btn path,#gio5-menu .gio5-menu-links a{transition:none}}
