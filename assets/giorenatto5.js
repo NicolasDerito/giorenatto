@@ -1,7 +1,19 @@
 /* Giorenatto 5.0 staging UX extras — no remote purchases */
 (function(){
  const nav=document.getElementById('gio5-menu'); const toggle=document.getElementById('gio5-menu-btn');
- if(toggle && nav){ toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}})}
+ if(toggle && nav){
+  const desktop=matchMedia('(min-width: 621px)');
+  const setOpen=open=>{
+   nav.hidden=!open;nav.classList.toggle('is-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+  };
+  setOpen(desktop.matches);
+  desktop.addEventListener('change', e=>setOpen(e.matches));
+  toggle.addEventListener('click',()=>setOpen(nav.hidden));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')==='#arriba'){window.gio5SelectedCategory='';document.querySelectorAll('.cat-group').forEach(g=>g.style.display='');}if(!desktop.matches)setOpen(false)}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden&&(!desktop.matches||nav.contains(document.activeElement)||document.activeElement===toggle)){setOpen(false);toggle.focus()}});
+ }
  const searchBtn=document.getElementById('gio5-search-btn');
  if(searchBtn)searchBtn.addEventListener('click',()=>{
   const searchBox=document.querySelector('.gio5-search'),q=document.getElementById('search');

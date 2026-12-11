@@ -93,3 +93,5 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #8b6
 .card .thumb{aspect-ratio:4/5;overflow:hidden;background:#fdf7ee}
 .card .thumb .thumb-img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.card .thumb{aspect-ratio:4/5}}
+
+#gio5-menu[hidden]{display:none!important}
