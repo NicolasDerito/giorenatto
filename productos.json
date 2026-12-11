@@ -358,13 +358,13 @@
   "stock": 1,
   "desc": "Enterito con estampa de selva, algodón suave.",
   "talles": [
-   "3-6"
+   "3-6 meses"
   ],
   "img": "assets/products/enterito-selva.webp",
   "stockVar": {
    "|3-6 meses": 1
   },
-  "talle": "3-6"
+  "talle": "3-6 meses"
  },
  {
   "id": "GIO-0070",
@@ -390,13 +390,13 @@
   "stock": 0,
   "desc": "Remera con estampa de selva, algodón suave.",
   "talles": [
-   "36"
+   "36 meses"
   ],
   "img": "assets/products/remera-selva.webp",
   "stockVar": {
    "|36 meses": 0
   },
-  "talle": "36"
+  "talle": "36 meses"
  },
  {
   "id": "GIO-0072",
@@ -406,15 +406,15 @@
   "stock": 0,
   "desc": "Conjunto de bebé, algodón suave.",
   "talles": [
-   "10",
-   "12"
+   "10 meses",
+   "12 meses"
   ],
   "img": "assets/products/conjunto-cheito.webp",
   "stockVar": {
    "|10 meses": 0,
    "|12 meses": 0
   },
-  "talle": "10, 12"
+  "talle": "10 meses, 12 meses"
  },
  {
   "id": "GIO-0073",
@@ -424,15 +424,15 @@
   "stock": 0,
   "desc": "Enterito verde con estampa Good Vibes, algodón suave.",
   "talles": [
-   "3-6",
-   "6-9"
+   "3-6 meses",
+   "6-9 meses"
   ],
   "img": "assets/products/enterito-good-vibes-verde.webp",
   "stockVar": {
    "|3-6 meses": 0,
    "|6-9 meses": 0
   },
-  "talle": "3-6, 6-9"
+  "talle": "3-6 meses, 6-9 meses"
  },
  {
   "id": "GIO-0074",
@@ -442,15 +442,15 @@
   "stock": 0,
   "desc": "Enterito celeste con estampa Good Vibes, algodón suave.",
   "talles": [
-   "3-6",
-   "6-9"
+   "3-6 meses",
+   "6-9 meses"
   ],
   "img": "assets/products/enterito-good-vibes-celeste.webp",
   "stockVar": {
    "|3-6 meses": 0,
    "|6-9 meses": 0
   },
-  "talle": "3-6, 6-9"
+  "talle": "3-6 meses, 6-9 meses"
  },
  {
   "id": "GIO-0075",
@@ -461,8 +461,8 @@
   "desc": "Body short blanco con volados, algodón suave.",
   "talles": [
    "RN",
-   "0-3",
-   "3-6"
+   "0-3 meses",
+   "3-6 meses"
   ],
   "img": "assets/products/body-short-volados-blanco.webp",
   "stockVar": {
@@ -470,7 +470,7 @@
    "|0-3 meses": 1,
    "|3-6 meses": 1
   },
-  "talle": "RN, 0-3, 3-6"
+  "talle": "RN, 0-3 meses, 3-6 meses"
  },
  {
   "id": "GIO-0076",
@@ -480,15 +480,15 @@
   "stock": 0,
   "desc": "Body short gris con volados, algodón suave.",
   "talles": [
-   "6-12",
-   "9-12"
+   "6-12 meses",
+   "9-12 meses"
   ],
   "img": "assets/products/body-short-volados-gris.webp",
   "stockVar": {
    "|6-12 meses": 0,
    "|9-12 meses": 0
   },
-  "talle": "6-12, 9-12"
+  "talle": "6-12 meses, 9-12 meses"
  },
  {
   "id": "GIO-0077",
@@ -499,14 +499,14 @@
   "desc": "Body short rosa con volados, algodón suave.",
   "talles": [
    "RN",
-   "6-9"
+   "6-9 meses"
   ],
   "img": "assets/products/body-short-volados-rosas.webp",
   "stockVar": {
    "|RN": 1,
    "|6-9 meses": 1
   },
-  "talle": "RN, 6-9"
+  "talle": "RN, 6-9 meses"
  },
  {
   "id": "GIO-0078",
@@ -517,8 +517,8 @@
   "desc": "Body short musculosa beige, algodón suave.",
   "talles": [
    "RN",
-   "6-9",
-   "9-12"
+   "6-9 meses",
+   "9-12 meses"
   ],
   "img": "assets/products/body-short-musculosa-beige.webp",
   "stockVar": {
@@ -526,7 +526,7 @@
    "|6-9 meses": 1,
    "|9-12 meses": 0
   },
-  "talle": "RN, 6-9, 9-12"
+  "talle": "RN, 6-9 meses, 9-12 meses"
  },
  {
   "id": "GIO-0079",
@@ -536,13 +536,13 @@
   "stock": 0,
   "desc": "Body short musculosa azul, algodón suave.",
   "talles": [
-   "0-3"
+   "0-3 meses"
   ],
   "img": "assets/products/body-short-musculosa-azul.webp",
   "stockVar": {
    "|0-3 meses": 0
   },
-  "talle": "0-3"
+  "talle": "0-3 meses"
  },
  {
   "id": "GIO-0080",
@@ -552,13 +552,13 @@
   "stock": 1,
   "desc": "Body short musculosa verde, algodón suave.",
   "talles": [
-   "3-6"
+   "3-6 meses"
   ],
   "img": "assets/products/body-short-musculosa-verde.webp",
   "stockVar": {
    "|3-6 meses": 1
   },
-  "talle": "3-6"
+  "talle": "3-6 meses"
  },
  {
   "id": "GIO-0081",
@@ -568,13 +568,13 @@
   "stock": 1,
   "desc": "Body short musculosa celeste, algodón suave.",
   "talles": [
-   "6-9"
+   "6-9 meses"
   ],
   "img": "assets/products/body-short-musculosa-celeste.webp",
   "stockVar": {
    "|6-9 meses": 1
   },
-  "talle": "6-9"
+  "talle": "6-9 meses"
  },
  {
   "id": "GIO-0082",
@@ -584,13 +584,13 @@
   "stock": 0,
   "desc": "Conjunto beige con estampa de flores, algodón suave.",
   "talles": [
-   "9-12"
+   "9-12 meses"
   ],
   "img": "assets/products/conjunto-flower-beige.webp",
   "stockVar": {
    "|9-12 meses": 0
   },
-  "talle": "9-12"
+  "talle": "9-12 meses"
  },
  {
   "id": "GIO-0083",
@@ -600,15 +600,15 @@
   "stock": 2,
   "desc": "Conjunto verde con estampa de dinosaurios, algodón suave.",
   "talles": [
-   "6-9",
-   "12-18"
+   "6-9 meses",
+   "12-18 meses"
   ],
   "img": "assets/products/conjunto-dinos-verde.webp",
   "stockVar": {
    "|6-9 meses": 1,
    "|12-18 meses": 1
   },
-  "talle": "6-9, 12-18"
+  "talle": "6-9 meses, 12-18 meses"
  },
  {
   "id": "GIO-0084",
@@ -618,9 +618,9 @@
   "stock": 0,
   "desc": "Conjunto rosa con estampa de flores, algodón suave.",
   "talles": [
-   "6-9",
-   "14",
-   "36"
+   "6-9 meses",
+   "14 meses",
+   "36 meses"
   ],
   "img": "assets/products/conjunto-flowers-rosa.webp",
   "stockVar": {
@@ -628,7 +628,7 @@
    "|14 meses": 0,
    "|36 meses": 0
   },
-  "talle": "6-9, 14, 36"
+  "talle": "6-9 meses, 14 meses, 36 meses"
  },
  {
   "id": "GIO-0085",
@@ -638,15 +638,15 @@
   "stock": 1,
   "desc": "Conjunto gris con estampa de flores, algodón suave.",
   "talles": [
-   "12-18",
-   "36"
+   "12-18 meses",
+   "36 meses"
   ],
   "img": "assets/products/conjunto-flowers-gris.webp",
   "stockVar": {
    "|12-18 meses": 1,
    "|36 meses": 0
   },
-  "talle": "12-18, 36"
+  "talle": "12-18 meses, 36 meses"
  },
  {
   "id": "GIO-0086",
@@ -656,15 +656,15 @@
   "stock": 1,
   "desc": "Conjunto gris con estampa de dinosaurios, algodón suave.",
   "talles": [
-   "9-12",
-   "24"
+   "9-12 meses",
+   "24 meses"
   ],
   "img": "assets/products/conjunto-dinos-gris.webp",
   "stockVar": {
    "|9-12 meses": 0,
    "|24 meses": 1
   },
-  "talle": "9-12, 24"
+  "talle": "9-12 meses, 24 meses"
  },
  {
   "id": "GIO-0087",
@@ -692,11 +692,11 @@
   "stock": 3,
   "desc": "Conjunto celeste con estampa de dinosaurios, algodón suave.",
   "talles": [
-   "6-9",
-   "9-12",
-   "12-18",
-   "24",
-   "36"
+   "6-9 meses",
+   "9-12 meses",
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
   ],
   "img": "assets/products/conjunto-dinos-celeste.webp",
   "stockVar": {
@@ -706,7 +706,7 @@
    "|24 meses": 2,
    "|36 meses": 0
   },
-  "talle": "6-9, 9-12, 12-18, 24, 36"
+  "talle": "6-9 meses, 9-12 meses, 12-18 meses, 24 meses, 36 meses"
  },
  {
   "id": "GIO-0089",
@@ -1077,13 +1077,13 @@
   "stock": 1,
   "desc": "Conjunto rústico con estampa de florcitas, algodón suave.",
   "talles": [
-   "24"
+   "24 meses"
   ],
   "img": "assets/products/conjunto-rustico-florcitas.webp",
   "stockVar": {
    "|24 meses": 1
   },
-  "talle": "24"
+  "talle": "24 meses"
  },
  {
   "id": "GIO-0101",
@@ -1093,13 +1093,13 @@
   "stock": 0,
   "desc": "Conjunto beige con estampa de flores y pantalón, algodón suave.",
   "talles": [
-   "24"
+   "24 meses"
   ],
   "img": "assets/products/conjunto-flores-beige.webp",
   "stockVar": {
    "|24 meses": 0
   },
-  "talle": "24"
+  "talle": "24 meses"
  },
  {
   "id": "GIO-0102",
@@ -1109,13 +1109,13 @@
   "stock": 0,
   "desc": "Conjunto rústico beige con estampa de flores y botones en el pantalón, algodón suave.",
   "talles": [
-   "12-18"
+   "12-18 meses"
   ],
   "img": "assets/products/conjunto-rustico-flores.webp",
   "stockVar": {
    "|12-18 meses": 0
   },
-  "talle": "12-18"
+  "talle": "12-18 meses"
  },
  {
   "id": "GIO-0104",
@@ -1125,9 +1125,9 @@
   "stock": 0,
   "desc": "Buzo rústico rosa con estampa de florcitas, algodón suave.",
   "talles": [
-   "12-18",
-   "24",
-   "36"
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
   ],
   "img": "assets/products/buzo-rustico-florcitas-rosa.webp",
   "stockVar": {
@@ -1135,7 +1135,7 @@
    "|24 meses": 0,
    "|36 meses": 0
   },
-  "talle": "12-18, 24, 36"
+  "talle": "12-18 meses, 24 meses, 36 meses"
  },
  {
   "id": "GIO-0105",
@@ -1145,9 +1145,9 @@
   "stock": 0,
   "desc": "Buzo rústico oliva con estampa de elefante, algodón suave.",
   "talles": [
-   "12",
-   "18",
-   "36"
+   "12 meses",
+   "18 meses",
+   "36 meses"
   ],
   "img": "assets/products/buzo-rustico-elefante-oliva.webp",
   "stockVar": {
@@ -1155,7 +1155,7 @@
    "|18 meses": 0,
    "|36 meses": 0
   },
-  "talle": "12, 18, 36"
+  "talle": "12 meses, 18 meses, 36 meses"
  },
  {
   "id": "GIO-0106",
@@ -1165,9 +1165,9 @@
   "stock": 0,
   "desc": "Buzo rústico beige con estampa de florcitas, algodón suave.",
   "talles": [
-   "12-18",
-   "24",
-   "36"
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
   ],
   "img": "assets/products/buzo-rustico-florcitas.webp",
   "stockVar": {
@@ -1175,7 +1175,7 @@
    "|24 meses": 0,
    "|36 meses": 0
   },
-  "talle": "12-18, 24, 36"
+  "talle": "12-18 meses, 24 meses, 36 meses"
  },
  {
   "id": "GIO-0107",
@@ -1185,13 +1185,13 @@
   "stock": 0,
   "desc": "Vestido blanco con estampa de rosas, algodón suave.",
   "talles": [
-   "24"
+   "24 meses"
   ],
   "img": "assets/products/vestido-blanco-rosas.webp",
   "stockVar": {
    "|24 meses": 0
   },
-  "talle": "24"
+  "talle": "24 meses"
  },
  {
   "id": "GIO-0108",
@@ -1201,9 +1201,9 @@
   "stock": 0,
   "desc": "Buzo rústico celeste con estampa de cocodrilo, algodón suave.",
   "talles": [
-   "12",
-   "18",
-   "36"
+   "12 meses",
+   "18 meses",
+   "36 meses"
   ],
   "img": "assets/products/buzo-rustico-cocodrilo-celeste.webp",
   "stockVar": {
@@ -1211,7 +1211,7 @@
    "|18 meses": 0,
    "|36 meses": 0
   },
-  "talle": "12, 18, 36"
+  "talle": "12 meses, 18 meses, 36 meses"
  },
  {
   "id": "GIO-0109",
@@ -1221,13 +1221,13 @@
   "stock": 0,
   "desc": "Vestido rosa con estampa de frutillitas, algodón suave.",
   "talles": [
-   "36"
+   "36 meses"
   ],
   "img": "assets/products/vestido-rosa-frutillita.webp",
   "stockVar": {
    "|36 meses": 0
   },
-  "talle": "36"
+  "talle": "36 meses"
  },
  {
   "id": "GIO-0110",
@@ -1719,11 +1719,11 @@
   "stock": 5,
   "desc": "Conjunto rústico celeste con estampa Cloud Vibes: buzo con cierre y pantalón con elástico.",
   "talles": [
-   "0-3",
-   "3-6",
-   "6-11",
-   "12-24",
-   "36"
+   "0-3 meses",
+   "3-6 meses",
+   "6-11 meses",
+   "12-24 meses",
+   "36 meses"
   ],
   "img": "assets/products/conjunto-cloud-vibes-rustico.webp",
   "stockVar": {
@@ -1733,7 +1733,7 @@
    "|12-24 meses": 1,
    "|36 meses": 1
   },
-  "talle": "0-3, 3-6, 6-11, 12-24, 36"
+  "talle": "0-3 meses, 3-6 meses, 6-11 meses, 12-24 meses, 36 meses"
  },
  {
   "id": "GIO-0141",
@@ -1925,13 +1925,13 @@
   "stock": 1,
   "desc": "Body blanco con estampa de flores azules.",
   "talles": [
-   "0-3"
+   "0-3 meses"
   ],
   "img": "assets/products/body-flowers-azul.webp",
   "stockVar": {
    "|0-3 meses": 1
   },
-  "talle": "0-3"
+  "talle": "0-3 meses"
  },
  {
   "id": "GIO-0151",
@@ -1993,13 +1993,13 @@
   "stock": 1,
   "desc": "Body azul con estampa de estrellas.",
   "talles": [
-   "9-11"
+   "9-11 meses"
   ],
   "img": "assets/products/body-estrellas.webp",
   "stockVar": {
    "|9-11 meses": 1
   },
-  "talle": "9-11"
+  "talle": "9-11 meses"
  },
  {
   "id": "GIO-0155",
@@ -2009,13 +2009,13 @@
   "stock": 0,
   "desc": "Body rosa con estampa de cerezas.",
   "talles": [
-   "12-18"
+   "12-18 meses"
   ],
   "img": "assets/products/body-rosa-cerezas.webp",
   "stockVar": {
    "|12-18 meses": 0
   },
-  "talle": "12-18"
+  "talle": "12-18 meses"
  },
  {
   "id": "GIO-0156",
@@ -2025,13 +2025,13 @@
   "stock": 0,
   "desc": "Body celeste con estampa de animales.",
   "talles": [
-   "6-9"
+   "6-9 meses"
   ],
   "img": "assets/products/body-morley-celeste.webp",
   "stockVar": {
    "|6-9 meses": 0
   },
-  "talle": "6-9"
+  "talle": "6-9 meses"
  },
  {
   "id": "GIO-0157",
@@ -2041,13 +2041,13 @@
   "stock": 0,
   "desc": "Body verde con estampa de animales.",
   "talles": [
-   "12-18"
+   "12-18 meses"
   ],
   "img": "assets/products/body-verde-selva.webp",
   "stockVar": {
    "|12-18 meses": 0
   },
-  "talle": "12-18"
+  "talle": "12-18 meses"
  },
  {
   "id": "GIO-0158",
@@ -2057,13 +2057,13 @@
   "stock": 0,
   "desc": "Legging celeste con estampa de ositos.",
   "talles": [
-   "9-11"
+   "9-11 meses"
   ],
   "img": "assets/products/legging-celeste-ositos.webp",
   "stockVar": {
    "|9-11 meses": 0
   },
-  "talle": "9-11"
+  "talle": "9-11 meses"
  },
  {
   "id": "GIO-0159",
@@ -2073,15 +2073,15 @@
   "stock": 2,
   "desc": "Jardinero con body blanco y estampado de dinosaurios.",
   "talles": [
-   "3-6",
-   "9-12"
+   "3-6 meses",
+   "9-12 meses"
   ],
   "img": "assets/products/jardinero-body-blanco.webp",
   "stockVar": {
    "|3-6 meses": 0,
    "|9-12 meses": 2
   },
-  "talle": "3-6, 9-12"
+  "talle": "3-6 meses, 9-12 meses"
  },
  {
   "id": "GIO-0160",
@@ -3491,15 +3491,15 @@
   "stock": 2,
   "desc": "Conjunto dinos gris Dinosaur Club.",
   "talles": [
-   "6-9",
-   "9-12"
+   "6-9 meses",
+   "9-12 meses"
   ],
   "img": "assets/products/ingreso-20261127-0094.webp",
   "stockVar": {
    "|6-9 meses": 1,
    "|9-12 meses": 1
   },
-  "talle": "6-9, 9-12"
+  "talle": "6-9 meses, 9-12 meses"
  },
  {
   "id": "GIO-0218",
@@ -3509,13 +3509,13 @@
   "stock": 1,
   "desc": "Conjunto Awesome Dude marrón.",
   "talles": [
-   "9-12"
+   "9-12 meses"
   ],
   "img": "assets/products/ingreso-20261127-0098.webp",
   "stockVar": {
    "|9-12 meses": 1
   },
-  "talle": "9-12"
+  "talle": "9-12 meses"
  },
  {
   "id": "GIO-0219",
@@ -3525,13 +3525,13 @@
   "stock": 1,
   "desc": "Conjunto Awesome Dude celeste.",
   "talles": [
-   "9-12"
+   "9-12 meses"
   ],
   "img": "assets/products/ingreso-20261127-0099.webp",
   "stockVar": {
    "|9-12 meses": 1
   },
-  "talle": "9-12"
+  "talle": "9-12 meses"
  },
  {
   "id": "GIO-0220",
@@ -3541,13 +3541,13 @@
   "stock": 1,
   "desc": "Conjunto Awesome Dude verde.",
   "talles": [
-   "9-12"
+   "9-12 meses"
   ],
   "img": "assets/products/ingreso-20261127-0100.webp",
   "stockVar": {
    "|9-12 meses": 1
   },
-  "talle": "9-12"
+  "talle": "9-12 meses"
  },
  {
   "id": "GIO-0221",
@@ -3801,13 +3801,13 @@
   "stock": 1,
   "desc": "Pack x2 de bodys celeste. Talle 0-3 meses.",
   "talles": [
-   "0-3"
+   "0-3 meses"
   ],
   "img": "assets/products/pack-x2-bodys-20261204-0054.webp",
   "stockVar": {
    "|0-3 meses": 1
   },
-  "talle": "0-3"
+  "talle": "0-3 meses"
  },
  {
   "id": "GIO-0235",
