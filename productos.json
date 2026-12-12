@@ -4182,14 +4182,14 @@
   "nombre": "Ajuar algodón pima Rosa (modelo nuevo)",
   "cat": "Ajuar",
   "precio": 17500,
-  "stock": 2,
+  "stock": 1,
   "desc": "Ajuar algodón pima Rosa (modelo nuevo).",
   "talles": [
    "0-3"
   ],
   "img": "assets/products/ajuar-pima-otro-modelo-rosa-20261207.webp",
   "stockVar": {
-   "|0-3": 2
+   "|0-3": 1
   },
   "talle": "0-3"
  }
