@@ -1866,7 +1866,7 @@
   "nombre": "Remera Cute",
   "cat": "Remeras",
   "precio": 12000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Remera blanca con estampa de cerezas.",
   "talles": [
    "0",
@@ -1875,7 +1875,7 @@
   ],
   "img": "assets/products/remera-cute.webp",
   "stockVar": {
-   "|0": 1,
+   "|0": 0,
    "|1": 1,
    "|2": 1
   },
