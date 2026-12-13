@@ -3288,7 +3288,7 @@
   "nombre": "Remera de niña oversize lila",
   "cat": "Remeras",
   "precio": 17500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Remera de niña oversize lila.",
   "talles": [
    "8",
@@ -3297,7 +3297,7 @@
   ],
   "img": "assets/products/ingreso-20261127-remera-de-nina-oversize-lila.webp",
   "stockVar": {
-   "|8": 1,
+   "|8": 0,
    "|10": 1,
    "|12": 1
   },
