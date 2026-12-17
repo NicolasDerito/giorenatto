@@ -3622,7 +3622,7 @@
   "nombre": "Remera a rayas azul",
   "cat": "Remeras",
   "precio": 14900,
-  "stock": 5,
+  "stock": 4,
   "desc": "Remera a rayas azul.",
   "talles": [
    "4",
@@ -3635,7 +3635,7 @@
   "stockVar": {
    "|4": 1,
    "|6": 1,
-   "|8": 1,
+   "|8": 0,
    "|10": 1,
    "|12": 1
   },
