@@ -4192,5 +4192,277 @@
    "|0-3": 1
   },
   "talle": "0-3"
+ },
+ {
+  "id": "GIO-0253",
+  "nombre": "Remera Miss Puppy",
+  "cat": "Remeras",
+  "precio": 16500,
+  "stock": 4,
+  "desc": "Remera blanca con estampa de cachorro y flores.",
+  "talles": [
+   "6",
+   "9",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/remera-miss-puppy-20261217.webp",
+  "stockVar": {
+   "|6": 1,
+   "|9": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 9, 10, 12"
+ },
+ {
+  "id": "GIO-0254",
+  "nombre": "Remera Aurora Morley",
+  "cat": "Remeras",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Remera blanca con pequeñas flores rosas y hojas verdes.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/remera-aurora-morley-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0255",
+  "nombre": "Remera Snoopy Berry",
+  "cat": "Remeras",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Remera blanca estampada con personajes y detalles rojos.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/remera-snoopy-berry-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0256",
+  "nombre": "Remera Petit Rose",
+  "cat": "Remeras",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Remera rosa a rayas finas con pequeñas flores.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/remera-petit-rose-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0257",
+  "nombre": "Vestido Florentina",
+  "cat": "Vestidos",
+  "precio": 15000,
+  "stock": 7,
+  "desc": "Vestido blanco con estampado floral y tiras en los hombros.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/vestido-florentina-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 2,
+   "|5": 2
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0258",
+  "nombre": "Vestido Amelia Baby cotton",
+  "cat": "Vestidos",
+  "precio": 25000,
+  "stock": 4,
+  "desc": "Vestido blanco de baby cotton con flores rosas, mangas con volantes y botones delanteros.",
+  "talles": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/vestido-amelia-baby-cotton-20261217.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0259",
+  "nombre": "Vestido Sofía blanco baby cotton",
+  "cat": "Vestidos",
+  "precio": 20000,
+  "stock": 5,
+  "desc": "Vestido blanco de baby cotton con estampado de mariposas rosas.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/vestido-sofia-blanco-baby-cotton-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0260",
+  "nombre": "Vestido Sofía rosa baby cotton",
+  "cat": "Vestidos",
+  "precio": 20000,
+  "stock": 5,
+  "desc": "Vestido rosa de baby cotton con estampado de mariposas y lazos.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/vestido-sofia-rosa-baby-cotton-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0261",
+  "nombre": "Conjunto Cookie",
+  "cat": "Conjuntos",
+  "precio": 25000,
+  "stock": 3,
+  "desc": "Conjunto de remera y pantalón con estampado de perros, estrellas y flores.",
+  "talles": [
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/conjunto-cookie-20261217.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "3, 4, 5"
+ },
+ {
+  "id": "GIO-0262",
+  "nombre": "Vestido Jazmín negro",
+  "cat": "Vestidos",
+  "precio": 16500,
+  "stock": 4,
+  "desc": "Vestido negro con estampado floral blanco y mangas cortas.",
+  "talles": [
+   "6",
+   "10",
+   "14",
+   "16"
+  ],
+  "img": "assets/products/vestido-jazmin-negro-20261217.webp",
+  "stockVar": {
+   "|6": 1,
+   "|10": 1,
+   "|14": 1,
+   "|16": 1
+  },
+  "talle": "6, 10, 14, 16"
+ },
+ {
+  "id": "GIO-0263",
+  "nombre": "Conjunto Little Lion",
+  "cat": "Conjuntos",
+  "precio": 25000,
+  "stock": 5,
+  "desc": "Conjunto con estampa de pequeños leones y estrellas.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/conjunto-little-lion-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0264",
+  "nombre": "Conjunto gatitos de la fortuna",
+  "cat": "Conjuntos",
+  "precio": 25000,
+  "stock": 2,
+  "desc": "Conjunto de remera y pantalón con estampa de gatitos y peces.",
+  "talles": [
+   "1",
+   "2"
+  ],
+  "img": "assets/products/conjunto-gatitos-de-la-fortuna-20261217.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1
+  },
+  "talle": "1, 2"
  }
 ]
