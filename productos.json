@@ -4406,7 +4406,7 @@
   "nombre": "Vestido Jazmín negro",
   "cat": "Vestidos",
   "precio": 16500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Vestido negro con estampado floral blanco y mangas cortas.",
   "talles": [
    "6",
@@ -4416,7 +4416,7 @@
   ],
   "img": "assets/products/vestido-jazmin-negro-20261217.webp",
   "stockVar": {
-   "|6": 1,
+   "|6": 0,
    "|10": 1,
    "|14": 1,
    "|16": 1
