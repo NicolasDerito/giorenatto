@@ -4008,7 +4008,7 @@
   "nombre": "Remera blanca Patitos",
   "cat": "Remeras",
   "precio": 12500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera blanca Patitos.",
   "talles": [
    "2",
@@ -4019,7 +4019,7 @@
   ],
   "img": "assets/products/ingreso-20261208-wa0004.webp",
   "stockVar": {
-   "|2": 1,
+   "|2": 0,
    "|3": 0,
    "|4": 1,
    "|5": 1,
