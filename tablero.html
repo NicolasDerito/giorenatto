@@ -90,7 +90,8 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   <div class="sec">Lo más vendido</div>
   <div class="card" id="top"></div>
   <div class="pie">Alquiler del puesto: $38.000 por día hasta el 26/11/2026 y $60.000 por día desde el 27/11/2026. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
-  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bSalir">Salir</button></div>
+  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bExport" disabled>Descargar CSV (Excel)</button><button class="ref" id="bSalir">Salir</button></div>
+  <div class="pie" style="margin-top:8px">Exporta el período seleccionado, con una fila por venta cargada en el tablero. Abrilo con Excel; no incluye compras, caja ni ventas web/MP.</div>
 </div>
 <div id="porton">
   <div class="login">
@@ -108,7 +109,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   function alquilerDelDia(f){ return f >= "2026-11-27" ? 60000 : 38000; }
   var DEF = ["2026-10-12"];
   var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
-  var ventas = [], periodo = "todo", mesElegido = hoy().slice(0,7);
+  var ventas = [], cargadas = false, periodo = "todo", mesElegido = hoy().slice(0,7);
   function $(id){ return document.getElementById(id); }
   function token(){ try{ return localStorage.getItem(CLAVE) || ""; }catch(e){ return ""; } }
   function setTok(t){ try{ localStorage.setItem(CLAVE,t); }catch(e){} }
@@ -133,6 +134,35 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     if(p==="mes") { var m=mesElegido || h.slice(0,7), ini=m+"-01", fin=new Date(+m.slice(0,4),+m.slice(5,7),0), ultimo=iso(fin); return [ini, ultimo>h ? h : ultimo]; }
     var f = ventas.map(function(v){ return v.dia; }).sort()[0] || h;
     return [f,h];
+  }
+  // Escapar fórmulas de planillas aun cuando el valor venga del nombre de un producto.
+  function celdaCSV(valor){
+    var s = String(valor == null ? "" : valor);
+    if (/^[\s\u0000-\u001f]*[=+@\-]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g,'""') + '"';
+  }
+  function exportar(){
+    if(!cargadas || !token()) return;
+    var r = rango(periodo), a = r[0], b = r[1];
+    if(a > b){ $("sub").textContent = "Elegí un mes hasta hoy"; return; }
+    var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
+    var filas = [
+      ["Fuente","Tablero de ventas (app del local y WhatsApp; no incluye web/MP)"],
+      ["Período desde",a],["Período hasta",b],
+      ["Alcance","Solo ventas cargadas; costo y ganancia calculados con los costos registrados en cada venta. No es ganancia neta ni flujo de caja."],
+      [],["Fecha","ID venta","SKU","Producto","Talle","Cantidad","Precio unitario ARS","Costo unitario ARS","Facturado ARS","Costo total ARS","Margen bruto ARS"]
+    ];
+    vs.forEach(function(v){
+      var q=Number(v.cantidad)||1, p=Number(v.precio)||0, c=Number(v.costo)||0;
+      filas.push([v.dia||"",v.id||"",v.productoId||"",v.nombre||"",v.talle||"",q,p,c,p*q,c*q,(p-c)*q]);
+    });
+    var t=tot(vs);
+    filas.push([], ["TOTAL","", "", "", "",t.u,"","",t.f,t.c,t.g]);
+    var csv="\uFEFF"+filas.map(function(f){ return f.map(celdaCSV).join(";"); }).join("\r\n")+"\r\n";
+    var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    var link=document.createElement("a"); link.href=url; link.download="giorenatto-ventas-"+a+"-al-"+b+".csv";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },60000);
   }
   function pintar(){
     var r = rango(periodo), a = r[0], b = r[1];
@@ -173,12 +203,14 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("chips").innerHTML = h;
   }
   function cargar(){
+    cargadas = false; ventas = []; $("bExport").disabled = true;
     $("sub").textContent = "Cargando…";
     fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(token()) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(!j || !j.ok){ if(j && /vencida/i.test(j.error||"")){ salir(); } else { $("sub").textContent = "No pude leer los datos"; } return; }
-        ventas = j.ventas || [];
+        if(!Array.isArray(j.ventas)){ $("sub").textContent = "Respuesta de ventas inválida"; return; }
+        ventas = j.ventas; cargadas = true; $("bExport").disabled = false;
         pintar(); pintarFer();
       })
       .catch(function(){ $("sub").textContent = "Sin conexión — probá de nuevo"; });
@@ -191,10 +223,11 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
       .then(function(j){ if(j && j.token){ setTok(j.token); $("porton").hidden = true; cargar(); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
       .catch(function(){ $("err").textContent = "No pude conectar"; });
   }
-  function salir(){ delTok(); ventas = []; $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
+  function salir(){ delTok(); ventas = []; cargadas = false; $("bExport").disabled = true; $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
   $("bEntrar").addEventListener("click", entrar);
   $("clave").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
   $("bRef").addEventListener("click", cargar);
+  $("bExport").addEventListener("click", exportar);
   $("bSalir").addEventListener("click", salir);
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function(b){
     b.addEventListener("click", function(){
