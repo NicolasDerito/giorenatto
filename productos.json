@@ -3984,7 +3984,7 @@
   "nombre": "Remera roja Salchicha",
   "cat": "Remeras",
   "precio": 12500,
-  "stock": 5,
+  "stock": 4,
   "desc": "Remera roja Salchicha.",
   "talles": [
    "2",
@@ -3995,7 +3995,7 @@
   ],
   "img": "assets/products/ingreso-20261208-wa0017.webp",
   "stockVar": {
-   "|2": 1,
+   "|2": 0,
    "|3": 1,
    "|4": 1,
    "|5": 1,
