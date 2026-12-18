@@ -597,7 +597,7 @@
   "nombre": "Conjunto Dinos Verde",
   "cat": "Conjuntos",
   "precio": 24900,
-  "stock": 2,
+  "stock": 1,
   "desc": "Conjunto verde con estampa de dinosaurios, algodón suave.",
   "talles": [
    "6-9 meses",
@@ -605,7 +605,7 @@
   ],
   "img": "assets/products/conjunto-dinos-verde.webp",
   "stockVar": {
-   "|6-9 meses": 1,
+   "|6-9 meses": 0,
    "|12-18 meses": 1
   },
   "talle": "6-9 meses, 12-18 meses"
