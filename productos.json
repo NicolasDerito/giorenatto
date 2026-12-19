@@ -3156,7 +3156,7 @@
   "nombre": "Remera de bebé focas",
   "cat": "Remeras",
   "precio": 9500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera de bebé focas.",
   "talles": [
    "3",
@@ -3167,7 +3167,7 @@
   "img": "assets/products/ingreso-20261127-remera-de-bebe-focas.webp",
   "stockVar": {
    "|3": 1,
-   "|4": 1,
+   "|4": 0,
    "|5": 1,
    "|6": 1
   },
