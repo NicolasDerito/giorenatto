@@ -1990,14 +1990,14 @@
   "nombre": "Body Estrellas",
   "cat": "Bodies",
   "precio": 13000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Body azul con estampa de estrellas.",
   "talles": [
    "9-11 meses"
   ],
   "img": "assets/products/body-estrellas.webp",
   "stockVar": {
-   "|9-11 meses": 1
+   "|9-11 meses": 0
   },
   "talle": "9-11 meses"
  },
