@@ -3132,7 +3132,7 @@
   "nombre": "Conjunto Dino de Morley",
   "cat": "Conjuntos",
   "precio": 13500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Conjunto Dino de Morley.",
   "talles": [
    "1",
@@ -3146,7 +3146,7 @@
    "|1": 1,
    "|2": 0,
    "|3": 0,
-   "|4": 1,
+   "|4": 0,
    "|5": 1
   },
   "talle": "1, 2, 3, 4, 5"
