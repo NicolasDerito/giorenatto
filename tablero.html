@@ -7,11 +7,37 @@
 <meta name="theme-color" content="#141219">
 <title>Giorenatto · Tablero</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,650&display=swap');
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#141219;color:#ece8f4}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px}
-.wrap{max-width:640px;margin:0 auto;padding:18px 14px 46px}
-h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
+html,body{margin:0;background:#16191b;color:#f1eee8}
+body{font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:26px 18px 64px}
+h1{font-family:Fraunces,Georgia,serif;font-size:32px;margin:0;font-weight:650;letter-spacing:-.03em}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#e2ba8a;font-weight:800;margin-bottom:7px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.head .sub{margin:5px 0 0}
+.tabs{display:flex;gap:8px;padding:5px;background:#24292b;border:1px solid #353e3f;border-radius:16px;margin-bottom:24px}
+.tabs button{flex:1;border:0;border-radius:12px;padding:12px 8px;background:transparent;color:#aeb8b7;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#dcb78c;color:#202423}
+.panel[hidden]{display:none}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:24px 0 10px}
+.section-heading .sec{margin:0}
+.caption{color:#a9b3b1;font-size:12px}
+.chart{display:flex;align-items:end;gap:6px;height:165px;padding:16px 12px 8px;overflow-x:auto}
+.bar-col{height:100%;min-width:27px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;color:#b5c0bd;font-size:10px;text-align:center}
+.bar-col .bar{width:min(100%,32px);min-height:2px;background:linear-gradient(#e9c59d,#b87f58);border-radius:5px 5px 2px 2px}
+.empty-note{padding:20px;color:#aeb8b7;font-size:13px}
+.heat-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.heat-zone{border:1px solid #3b4545;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:94px}
+.heat-zone strong{font-size:21px}
+.heat-actions{padding:6px 13px}
+.heat-action{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #363e3e}
+.heat-action:last-child{border-bottom:0}
+.source{padding:13px;background:#20282a;border:1px solid #344146;border-radius:12px;color:#b6c7c7;font-size:12px;line-height:1.55}
+.source a{color:#e2ba8a}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e6ba81;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.head{align-items:flex-start}.wrap{padding:18px 13px 45px}.heat-zones{grid-template-columns:1fr 1fr}.acc{flex-wrap:wrap}}
 .sub{color:#9a92ad;font-size:12.5px;margin:3px 0 16px}
 .seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
 .seg button{flex:1 0 auto;padding:9px 13px;border-radius:11px;border:1px solid #322c40;background:#1c1926;color:#cfc7e0;font-size:13px;font-weight:700;font-family:inherit}
@@ -59,8 +85,11 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
 </head>
 <body>
 <div class="wrap" id="app" hidden>
-  <h1>Tablero</h1>
-  <div class="sub" id="sub">Cargando…</div>
+  <header class="head"><div><div class="eyebrow">Giorenatto · uso interno</div><h1>Tablero</h1><div class="sub">Ventas y comportamiento, sin mezclar fuentes.</div></div><button class="ref" id="bSalir">Salir</button></header>
+  <nav class="tabs" aria-label="Secciones del tablero"><button id="tabVentas" class="on" aria-selected="true">Ventas</button><button id="tabClics" aria-selected="false">Clics y visitas</button></nav>
+  <section class="panel" id="panelVentas" aria-label="Ventas">
+  <div class="source">Ventas cargadas desde el celular (local y WhatsApp). No incluye ventas web/Mercado Pago. Margen bruto = facturación menos costo registrado. «Tras alquiler» descuenta además los días de puesto; no es ganancia neta ni flujo de caja.</div>
+  <div class="sub" id="sub" role="status">Cargando…</div>
   <div class="seg" id="seg">
     <button data-p="dia">Hoy</button>
     <button data-p="semana">Semana</button>
@@ -70,16 +99,18 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   <label id="mesWrap" style="display:none;align-items:center;gap:9px;margin:-6px 0 14px;color:#b9b1cc;font-size:13px;font-weight:700">Ver mes <input type="month" id="mesElegido" style="background:#1c1926;border:1px solid #322c40;color:#ece8f4;border-radius:10px;padding:8px;font:inherit"></label>
   <div class="kpis">
     <div class="kpi"><div class="l">Facturado</div><div class="v" id="kFact">—</div></div>
-    <div class="kpi"><div class="l">Ganancia</div><div class="v" id="kGan">—</div></div>
+    <div class="kpi"><div class="l">Margen bruto</div><div class="v" id="kGan">—</div></div>
     <div class="kpi"><div class="l">Alquiler</div><div class="v" id="kAlq">—</div></div>
-    <div class="kpi"><div class="l">Neto</div><div class="v" id="kNet">—</div></div>
+    <div class="kpi"><div class="l">Tras alquiler</div><div class="v" id="kNet">—</div></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="l">Prendas vendidas</div><div class="v" id="sPre">—</div></div>
     <div class="stat"><div class="l">Margen bruto</div><div class="v" id="sMar">—</div></div>
     <div class="stat"><div class="l">Días de puesto</div><div class="v" id="sDia">—</div></div>
-    <div class="stat"><div class="l">Neto por día de puesto</div><div class="v" id="sNet">—</div></div>
+    <div class="stat"><div class="l">Tras alquiler / día de puesto</div><div class="v" id="sNet">—</div></div>
   </div>
+  <div class="section-heading"><div class="sec">Evolución de facturación</div><span class="caption" id="evolucionNota">Según período</span></div>
+  <div class="card" id="evolucion" aria-label="Gráfico de facturación"></div>
   <div class="sec">Día por día</div>
   <div class="card" id="lista"></div>
   <div class="sec">Feriados (suman día de puesto)</div>
@@ -90,8 +121,18 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   <div class="sec">Lo más vendido</div>
   <div class="card" id="top"></div>
   <div class="pie">Alquiler del puesto: $38.000 por día hasta el 26/11/2026 y $60.000 por día desde el 27/11/2026. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
-  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bExport" disabled>Descargar CSV (Excel)</button><button class="ref" id="bSalir">Salir</button></div>
+  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bExport" disabled>Descargar CSV (Excel)</button></div>
   <div class="pie" style="margin-top:8px">Exporta el período seleccionado, con una fila por venta cargada en el tablero. Abrilo con Excel; no incluye compras, caja ni ventas web/MP.</div>
+  </section>
+  <section class="panel" id="panelClics" aria-label="Clics y visitas" hidden>
+    <div class="source">Mapa de intensidad por <b>zona</b>, no por punto exacto. Cuenta clics anónimos del mes actual; no mide compras ni visitas. El origen de las visitas está en <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (fuente separada).</div>
+    <div class="section-heading"><div class="sec">Zonas más usadas</div><span class="caption" id="mapaMes">Mes actual</span></div>
+    <div class="card" id="zonas" role="status"><div class="empty-note">Elegí Clics para cargar el mapa.</div></div>
+    <div class="section-heading"><div class="sec">Tipos de clic</div><span class="caption">Conteos agregados</span></div>
+    <div class="card" id="accionesMapa"></div>
+    <div class="acc"><button class="ref" id="bMapaRef">Actualizar clics</button></div>
+    <div class="pie">No se guardan sesiones, coordenadas ni datos escritos en el checkout. Los clics comenzaron a registrarse el 19/12/2026.</div>
+  </section>
 </div>
 <div id="porton">
   <div class="login">
@@ -109,7 +150,9 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   function alquilerDelDia(f){ return f >= "2026-11-27" ? 60000 : 38000; }
   var DEF = ["2026-10-12"];
   var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
-  var ventas = [], cargadas = false, periodo = "todo", mesElegido = hoy().slice(0,7);
+  var ventas = [], cargadas = false, periodo = "todo", mesElegido = hoy().slice(0,7), mapaCargado = false, mapaPedido = 0;
+  var ZONAS = {cabecera:"Cabecera y navegación",catalogo:"Catálogo",producto:"Ficha del producto",carrito:"Carrito y checkout",pie:"Pie de página"};
+  var ACCIONES = {navegar:"Navegar",buscar:"Buscar",filtrar:"Filtrar",abrir_producto:"Abrir producto",agregar:"Agregar al carrito",comprar:"Comprar o pagar",whatsapp:"WhatsApp",instagram:"Instagram",otro:"Otros botones"};
   function $(id){ return document.getElementById(id); }
   function token(){ try{ return localStorage.getItem(CLAVE) || ""; }catch(e){ return ""; } }
   function setTok(t){ try{ localStorage.setItem(CLAVE,t); }catch(e){} }
@@ -164,6 +207,53 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     document.body.appendChild(link); link.click(); link.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); },60000);
   }
+  function vista(nombre){
+    var clics = nombre === "clics";
+    if(!clics) mapaPedido++;
+    $("panelVentas").hidden = clics; $("panelClics").hidden = !clics;
+    $("tabVentas").classList.toggle("on", !clics); $("tabClics").classList.toggle("on", clics);
+    $("tabVentas").setAttribute("aria-selected", String(!clics)); $("tabClics").setAttribute("aria-selected", String(clics));
+    if(clics && !mapaCargado) cargarMapa();
+  }
+  function cargarMapa(){
+    if(!token()) return;
+    var sesion = token(), pedido = ++mapaPedido;
+    $("zonas").innerHTML = '<div class="empty-note">Cargando clics…</div>';
+    $("accionesMapa").replaceChildren();
+    fetch(API + "/api/stock/mapa-calor", {headers:{Authorization:"Bearer " + sesion},cache:"no-store"})
+      .then(function(r){ if(r.status === 401){ if(token()===sesion && pedido===mapaPedido) salir(); throw Error("Sesión vencida"); } if(!r.ok) throw Error("No pude cargar los clics. Probá actualizar."); return r.json(); })
+      .then(function(j){
+        if($("app").hidden || token()!==sesion || pedido!==mapaPedido || $("panelClics").hidden) return;
+        if(!j || !j.ok || !j.conteos || !/^\d{4}-\d{2}$/.test(j.mes)) throw Error("Respuesta de clics inválida");
+        var totales={}, acciones={};
+        Object.keys(j.conteos).forEach(function(k){
+          var p=k.split(":"), n=Number(j.conteos[k]);
+          if(p.length!==2 || !Object.prototype.hasOwnProperty.call(ZONAS,p[0]) || !Object.prototype.hasOwnProperty.call(ACCIONES,p[1]) || !Number.isFinite(n) || n<0) return;
+          totales[p[0]]=(totales[p[0]]||0)+n; acciones[p[1]]=(acciones[p[1]]||0)+n;
+        });
+        var max=Math.max(1,...Object.values(totales)), suma=Object.values(totales).reduce(function(s,n){return s+n},0);
+        var rejilla=document.createElement("div"); rejilla.className="heat-zones";
+        Object.keys(ZONAS).forEach(function(z){
+          var caja=document.createElement("div"),titulo=document.createElement("span"),nodo=document.createElement("strong"), n=totales[z]||0;
+          caja.className="heat-zone"; caja.style.background="rgba(222,143,93,"+(0.10+0.65*n/max)+")";
+          titulo.textContent=ZONAS[z]; nodo.textContent=String(n); caja.append(titulo,nodo); rejilla.appendChild(caja);
+        });
+        $("zonas").replaceChildren(rejilla);
+        Object.keys(ACCIONES).forEach(function(a){if(!acciones[a])return;var fila=document.createElement("div"),nom=document.createElement("span"),n=document.createElement("b");fila.className="heat-action";nom.textContent=ACCIONES[a];n.textContent=String(acciones[a]);fila.append(nom,n);$("accionesMapa").append(fila);});
+        if(!suma){var msg=document.createElement("p");msg.className="empty-note";msg.textContent="Todavía no hay clics registrados este mes.";$("accionesMapa").append(msg);}
+        $("mapaMes").textContent=j.mes+" · "+suma+" clics"; mapaCargado=true;
+      }).catch(function(e){ if(!$("app").hidden && token()===sesion && pedido===mapaPedido && !$("panelClics").hidden){ $("zonas").textContent=e.message; mapaCargado=false; } });
+  }
+  function pintarEvolucion(vs,a,b){
+    var meses=periodo==="todo" || (a.slice(0,7)!==b.slice(0,7) && periodo!=="semana"), buckets={};
+    vs.forEach(function(v){var clave=meses?v.dia.slice(0,7):v.dia; buckets[clave]=(buckets[clave]||0)+(Number(v.precio)||0)*(Number(v.cantidad)||1);});
+    var claves=[];
+    if(meses){var d=new Date(a.slice(0,7)+"-01T12:00:00");while(iso(d).slice(0,7)<=b.slice(0,7)){claves.push(iso(d).slice(0,7));d.setMonth(d.getMonth()+1);}}
+    else {claves=dias(a,b);if(claves.length>31) claves=claves.slice(-31);}
+    var max=Math.max(1,...claves.map(function(k){return buckets[k]||0})), graf=document.createElement("div");graf.className="chart";
+    claves.forEach(function(k){var col=document.createElement("div"),bar=document.createElement("div"),label=document.createElement("span"),n=buckets[k]||0;col.className="bar-col";bar.className="bar";bar.style.height=(n?Math.max(3,Math.round(115*n/max)):2)+"px";col.title=k+": "+money(n);col.setAttribute("aria-label",col.title);label.textContent=meses?k.slice(5,7)+"/"+k.slice(2,4):k.slice(8);col.append(bar,label);graf.append(col);});
+    $("evolucion").replaceChildren(graf);$("evolucionNota").textContent=meses?"Facturación por mes":"Facturación por día";
+  }
   function pintar(){
     var r = rango(periodo), a = r[0], b = r[1];
     var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
@@ -179,6 +269,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("sNet").textContent = dp ? money(net/dp) : "—";
     $("sNet").className = "v " + (net>=0?"pos":"neg");
     $("sub").textContent = fmtFecha(a) + " al " + fmtFecha(b) + " · " + vs.length + " ventas";
+    pintarEvolucion(vs,a,b);
     var m = agrupar(vs), out = "";
     dd.slice().reverse().forEach(function(d1){
       var dv = m[d1] || [], dt = tot(dv), pue = esPuesto(d1), alquiler = pue ? alquilerDelDia(d1) : 0, n = dt.g-alquiler;
@@ -203,32 +294,38 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("chips").innerHTML = h;
   }
   function cargar(){
+    if(!token()) return;
+    var sesion=token();
     cargadas = false; ventas = []; $("bExport").disabled = true;
     $("sub").textContent = "Cargando…";
-    fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(token()) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
-      .then(function(r){ return r.json(); })
+    fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(sesion) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
+      .then(function(r){ if(!r.ok) throw Error("No pude leer las ventas"); return r.json(); })
       .then(function(j){
+        if($("app").hidden || token()!==sesion) return;
         if(!j || !j.ok){ if(j && /vencida/i.test(j.error||"")){ salir(); } else { $("sub").textContent = "No pude leer los datos"; } return; }
         if(!Array.isArray(j.ventas)){ $("sub").textContent = "Respuesta de ventas inválida"; return; }
         ventas = j.ventas; cargadas = true; $("bExport").disabled = false;
         pintar(); pintarFer();
       })
-      .catch(function(){ $("sub").textContent = "Sin conexión — probá de nuevo"; });
+      .catch(function(){ if(!$("app").hidden && token()===sesion) $("sub").textContent = "Sin conexión — probá de nuevo"; });
   }
   function entrar(){
     var p = $("clave").value || "";
     $("err").textContent = "";
     fetch(API + "/api/stock/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password:p}) })
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(j && j.token){ setTok(j.token); $("porton").hidden = true; cargar(); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
+      .then(function(j){ if(j && j.token){ setTok(j.token); $("clave").value=""; $("porton").hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
       .catch(function(){ $("err").textContent = "No pude conectar"; });
   }
-  function salir(){ delTok(); ventas = []; cargadas = false; $("bExport").disabled = true; $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
+  function salir(){ mapaPedido++; delTok(); ventas = []; cargadas = false; mapaCargado=false; $("bExport").disabled = true; $("zonas").replaceChildren(); $("accionesMapa").replaceChildren(); $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
   $("bEntrar").addEventListener("click", entrar);
   $("clave").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
   $("bRef").addEventListener("click", cargar);
   $("bExport").addEventListener("click", exportar);
   $("bSalir").addEventListener("click", salir);
+  $("tabVentas").addEventListener("click", function(){vista("ventas");});
+  $("tabClics").addEventListener("click", function(){vista("clics");});
+  $("bMapaRef").addEventListener("click", cargarMapa);
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function(b){
     b.addEventListener("click", function(){
       periodo = b.getAttribute("data-p");
@@ -251,7 +348,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     setFer(feriados().filter(function(x){ return x !== q; })); pintarFer(); pintar();
   });
   var p = document.getElementById("porton");
-  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); } else { p.hidden = false; $("app").hidden = true; }
+  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { p.hidden = false; $("app").hidden = true; }
 })();
 </script>
 </body>
