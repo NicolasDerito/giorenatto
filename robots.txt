@@ -6,5 +6,6 @@ Disallow: /cupones.html
 Disallow: /movil.html
 Disallow: /caja.html
 Disallow: /tablero.html
+Disallow: /mapa-calor.html
 
 Sitemap: https://giorenatto.com.ar/sitemap.xml

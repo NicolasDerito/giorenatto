@@ -1096,6 +1096,7 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
     <div class="pie-final">
       <span>© 2026 Giorenatto · Ropa para bebés y niños para cada etapa · Quilmes, Buenos Aires</span>
       <span>Hecho con amor en Argentina 🤎</span>
+      <a href="privacidad.html" style="color:inherit">Privacidad</a>
     </div>
   </div>
 <div class="dd-firma"><style>.dd-firma{text-align:center;font-size:11px;line-height:1.5;padding:12px 16px;opacity:.6}.dd-firma a{color:inherit;text-decoration:none}.dd-firma a:hover{text-decoration:underline}</style><a href="https://deritodigital.com.ar/" target="_blank" rel="noopener">Sitio por Derito Digital</a></div>
@@ -1228,6 +1229,25 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 
 <script>
 const WHATSAPP="5491162705378";
+/* Mapa agregado: solo categorías fijas; nunca textos, URL, coordenadas ni datos de formularios. */
+(function(){
+  const zonas=['cabecera','catalogo','producto','carrito','pie'];
+  function zona(el){if(el.closest('#modalOv'))return 'producto';if(el.closest('#drawer'))return 'carrito';if(el.closest('#catalogo'))return 'catalogo';if(el.closest('footer'))return 'pie';return 'cabecera';}
+  document.addEventListener('click',function(e){
+    const el=e.target.closest('button,a,summary,select');if(!el||el.closest('input,textarea,[contenteditable],form'))return;
+    const z=zona(el);if(!zonas.includes(z))return;
+    let a='otro';
+    if(el.closest('a[href*="instagram.com"]'))a='instagram';
+    else if(el.closest('a[href*="wa.me"]')||/waConsulta|whatsapp/i.test(el.getAttribute('onclick')||''))a='whatsapp';
+    else if(/agregar|modalAdd/i.test(el.getAttribute('onclick')||'')||el.classList.contains('modal-add'))a='agregar';
+    else if(/checkout|pagar|comprar|finalizar/i.test((el.id||'')+' '+(el.getAttribute('onclick')||'')))a='comprar';
+    else if(z==='producto')a='abrir_producto';
+    else if(el.matches('select')||/filtro|categoria/i.test(el.id||''))a='filtrar';
+    else if(el.closest('nav')||el.matches('a[href^="#"]'))a='navegar';
+    const data=JSON.stringify({zona:z,accion:a});
+    fetch('https://backend-omega-smoky-28.vercel.app/api/stock/mapa-calor',{method:'POST',headers:{'Content-Type':'application/json'},body:data,keepalive:true}).catch(function(){});
+  },{passive:true});
+})();
 /* Capa de eventos: inerte hasta que se carguen las etiquetas (GA4 / Meta Pixel). No hace red por sí sola. */
 window.gioTrack=function(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}try{if(typeof window.fbq==="function")window.fbq("trackCustom",n,p||{});}catch(e){}};
 const PRODUCTOS = [
