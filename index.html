@@ -5881,12 +5881,12 @@ function selInit(p){
   const nC=p.colores?p.colores.length:0;
   const nT=p.talles?p.talles.length:0;
   let ci=Math.min(s.ci,Math.max(nC-1,0)), ti=Math.min(s.ti,Math.max(nT-1,0));
-  if(p.stockVar&&nC){
+  if(p.stockVar&&(nC||nT)){
     const ok=(i,j)=>p.stockVar[comboKey(p,i,j)]>0;
     if(!ok(ci,ti)){
       let found=false;
       const jmax=Math.max(nT,1);
-      for(let i=0;i<nC&&!found;i++)for(let j=0;j<jmax;j++){if(ok(i,j)){ci=i;ti=j;found=true;break;}}
+      for(let i=0;i<Math.max(nC,1)&&!found;i++)for(let j=0;j<jmax;j++){if(ok(i,j)){ci=i;ti=j;found=true;break;}}
     }
   }
   varSel[p.id]={ci,ti};
