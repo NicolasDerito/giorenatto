@@ -4316,7 +4316,7 @@
   "nombre": "Vestido Amelia Baby cotton",
   "cat": "Vestidos",
   "precio": 25000,
-  "stock": 4,
+  "stock": 3,
   "desc": "Vestido blanco de baby cotton con flores rosas, mangas con volantes y botones delanteros.",
   "talles": [
    "3",
@@ -4327,7 +4327,7 @@
   "img": "assets/products/vestido-amelia-baby-cotton-20261217.webp",
   "stockVar": {
    "|3": 1,
-   "|4": 1,
+   "|4": 0,
    "|5": 1,
    "|6": 1
   },
