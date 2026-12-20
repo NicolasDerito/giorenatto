@@ -140,8 +140,10 @@
   .toast.malo{background:var(--rojo)}
   [hidden]{display:none !important}
 </style>
+<link rel="stylesheet" href="gestion-v1.css">
+<script src="gestion-ui-v1.js"></script>
 </head>
-<body>
+<body class="gio-mobile-page">
 
 <!-- LOGIN -->
 <div id="vistaLogin" class="pantalla">
@@ -158,9 +160,9 @@
 <div id="vistaApp" class="pantalla" hidden>
   <header>
     <div class="barra">
-      <strong id="tituloApp">Stock</strong>
+      <div><div class="gio-brand">Giorenatto · Gestión</div><strong id="tituloApp" style="font-size:24px">Stock</strong></div>
       <span>
-        <button class="mini" id="btnRefrescar">Actualizar</button>
+        <button type="button" class="gio-btn" data-gio-tema aria-label="Cambiar tema">☾</button> <button class="mini" id="btnRefrescar" aria-label="Actualizar">↻</button>
         <button class="mini" id="btnSalir">Salir</button>
       </span>
     </div>
@@ -168,10 +170,18 @@
       <button class="tab activo" id="tabStock">Stock</button>
       <button class="tab" id="tabVentas">💰 Ventas</button>
       <button class="tab" id="tabCostos">💲 Costos</button>
+    </div>
+    <nav class="gio-nav" aria-label="Gestión de Giorenatto"><a href="tablero.html" data-gio-nav="Inicio"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Inicio</span></a><a href="movil.html#ventas" data-gio-nav="Ventas"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l2 13H4z"/><path d="M9 7a3 3 0 016 0"/></svg><span>Ventas</span></a><a href="movil.html#stock" data-gio-nav="Stock" aria-current="page"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Stock</span></a><a href="tablero.html#finanzas" data-gio-nav="Finanzas"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M15 15h3"/></svg><span>Finanzas</span></a><a href="tablero.html#clics" data-gio-nav="Análisis"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-8"/></svg><span>Análisis</span></a></nav>
       <input id="buscar" type="search" placeholder="Buscar prenda…" autocomplete="off">
   </header>
+  <section id="gioStockSummary">
+    <div class="gio-panel"><div class="gio-flex"><h2>Inventario actual</h2><a class="gio-link" href="admin.html">Editar catálogo ↗</a></div><p id="gioStockState" role="status">Cargando inventario…</p>
+    <div class="gio-stockgrid"><div><strong id="gioTotalUnits">—</strong><span>Unidades</span></div><div><strong id="gioTotalProducts">—</strong><span>Productos</span></div><div><strong class="gio-warn" id="gioLowProducts">—</strong><span>Variantes con 1–2 u.</span></div></div>
+    <div class="gio-filter"><label for="gioStockFilter">Mostrar</label><select id="gioStockFilter"><option value="all">Todos</option><option value="available">Con stock</option><option value="low">Bajo stock (1–2 u.)</option><option value="out">Agotados</option></select></div>
+    <p id="gioStockCount"></p></div>
+  </section>
   <main id="lista"></main>
-  <div class="nota" id="notaStock">Tocá <strong>“Se vendió”</strong> cuando salga algo del local.<br>Se descuenta acá y en Mercado Libre.</div>
+  <div class="nota" id="notaStock"><strong>“Se vendió”</strong> descuenta inventario sin registrar ingresos. No lo uses si ya registraste la venta con la opción de descontar stock. La actualización de Mercado Libre puede fallar; revisá el aviso.</div>
 
   <div id="paneVentas" hidden>
     <div class="periodos">
@@ -199,7 +209,7 @@
     <div id="listaVentas"></div>
   </div>
 
-  <div id="paneCostos" hidden>
+  <div id="paneCostos" hidden><div class="gio-flex" style="margin-bottom:12px"><h2 style="font-size:18px;margin:0">Costos</h2><a class="gio-link" href="tablero.html#finanzas">Ver finanzas</a></div>
     <div class="resumen" id="resumenCostos"></div>
     <input id="buscarCosto" type="search" placeholder="Buscar prenda…" autocomplete="off" style="margin-bottom:12px">
     <div id="listaCostos"></div>
@@ -231,7 +241,7 @@
   var CLAVE_TOKEN = "gio_stock_token";
 
   var $ = function(id){ return document.getElementById(id); };
-  var productos = [];
+  var productos = [], gioCatalogoVerificado = false;
   var filtro = "";
   var pendiente = null;
   var tmrToast = null;
@@ -276,10 +286,11 @@
   function abrirApp(){
     $("vistaLogin").hidden = true;
     $("vistaApp").hidden = false;
-    cargar();
+    var destino=location.hash==="#ventas"?"ventas":location.hash==="#costos"?"costos":"stock";
+    cargar().then(function(){if(destino!=="stock" && token())mostrarTab(destino);});
   }
   function cerrarSesion(){
-    borrarToken();
+    borrarToken(); gioCatalogoVerificado=false;
     $("vistaApp").hidden = true;
     $("vistaLogin").hidden = false;
   }
@@ -287,15 +298,18 @@
   // ---------- catálogo ----------
   function cargar(){
     $("lista").innerHTML = '<div class="vacio">Cargando…</div>';
-    fetch(API + "/api/stock/lista", { cache: "no-store" })
+    ["gioTotalUnits","gioTotalProducts","gioLowProducts"].forEach(function(k){$(k).textContent="—"}); $("gioStockState").textContent="Consultando inventario…";
+    gioCatalogoVerificado=false;
+    return fetch(API + "/api/stock/lista", { cache: "no-store" })
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if(!j || !j.ok){ toast((j && j.error) || "No pude leer el catálogo", true); return; }
-        productos = j.productos || [];
+        if(!j || !j.ok){ $("gioStockState").textContent="No se pudo actualizar el inventario"; toast((j && j.error) || "No pude leer el catálogo", true); return; }
+        if(!Array.isArray(j.productos))throw Error("Catálogo inválido");
+        productos = j.productos; gioCatalogoVerificado=true;
         productos.sort(function(a,b){ return (a.nombre||"").localeCompare(b.nombre||"","es"); });
         pintar();
       })
-      .catch(function(){ toast("Sin conexión con el servidor", true); });
+      .catch(function(){ $("gioStockState").textContent="Inventario no actualizado"; toast("Sin conexión con el servidor", true); });
   }
 
   function variantes(p){
@@ -326,11 +340,23 @@
   }
 
   function pintar(){
-    var q = filtro.trim().toLowerCase();
-    var lista = productos.filter(function(p){
-      if(!q) return true;
-      return (p.nombre||"").toLowerCase().indexOf(q) >= 0 || (p.id||"").toLowerCase().indexOf(q) >= 0;
+    if(!gioCatalogoVerificado){$("lista").innerHTML='<div class="vacio">Inventario no verificado. Tocá Actualizar.</div>';return;}
+    var q=filtro.trim().toLowerCase(), estado=$("gioStockFilter").value;
+    try{
+      if(!gioCatalogoVerificado)throw Error("Inventario no verificado");
+      var resumen=GioGestion.stock(productos);
+      if(resumen.discrepancias)throw Error("Stock por variante no concilia");
+      $("gioTotalUnits").textContent=resumen.unidades.toLocaleString("es-AR");
+      $("gioTotalProducts").textContent=resumen.productos.toLocaleString("es-AR");
+      $("gioLowProducts").textContent=resumen.bajos.toLocaleString("es-AR");
+      $("gioStockState").textContent=resumen.agotados+" productos agotados · "+resumen.variantesAgotadas+" variantes o stock simple en cero";
+    }catch(e){["gioTotalUnits","gioTotalProducts","gioLowProducts"].forEach(function(id){$(id).textContent="—"});$("gioStockState").textContent="No se pudo conciliar el catálogo; revisar inventario.";}
+    var lista=productos.filter(function(p){
+      var texto=((p.nombre||"")+" "+(p.id||"")+" "+(p.cat||"")+" "+variantes(p).map(function(v){return v.etiqueta}).join(" ")).toLowerCase();
+      var vs=variantes(p), total=vs.reduce(function(a,v){return a+v.stock},0);
+      return (!q||texto.indexOf(q)>=0) && (estado==="all" || (estado==="available"&&total>0) || (estado==="out"&&total===0) || (estado==="low"&&vs.some(function(v){return v.stock>0&&v.stock<=2})));
     });
+    $("gioStockCount").textContent=lista.length+" de "+productos.length+" productos";
     if(!lista.length){ $("lista").innerHTML = '<div class="vacio">No encontré nada con “' + esc(filtro) + '”.</div>'; return; }
 
     var html = lista.map(function(p){
@@ -340,13 +366,13 @@
         var sin = v.stock <= 0;
         return '<div class="var">'
           + '<span class="eti">' + esc(v.etiqueta) + '</span>'
-          + '<span class="pillo' + (sin?" cero":"") + '">' + (sin ? "agotado" : v.stock) + '</span>'
+          + '<span class="pillo' + (sin?" cero":v.stock<=2?" bajo":"") + '">' + (sin ? "agotado" : v.stock) + '</span>'
           + '<button class="btn-baja" ' + (sin?"disabled":"") + ' data-id="' + esc(p.id) + '" data-clave="' + esc(v.clave) + '">Se vendió</button>'
           + '</div>';
       }).join("");
       return '<div class="card">'
         + (f ? '<img src="' + esc(f) + '" alt="" loading="lazy">' : '')
-        + '<div class="info"><h3>' + esc(p.nombre) + '</h3><div class="cat">' + esc(p.cat || "") + '</div>' + vars + '</div>'
+        + '<div class="info"><h3>' + esc(p.nombre) + '</h3><div class="cat">' + esc(p.id || "") + " · " + esc(p.cat || "") + " · " + esc(p.stock) + ' u.</div>' + vars + '</div>'
         + '</div>';
     }).join("");
     $("lista").innerHTML = html;
@@ -393,7 +419,7 @@
         }
         toast("Listo. Quedan " + j.quedan + (extra ? extra : ""));
       })
-      .catch(function(){ toast("Sin conexión — no se guardó", true); cargar(); });
+      .catch(function(){ toast("No se pudo confirmar. Revisá el registro antes de repetir.", true); cargar(); });
   }
 
   // ---------- ventas (plata del día) ----------
@@ -570,7 +596,7 @@
         }
         toast("Venta cargada" + aviso, malo);
       })
-      .catch(function(){ $("btnVenta").disabled = false; toast("Sin conexión — no se guardó", true); });
+      .catch(function(){ $("btnVenta").disabled = false; toast("No se pudo confirmar. Revisá el registro antes de repetir.", true); });
   }
 
   function editarVenta(id){
@@ -592,7 +618,7 @@
   }
 
   function borrarVenta(id){
-    if(!window.confirm("¿Borro esta venta del registro?")) return;
+    if(!window.confirm("¿Borro esta venta del registro? Esto no repone stock automáticamente.")) return;
     fetch(API + "/api/stock/ventas", {
       method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify({ action: "borrar", token: token(), ventaId: id, desde: rangoPeriodo().desde, hasta: rangoPeriodo().hasta })
@@ -614,7 +640,11 @@
     $("tabCostos").className = "tab" + (cual === "costos" ? " activo" : "");
     $("tituloApp").textContent = (cual === "ventas") ? "Ventas" : (cual === "costos" ? "Costos" : "Stock");
     var esStock = (cual === "stock");
-    $("buscar").hidden = !esStock;
+    $("buscar").hidden = !esStock;$("gioStockSummary").hidden=!esStock;
+    document.querySelectorAll("[data-gio-nav]").forEach(function(a){a.getAttribute("data-gio-nav")===(cual==="ventas"?"Ventas":cual==="costos"?"Finanzas":"Stock")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+    if(cual==="ventas")history.replaceState(null,"","#ventas");
+    else if(cual==="costos")history.replaceState(null,"","#costos");
+    else history.replaceState(null,"","#stock");
     $("lista").hidden = !esStock;
     $("notaStock").hidden = !esStock;
     $("paneVentas").hidden = (cual !== "ventas");
@@ -713,7 +743,7 @@
         pintarBarraCostos();
         toast("Guardé " + ids.length + (ids.length === 1 ? " costo ✓" : " costos ✓"));
       })
-      .catch(function(){ toast("Sin conexión — no se guardó", true); pintarBarraCostos(); });
+      .catch(function(){ toast("No se pudo confirmar. Revisá el registro antes de repetir.", true); pintarBarraCostos(); });
   }
 
   function cargarCostos(){
@@ -768,6 +798,11 @@
     else if(e.target.closest(".b-borrar")) borrarVenta(id);
   });
   $("buscar").addEventListener("input", function(e){ filtro = e.target.value; pintar(); });
+  $("gioStockFilter").addEventListener("change",pintar);
+  document.querySelectorAll(".gio-nav a").forEach(function(a){
+    if(a.getAttribute("href").startsWith("movil.html#"))a.addEventListener("click",function(e){e.preventDefault();mostrarTab(a.getAttribute("href").endsWith("#ventas")?"ventas":"stock")});
+  });
+  window.addEventListener("hashchange",function(){if(token())mostrarTab(location.hash==="#ventas"?"ventas":location.hash==="#costos"?"costos":"stock")});
   $("btnCancelar").addEventListener("click", function(){ $("confirmar").hidden = true; pendiente = null; pintar(); });
   $("btnConfirmar").addEventListener("click", darBaja);
   $("lista").addEventListener("click", function(e){

@@ -1,0 +1,134 @@
+/* Giorenatto: presentación compartida, sin cambios de persistencia */
+:root {
+  color-scheme: light; --bg:#f8f5f1;--surface:#fffdfa;--soft:#f1e9e2;--ink:#302724;--muted:#736761;--line:#e7ded6;--accent:#865a45;--active:#f2e2d5;--positive:#26704b;--negative:#ad383e;--warning:#9a5b1a;--shadow:0 3px 12px #3d2d2210;
+  --fondo:var(--bg);--tinta:var(--ink);--gris:var(--muted);--borde:var(--line);--verde:var(--accent);--verde-claro:var(--active);--rojo:var(--negative);
+}
+:root[data-gio-theme=dark]{color-scheme:dark;--bg:#1d1a19;--surface:#272221;--soft:#322b29;--ink:#f5eee9;--muted:#c3b6af;--line:#423833;--accent:#e4b99d;--active:#4d3930;--positive:#79d4a0;--negative:#ff9b9d;--warning:#f1c07c;--shadow:none}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+button,input,select{font:inherit}
+button,a.gio-link,input,select{min-height:44px}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button{cursor:pointer}
+.gio-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.gio-brand{font-size:11px;font-weight:750;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.gio-header h1{font-family:Georgia,serif;font-size:30px;letter-spacing:-.04em;margin:3px 0 0;color:var(--ink)}
+.gio-header-actions{display:flex;align-items:center;gap:8px}
+.gio-btn,.gio-link,.ref,.mini{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none!important;padding:10px 13px;border:1px solid var(--line)!important;border-radius:12px;background:var(--surface)!important;color:var(--ink)!important;font-weight:650;font-size:13px!important}
+.gio-primary{background:var(--accent)!important;color:var(--bg)!important;border-color:var(--accent)!important}
+.gio-icon{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gio-nav{display:flex;gap:8px;padding:7px;border:1px solid var(--line);background:var(--surface);border-radius:15px;box-shadow:var(--shadow);margin:0 0 20px}
+.gio-nav a,.gio-nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:transparent;border:0;font:600 13px/1.2 system-ui;text-decoration:none;padding:10px 6px;border-radius:10px}
+.gio-nav [aria-current=page]{color:var(--accent);background:var(--active);font-weight:750}
+.gio-flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gio-muted,.sub,.caption,.pie,.vacio,.empty-note,.dia .m,.stat .l,.kpi .l,.nota,.form label,.resumen .fecha{color:var(--muted)!important}
+.gio-panel,.card,.kpi,.stat,.resumen,.form,.venta,.costo{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);color:var(--ink)}
+.gio-panel{padding:16px;margin-bottom:14px}
+.gio-panel h2,.gio-section h2{font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.gio-panel p{margin:5px 0;color:var(--muted);font-size:13px}
+.gio-quick{display:flex;gap:8px;margin:0 0 15px}
+.gio-quick>*{flex:1}
+.gio-section{margin:20px 0}
+.gio-stockgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 0}
+.gio-stockgrid div{background:var(--soft);border-radius:10px;padding:10px;min-width:0}
+.gio-stockgrid strong{display:block;font-size:22px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.gio-stockgrid span{display:block;color:var(--muted);font-size:11px}
+.gio-warn{color:var(--warning)!important}
+.gio-distribution{display:flex;height:13px;overflow:hidden;border-radius:7px;background:var(--soft);margin:12px 0}
+.gio-distribution span:nth-child(1){background:#ba9578}.gio-distribution span:nth-child(2){background:#a88c9b}.gio-distribution span:nth-child(3){background:#4c9473}
+.gio-metric-row{display:flex;justify-content:space-between;gap:8px;margin:9px 0;font-size:13px}
+.gio-metric-row b,.v,.fact,.badge{font-variant-numeric:tabular-nums}
+.gio-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.gio-help{font-size:12px;color:var(--muted);line-height:1.5}
+.gio-help summary{cursor:pointer;min-height:30px}
+.gio-details{margin:12px 0}
+.gio-details summary{cursor:pointer;padding:12px 0;font-weight:700}
+.wrap{max-width:1120px;padding:24px 22px 42px}
+.head{margin:0 0 14px}
+.head .sub{display:none}
+.tabs,.seg{background:var(--soft);border:1px solid var(--line);padding:5px;border-radius:13px;gap:5px;margin-bottom:12px}
+.tabs button,.seg button{min-width:0;flex:1;background:transparent;color:var(--muted);border:none;border-radius:9px;padding:9px 6px;font-size:13px}
+.tabs button.on,.seg button.on{background:var(--surface);color:var(--accent);box-shadow:var(--shadow);border:1px solid var(--line)}
+.source{background:var(--soft);border-color:var(--line);color:var(--muted);font-size:12px;padding:10px;margin:10px 0}
+.source a{color:var(--accent)}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{padding:15px;min-width:0}
+.kpi:first-child{grid-column:1/-1;background:var(--active);border-color:var(--line);padding:20px}
+.kpi .v{font-size:clamp(21px,5vw,27px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.kpi:first-child .v{font-size:clamp(31px,8vw,43px)}
+.kpi .l{font-size:12px;letter-spacing:0;text-transform:none}
+.kpi:first-child .l{font-weight:650}
+.kpi .gio-help{margin-top:5px}
+.stat{padding:12px}
+.stat .v{font-size:19px}
+.pos,.badge.p{color:var(--positive)!important}.neg,.badge.n{color:var(--negative)!important}.badge.z{color:var(--muted)!important}
+.badge.p,.badge.n,.badge.z{background:var(--soft)}
+.sec{color:var(--ink);font-size:16px;text-transform:none;letter-spacing:-.02em;margin:20px 0 10px}
+.dia,.top,.heat-action{border-color:var(--line)}
+.dia .f{font-size:14px}.dia .fact{font-size:14px}
+.chip{background:var(--soft);color:var(--ink)}
+.chip b{color:var(--negative)}
+#mesElegido,.add input,.campo input,.campo select,.costo input,input[type=search],input[type=password]{color:var(--ink)!important;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:11px}
+#mesWrap{color:var(--muted)!important}
+.add button,.login button,.btn,.btn-baja,.periodos .per.activo{background:var(--accent);color:var(--bg)}
+.btn-claro,.b-editar{background:var(--active);color:var(--accent)}
+.btn-baja:disabled{background:var(--soft);color:var(--muted)}
+#porton,#vistaLogin{background:var(--bg)}
+.login,.caja-login{color:var(--ink);background:var(--surface);padding:24px;border-radius:20px;border:1px solid var(--line)}
+.login input{color:var(--ink)}
+.heat-zone{border-color:var(--line)}
+.gio-chart-shell{display:grid;grid-template-columns:50px minmax(0,1fr);padding:15px 10px 6px;gap:6px}
+.gio-y{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:125px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chart{min-width:0;gap:3px;padding:0 0 3px;height:151px;align-items:stretch;overflow-x:visible;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 31px);background-size:100% 125px;background-repeat:no-repeat}
+.bar-col{min-width:0;flex:1;gap:5px;position:relative;cursor:pointer;color:var(--muted)}
+.bar-col .bar{width:85%;min-height:1px;background:#bc997f;border-radius:4px 4px 1px 1px}
+.bar-col .bar:hover,.bar-col:focus .bar{background:var(--accent)}
+.bar-col span{font-size:9px;height:19px;white-space:nowrap;overflow:visible}
+.gio-chart-foot{font-size:12px;color:var(--muted);padding:0 12px 12px;min-height:29px}
+.gio-mobile-page header{background:var(--bg);border-bottom:1px solid var(--line);position:static;backdrop-filter:none;max-width:1120px;margin:auto;padding:20px 22px 8px}
+.gio-mobile-page main,.gio-mobile-page #paneVentas,.gio-mobile-page #paneCostos,.gio-mobile-page #gioStockSummary{max-width:1120px;margin:auto;padding:10px 22px 20px}
+.gio-mobile-page .tabs{display:none}
+.gio-mobile-page .card{padding:13px}
+.gio-mobile-page .card .cat,.gio-mobile-page .var .eti,.gio-mobile-page .costo small{color:var(--muted)}
+.gio-mobile-page .pillo{color:var(--positive);background:var(--soft)}
+.gio-mobile-page .pillo.cero{color:var(--negative);background:var(--soft)}
+.gio-mobile-page .pillo.bajo{color:var(--warning);background:var(--soft)}
+.gio-mobile-page .var{border-color:var(--line)}
+.gio-mobile-page .costo.falta,.gio-mobile-page .costo.pendiente{background:var(--soft);border-color:var(--line)}
+.gio-mobile-page .barra-costos,.gio-mobile-page .modal .hoja{background:var(--surface);border-color:var(--line)}
+.gio-mobile-page .periodos .per{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.gio-mobile-page .periodos .per.activo{background:var(--accent);color:var(--bg)}
+.gio-mobile-page .toast{bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg)}
+.gio-mobile-page .toast.malo{background:var(--negative);color:var(--bg)}
+.gio-product-name{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gio-filter{display:flex;gap:8px;align-items:center;margin-top:10px}
+.gio-filter select{flex:1;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+@media(min-width:800px){
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kpi:first-child{grid-column:span 2;grid-row:span 2}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gio-mobile-page #lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+  .gio-mobile-page #lista .card{margin:0}
+  .gio-mobile-page .form,.gio-mobile-page .resumen{max-width:760px}
+}
+@media(max-width:650px){
+  .wrap{padding:17px 14px calc(90px + env(safe-area-inset-bottom))}
+  .gio-header h1{font-size:28px}
+  .gio-header-actions{gap:5px}.gio-header-actions>*{padding:8px!important}
+  .gio-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:1px 0 0;gap:2px;padding:5px 5px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0000000b}
+  .gio-nav a,.gio-nav button{flex-direction:column;gap:4px;min-height:50px;font-size:10px;padding:6px 2px}
+  .gio-icon{width:21px;height:21px}
+  .gio-stockgrid strong{font-size:19px}
+  .gio-mobile-page header{padding:16px 14px 6px}
+  .gio-mobile-page main,.gio-mobile-page #paneVentas,.gio-mobile-page #paneCostos,.gio-mobile-page #gioStockSummary{padding:10px 14px 16px}
+  .gio-mobile-page #vistaApp{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .gio-mobile-page .barra-costos{bottom:calc(73px + env(safe-area-inset-bottom))}
+  .gio-mobile-page .card img{width:54px;height:66px}
+  .gio-mobile-page .btn-baja{padding:8px;font-size:12px}
+  .gio-mobile-page .var .eti{white-space:normal;font-size:13px;overflow-wrap:anywhere}
+  .gio-mobile-page .dd-firma{display:none}
+}

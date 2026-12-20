@@ -82,26 +82,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .login button{width:100%;padding:13px;border:0;border-radius:13px;background:#7a5c9e;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
 .err{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px}
 </style>
+<link rel="stylesheet" href="gestion-v1.css">
+<script src="gestion-ui-v1.js"></script>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
-  <header class="head"><div><div class="eyebrow">Giorenatto · uso interno</div><h1>Tablero</h1><div class="sub">Ventas y comportamiento, sin mezclar fuentes.</div></div><button class="ref" id="bSalir">Salir</button></header>
-  <nav class="tabs" aria-label="Secciones del tablero"><button id="tabVentas" class="on" aria-selected="true">Ventas</button><button id="tabClics" aria-selected="false">Clics y visitas</button></nav>
+  <header class="head"><div><div class="eyebrow">Giorenatto · uso interno</div><h1 id="gioPageTitle">Resumen</h1></div><div class="gio-header-actions"><button type="button" class="gio-btn" data-gio-tema aria-label="Cambiar tema">☾</button><button class="gio-btn" id="bRefHead" aria-label="Actualizar tablero">↻</button><button class="ref" id="bSalir">Salir</button></div></header>
+  <nav class="gio-nav" aria-label="Gestión de Giorenatto"><a href="tablero.html" data-gio-nav="Inicio" aria-current="page"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Inicio</span></a><a href="movil.html#ventas" data-gio-nav="Ventas"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l2 13H4z"/><path d="M9 7a3 3 0 016 0"/></svg><span>Ventas</span></a><a href="movil.html#stock" data-gio-nav="Stock"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Stock</span></a><a href="tablero.html#finanzas" data-gio-nav="Finanzas"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M15 15h3"/></svg><span>Finanzas</span></a><a href="tablero.html#clics" data-gio-nav="Análisis"><svg class="gio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-8"/></svg><span>Análisis</span></a></nav>
+  <nav class="tabs" aria-label="Secciones del tablero" hidden><button id="tabVentas" class="on" aria-selected="true">Ventas</button><button id="tabClics" aria-selected="false">Clics y visitas</button></nav>
   <section class="panel" id="panelVentas" aria-label="Ventas">
-  <div class="source">Ventas cargadas desde el celular (local y WhatsApp). No incluye ventas web/Mercado Pago. Margen bruto = facturación menos costo registrado. «Tras alquiler» descuenta además los días de puesto; no es ganancia neta ni flujo de caja.</div>
+  <div class="gio-quick"><a class="gio-link gio-primary" href="movil.html#ventas">Registrar venta</a><a class="gio-link" href="movil.html#stock">Ver inventario</a></div>
+  <details class="gio-help"><summary>Fuente: local y WhatsApp · Ver alcance</summary>Ventas cargadas desde el celular. No incluye ventas web/Mercado Pago ni caja local. El resultado tras alquiler no es ganancia neta ni flujo de caja. Costos y margen según los datos registrados. El historial disponible comienza en septiembre de 2026 y puede estar limitado por el almacenamiento actual.</details>
   <div class="sub" id="sub" role="status">Cargando…</div>
   <div class="seg" id="seg">
     <button data-p="dia">Hoy</button>
     <button data-p="semana">Semana</button>
-    <button data-p="mes">Mes actual</button>
-    <button data-p="todo" class="on">Todo</button>
+    <button data-p="mes" class="on">Mes</button>
+    <button data-p="todo">Todo</button>
   </div>
-  <label id="mesWrap" style="display:none;align-items:center;gap:9px;margin:-6px 0 14px;color:#b9b1cc;font-size:13px;font-weight:700">Ver mes <input type="month" id="mesElegido" style="background:#1c1926;border:1px solid #322c40;color:#ece8f4;border-radius:10px;padding:8px;font:inherit"></label>
+  <label id="mesWrap" style="display:flex;align-items:center;gap:9px;margin:-6px 0 14px;color:#b9b1cc;font-size:13px;font-weight:700">Ver mes <input type="month" id="mesElegido" style="background:#1c1926;border:1px solid #322c40;color:#ece8f4;border-radius:10px;padding:8px;font:inherit"></label>
   <div class="kpis">
-    <div class="kpi"><div class="l">Facturado</div><div class="v" id="kFact">—</div></div>
+    <div class="kpi"><div class="l">Facturación</div><div class="v" id="kFact">—</div><div id="gioSalesMeta" class="gio-help">Ventas y prendas del período</div></div>
     <div class="kpi"><div class="l">Margen bruto</div><div class="v" id="kGan">—</div></div>
-    <div class="kpi"><div class="l">Alquiler</div><div class="v" id="kAlq">—</div></div>
-    <div class="kpi"><div class="l">Tras alquiler</div><div class="v" id="kNet">—</div></div>
+    <div class="kpi"><div class="l">Resultado tras alquiler</div><div class="v" id="kNet">—</div><div class="gio-help" id="gioNetPct">No es ganancia neta</div></div>
+    <div class="kpi"><div class="l">Alquiler acumulado</div><div class="v" id="kAlq">—</div></div>
+    <div class="kpi"><div class="l">Promedio por registro</div><div class="v" id="gioTicket">—</div></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="l">Prendas vendidas</div><div class="v" id="sPre">—</div></div>
@@ -109,15 +114,34 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="stat"><div class="l">Días de puesto</div><div class="v" id="sDia">—</div></div>
     <div class="stat"><div class="l">Tras alquiler / día de puesto</div><div class="v" id="sNet">—</div></div>
   </div>
+  <section class="gio-panel gio-section" id="gioStockPanel">
+    <div class="gio-flex"><h2>Stock actual</h2><a class="gio-link" href="movil.html#stock">Administrar →</a></div>
+    <p id="gioStockStatus" role="status">Cargando inventario…</p>
+    <div class="gio-stockgrid"><div><strong id="gioStockUnits">—</strong><span>Unidades</span></div><div><strong id="gioStockProducts">—</strong><span>Productos</span></div><div><strong class="gio-warn" id="gioStockLow">—</strong><span>Variantes con 1–2 u.</span></div></div>
+    <p id="gioStockExtra"></p>
+  </section>
+  <section class="gio-panel" id="gioFinance">
+    <div class="gio-flex"><h2>Distribución de las ventas</h2><span class="gio-help">ARS</span></div>
+    <div id="gioDistribution" class="gio-distribution" hidden><span></span><span></span><span></span></div>
+    <div class="gio-metric-row"><span><i class="gio-dot" style="background:#ba9578"></i>Costo registrado</span><b id="gioCost">—</b></div>
+    <div class="gio-metric-row"><span><i class="gio-dot" style="background:#a88c9b"></i>Alquiler</span><b id="gioRent">—</b></div>
+    <div class="gio-metric-row"><span><i class="gio-dot" style="background:#4c9473"></i>Resultado tras alquiler</span><b id="gioResult">—</b></div>
+    <p>No incluye comisiones, impuestos ni gastos que no estén registrados como costo de la venta.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <h2>Cuánto vender para cubrir el puesto</h2>
+    <div class="gio-flex"><span class="gio-help">Cobertura estimada de un día ($60.000) con el margen del período</span><b class="v" id="gioBreakEven">—</b></div>
+    <p>Es una estimación, no el punto de equilibrio integral ni un objetivo guardado.</p>
+    <div class="gio-flex" style="margin-top:12px"><a class="gio-link" href="movil.html#costos">Costos de prendas</a><a class="gio-link" href="caja.html">Caja local independiente ↗</a></div>
+  </section>
   <div class="section-heading"><div class="sec">Evolución de facturación</div><span class="caption" id="evolucionNota">Según período</span></div>
   <div class="card" id="evolucion" aria-label="Gráfico de facturación"></div>
   <div class="sec">Día por día</div>
-  <div class="card" id="lista"></div>
-  <div class="sec">Feriados (suman día de puesto)</div>
+  <div class="card" id="lista"></div><button class="gio-btn" id="gioShowDays" style="width:100%;margin-top:9px" hidden>Ver todo el período</button>
+  <details class="gio-details" id="gioConfig"><summary>Configurar días de puesto y feriados</summary><div class="gio-help">Calendario guardado en este navegador. No se sincroniza con otros dispositivos.</div>
   <div class="card" style="padding:13px">
     <div id="chips"></div>
-    <div class="add"><input type="date" id="nFer"><button id="bFer">Agregar</button></div>
-  </div>
+    <div class="add"><input type="date" id="nFer" aria-label="Fecha adicional de puesto"><button id="bFer">Agregar</button></div>
+  </div></details>
   <div class="sec">Lo más vendido</div>
   <div class="card" id="top"></div>
   <div class="pie">Alquiler del puesto: $38.000 por día hasta el 26/11/2026 y $60.000 por día desde el 27/11/2026. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
@@ -150,7 +174,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   function alquilerDelDia(f){ return f >= "2026-11-27" ? 60000 : 38000; }
   var DEF = ["2026-10-12"];
   var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
-  var ventas = [], cargadas = false, periodo = "todo", mesElegido = hoy().slice(0,7), mapaCargado = false, mapaPedido = 0;
+  var ventas = [], cargadas = false, periodo = "mes", mesElegido = hoy().slice(0,7), mapaCargado = false, mapaPedido = 0;
   var ZONAS = {cabecera:"Cabecera y navegación",catalogo:"Catálogo",producto:"Ficha del producto",carrito:"Carrito y checkout",pie:"Pie de página"};
   var ACCIONES = {navegar:"Navegar",buscar:"Buscar",filtrar:"Filtrar",abrir_producto:"Abrir producto",agregar:"Agregar al carrito",comprar:"Comprar o pagar",whatsapp:"WhatsApp",instagram:"Instagram",otro:"Otros botones"};
   function $(id){ return document.getElementById(id); }
@@ -250,14 +274,51 @@ button:disabled{opacity:.45;cursor:not-allowed}
     var claves=[];
     if(meses){var d=new Date(a.slice(0,7)+"-01T12:00:00");while(iso(d).slice(0,7)<=b.slice(0,7)){claves.push(iso(d).slice(0,7));d.setMonth(d.getMonth()+1);}}
     else {claves=dias(a,b);if(claves.length>31) claves=claves.slice(-31);}
-    var max=Math.max(1,...claves.map(function(k){return buckets[k]||0})), graf=document.createElement("div");graf.className="chart";
-    claves.forEach(function(k){var col=document.createElement("div"),bar=document.createElement("div"),label=document.createElement("span"),n=buckets[k]||0;col.className="bar-col";bar.className="bar";bar.style.height=(n?Math.max(3,Math.round(115*n/max)):2)+"px";col.title=k+": "+money(n);col.setAttribute("aria-label",col.title);label.textContent=meses?k.slice(5,7)+"/"+k.slice(2,4):k.slice(8);col.append(bar,label);graf.append(col);});
-    $("evolucion").replaceChildren(graf);$("evolucionNota").textContent=meses?"Facturación por mes":"Facturación por día";
+    var max=Math.max(1,...claves.map(function(k){return buckets[k]||0})), escala=Math.max(1,Math.ceil(max/10000)*10000), graf=document.createElement("div");graf.className="chart";
+    var shell=document.createElement("div");shell.className="gio-chart-shell";var y=document.createElement("div");y.className="gio-y";
+    [1,.75,.5,.25,0].forEach(function(f){var label=document.createElement("span");label.textContent=money(escala*f);y.append(label)});
+    var foot=document.createElement("div");foot.className="gio-chart-foot";foot.setAttribute("role","status");foot.textContent=claves.some(function(k){return buckets[k]<0})?"Hay importes negativos: tocá una barra para leer el valor exacto.":"Tocá o enfocá una barra para consultar su importe.";
+    claves.forEach(function(k,i){var col=document.createElement("div"),bar=document.createElement("div"),label=document.createElement("span"),n=buckets[k]||0;col.className="bar-col";bar.className="bar";bar.style.height=(n>0?Math.max(2,Math.round(125*n/escala)):1)+"px";col.title=k+": "+money(n);col.setAttribute("aria-label",col.title);col.setAttribute("tabindex","0");label.textContent=(claves.length<=12||i%Math.ceil(claves.length/10)===0||i===claves.length-1)?(meses?k.slice(5,7)+"/"+k.slice(2,4):k.slice(8)):"";["click","focus","mouseenter"].forEach(function(ev){col.addEventListener(ev,function(){foot.textContent=col.title})});col.append(bar,label);graf.append(col);});
+    shell.append(y,graf);$("evolucion").replaceChildren(shell,foot);$("evolucionNota").textContent=meses?"ARS por mes":"ARS por día";
+  }
+  var gioShowAll=false, gioStockReq=0;
+  function gioStock(){
+    if(!token()) return;
+    var sesion=token(), seq=++gioStockReq;
+    ["gioStockUnits","gioStockProducts","gioStockLow"].forEach(function(k){$(k).textContent="—"});
+    $("gioStockStatus").textContent="Actualizando inventario…";$("gioStockExtra").textContent="";
+    fetch(API + "/api/stock/lista",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("No disponible");return r.json()}).then(function(j){
+      if(token()!==sesion||seq!==gioStockReq||$("app").hidden)return;
+      if(!j.ok)throw Error("No disponible");
+      var d=GioGestion.stock(j.productos);
+      if(d.discrepancias)throw Error("Revisar discrepancias por variante");
+      $("gioStockUnits").textContent=d.unidades.toLocaleString("es-AR");
+      $("gioStockProducts").textContent=d.productos.toLocaleString("es-AR");
+      $("gioStockLow").textContent=d.bajos.toLocaleString("es-AR");
+      $("gioStockExtra").textContent=d.agotados+" productos agotados · "+d.variantesAgotadas+" variantes o stock simple en cero. Umbral orientativo: 1–2 unidades.";
+      $("gioStockStatus").textContent="Consultado "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+" · inventario independiente de las fechas de ventas";
+    }).catch(function(e){if(token()===sesion&&seq===gioStockReq&&!$("app").hidden)$("gioStockStatus").textContent="No se pudo verificar el inventario. Actualizá o revisá Stock.";});
+  }
+  function gioClear(){
+    ["kFact","kGan","kAlq","kNet","sPre","sMar","sDia","sNet","gioTicket","gioCost","gioRent","gioResult","gioBreakEven"].forEach(function(k){$(k).textContent="—"});
+    $("gioSalesMeta").textContent="Sin datos verificados";$("gioNetPct").textContent="No es ganancia neta";$("gioDistribution").hidden=true;
+    ["lista","evolucion","top"].forEach(function(k){$(k).replaceChildren()});$("gioShowDays").hidden=true;
   }
   function pintar(){
+    if(!cargadas)return;
     var r = rango(periodo), a = r[0], b = r[1];
     var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
+    if(a>b){gioClear();$("sub").textContent="Elegí un mes hasta hoy";return;}
     var t = tot(vs), dd = dias(a,b), dp = dd.filter(esPuesto).length, alq = dd.reduce(function(s,f){ return s + (esPuesto(f) ? alquilerDelDia(f) : 0); },0), net = t.g-alq;
+    $("gioSalesMeta").textContent=vs.length+" registros · "+t.u+" prendas";
+    $("gioTicket").textContent=vs.length?money(t.f/vs.length):"—";
+    $("gioCost").textContent=money(t.c);$("gioRent").textContent=money(alq);$("gioResult").textContent=money(net);
+    $("gioNetPct").textContent=t.f?((net/t.f)*100).toLocaleString("es-AR",{maximumFractionDigits:1})+"% sobre facturación · no es ganancia neta":"No es ganancia neta";
+    var valores=[t.c,alq,net], valido=t.f>0 && valores.every(function(n){return n>=0});
+    $("gioDistribution").hidden=!valido;
+    if(valido)Array.from($("gioDistribution").children).forEach(function(el,i){el.style.width=(100*valores[i]/t.f)+"%"});
+    var margen=t.f>0?t.g/t.f:0;
+    $("gioBreakEven").textContent=margen>0?money(60000/margen):"No disponible";
     $("kFact").textContent = money(t.f);
     $("kGan").textContent = money(t.g);
     $("kAlq").textContent = money(alq);
@@ -271,7 +332,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
     $("sub").textContent = fmtFecha(a) + " al " + fmtFecha(b) + " · " + vs.length + " ventas";
     pintarEvolucion(vs,a,b);
     var m = agrupar(vs), out = "";
-    dd.slice().reverse().forEach(function(d1){
+    var diasVista=dd.slice().reverse();$("gioShowDays").hidden=diasVista.length<=7;$("gioShowDays").textContent=gioShowAll?"Ver últimos 7 días":"Ver todo el período";
+    (gioShowAll?diasVista:diasVista.slice(0,7)).forEach(function(d1){
       var dv = m[d1] || [], dt = tot(dv), pue = esPuesto(d1), alquiler = pue ? alquilerDelDia(d1) : 0, n = dt.g-alquiler;
       var cls = n>0 ? "p" : (n<0 ? "n" : "z");
       var meta = dv.length ? dv.length + " ventas · " + dt.u + " u" : "sin ventas";
@@ -296,10 +358,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
   function cargar(){
     if(!token()) return;
     var sesion=token();
-    cargadas = false; ventas = []; $("bExport").disabled = true;
+    cargadas = false; ventas = []; gioClear(); gioStock(); $("bExport").disabled = true;
     $("sub").textContent = "Cargando…";
     fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(sesion) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
-      .then(function(r){ if(!r.ok) throw Error("No pude leer las ventas"); return r.json(); })
+      .then(function(r){ if(r.status===401 && token()===sesion){salir();throw Error("Sesión vencida");} if(!r.ok) throw Error("No pude leer las ventas"); return r.json(); })
       .then(function(j){
         if($("app").hidden || token()!==sesion) return;
         if(!j || !j.ok){ if(j && /vencida/i.test(j.error||"")){ salir(); } else { $("sub").textContent = "No pude leer los datos"; } return; }
@@ -314,21 +376,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
     $("err").textContent = "";
     fetch(API + "/api/stock/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password:p}) })
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(j && j.token){ setTok(j.token); $("clave").value=""; $("porton").hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
+      .then(function(j){ if(j && j.token){ setTok(j.token); $("clave").value=""; $("porton").hidden = true; $("app").hidden = false; cargar(); gioRuta(); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
       .catch(function(){ $("err").textContent = "No pude conectar"; });
   }
-  function salir(){ mapaPedido++; delTok(); ventas = []; cargadas = false; mapaCargado=false; $("bExport").disabled = true; $("zonas").replaceChildren(); $("accionesMapa").replaceChildren(); $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
+  function salir(){ mapaPedido++; gioStockReq++; gioClear(); delTok(); ventas = []; cargadas = false; mapaCargado=false; $("bExport").disabled = true; $("zonas").replaceChildren(); $("accionesMapa").replaceChildren(); $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
   $("bEntrar").addEventListener("click", entrar);
   $("clave").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
   $("bRef").addEventListener("click", cargar);
   $("bExport").addEventListener("click", exportar);
   $("bSalir").addEventListener("click", salir);
   $("tabVentas").addEventListener("click", function(){vista("ventas");});
+  $("bRefHead").addEventListener("click",function(){if(location.hash==="#clics")cargarMapa();else cargar()});
+  $("gioShowDays").addEventListener("click",function(){gioShowAll=!gioShowAll;pintar()});
+  function gioRuta(){
+    var h=location.hash, clics=h==="#clics", fin=h==="#finanzas";
+    vista(clics?"clics":"ventas");
+    $("gioPageTitle").textContent=clics?"Análisis":fin?"Finanzas":"Resumen";
+    document.querySelectorAll("[data-gio-nav]").forEach(function(a){a.getAttribute("data-gio-nav")===(clics?"Análisis":fin?"Finanzas":"Inicio")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+    if(fin && !$("app").hidden) requestAnimationFrame(function(){$("gioFinance").scrollIntoView({block:"start"})});
+  }
+  window.addEventListener("hashchange",gioRuta);
   $("tabClics").addEventListener("click", function(){vista("clics");});
   $("bMapaRef").addEventListener("click", cargarMapa);
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function(b){
     b.addEventListener("click", function(){
-      periodo = b.getAttribute("data-p");
+      periodo = b.getAttribute("data-p"); gioShowAll=false;
       $("mesWrap").style.display = periodo === "mes" ? "flex" : "none";
       Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function(x){ x.classList.remove("on"); });
       b.classList.add("on"); pintar();
@@ -348,7 +420,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     setFer(feriados().filter(function(x){ return x !== q; })); pintarFer(); pintar();
   });
   var p = document.getElementById("porton");
-  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { p.hidden = false; $("app").hidden = true; }
+  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); gioRuta(); } else { p.hidden = false; $("app").hidden = true; }
 })();
 </script>
 </body>
