@@ -2828,7 +2828,7 @@
   "nombre": "Vestido rojo",
   "cat": "Vestidos",
   "precio": 16500,
-  "stock": 1,
+  "stock": 0,
   "desc": "Vestido rojo.",
   "talles": [
    "1",
@@ -2839,7 +2839,7 @@
   ],
   "img": "assets/products/ingreso-20261127-vestido-rojo.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|2": 0,
    "|3": 0,
    "|4": 0,
