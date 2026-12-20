@@ -135,3 +135,6 @@ button{cursor:pointer}
 
 /* Correccion iconos grandes / visual movil */
 svg.gio-icon, .gio-icon { width: 18px !important; height: 18px !important; max-width: 18px !important; max-height: 18px !important; }
+
+/* Fix for mobile navigation icons */
+.gio-nav a svg.gio-icon, .gio-nav .gio-icon { width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; min-width: 22px !important; min-height: 22px !important; flex-shrink: 0 !important; }
