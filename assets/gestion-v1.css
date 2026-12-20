@@ -132,3 +132,6 @@ button{cursor:pointer}
   .gio-mobile-page .var .eti{white-space:normal;font-size:13px;overflow-wrap:anywhere}
   .gio-mobile-page .dd-firma{display:none}
 }
+
+/* Correccion iconos grandes / visual movil */
+svg.gio-icon, .gio-icon { width: 18px !important; height: 18px !important; max-width: 18px !important; max-height: 18px !important; }
