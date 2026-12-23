@@ -2156,7 +2156,7 @@
   "nombre": "Vestido Alegría Gris",
   "cat": "Vestidos",
   "precio": 12000,
-  "stock": 4,
+  "stock": 3,
   "desc": "Vestido gris de mangas cortas.",
   "talles": [
    "0",
@@ -2168,7 +2168,7 @@
   ],
   "img": "assets/products/vestido-alegria-gris.webp",
   "stockVar": {
-   "|0": 1,
+   "|0": 0,
    "|1": 1,
    "|2": 1,
    "|3": 1,
