@@ -4032,7 +4032,7 @@
   "nombre": "Conjunto de frutas",
   "cat": "Conjuntos",
   "precio": 12500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Conjunto de frutas.",
   "talles": [
    "2",
@@ -4045,7 +4045,7 @@
    "|2": 0,
    "|3": 1,
    "|4": 1,
-   "|5": 1
+   "|5": 0
   },
   "talle": "2, 3, 4, 5"
  },
