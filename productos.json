@@ -4292,7 +4292,7 @@
   "nombre": "Vestido Florentina",
   "cat": "Vestidos",
   "precio": 15000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Vestido blanco con estampado floral y tiras en los hombros.",
   "talles": [
    "1",
@@ -4303,7 +4303,7 @@
   ],
   "img": "assets/products/vestido-florentina-20261217.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|2": 1,
    "|3": 0,
    "|4": 1,
