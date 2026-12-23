@@ -3084,7 +3084,7 @@
   "nombre": "Vestido princesa blanco",
   "cat": "Vestidos",
   "precio": 12000,
-  "stock": 5,
+  "stock": 4,
   "desc": "Vestido princesa blanco.",
   "talles": [
    "1",
@@ -3095,7 +3095,7 @@
   ],
   "img": "assets/products/ingreso-20261127-vestido-princesa-blanco.webp",
   "stockVar": {
-   "|1": 1,
+   "|1": 0,
    "|2": 1,
    "|3": 1,
    "|4": 1,
