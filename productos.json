@@ -1740,14 +1740,14 @@
   "nombre": "Vestido Floreado",
   "cat": "Vestidos",
   "precio": 14000,
-  "stock": 1,
+  "stock": 0,
   "desc": "Vestido con estampa floral.",
   "talles": [
    "2"
   ],
   "img": "assets/products/vestido-floreado.webp",
   "stockVar": {
-   "|2": 1
+   "|2": 0
   },
   "talle": "2"
  },
