@@ -1,0 +1,3668 @@
+[
+ {
+  "id": "GIO-0048",
+  "nombre": "Ajuar Algodón Pima",
+  "cat": "Ajuar",
+  "precio": 24900,
+  "stock": 0,
+  "desc": "Ajuar de algodón pima hipoalergénico con estampa de monitos: remera, pantalón y gorro. Elegí el color.",
+  "talles": [
+   "0-3"
+  ],
+  "colores": [
+   {
+    "nombre": "Blanco",
+    "foto": "assets/products/ajuar-pima.webp"
+   },
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/ajuar-pima-celeste.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/ajuar-pima-rosa.webp"
+   }
+  ],
+  "stockVar": {
+   "Blanco|0-3": 0,
+   "Celeste|0-3": 0,
+   "Rosa|0-3": 0
+  },
+  "talle": "0-3"
+ },
+ {
+  "id": "GIO-0049",
+  "nombre": "Body Hippo Naranja",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 3,
+  "desc": "Body de hippo naranja, algodón suave y estampa tierna.",
+  "talles": [
+   "2",
+   "3"
+  ],
+  "img": "assets/products/body-hippo-naranja.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 2
+  },
+  "talle": "2, 3"
+ },
+ {
+  "id": "GIO-0050",
+  "nombre": "Body Animales Colores",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 2,
+  "desc": "Body con estampa de animalitos de colores, algodón suave.",
+  "talles": [
+   "1",
+   "3"
+  ],
+  "img": "assets/products/body-animales-colores.webp",
+  "stockVar": {
+   "|1": 1,
+   "|3": 1
+  },
+  "talle": "1, 3"
+ },
+ {
+  "id": "GIO-0051",
+  "nombre": "Body Americano Gris",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body americano gris, algodón con broches en la entrepierna.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/body-americano-gris.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0053",
+  "nombre": "Body Gelato Rosa",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body gelato rosa, algodón suave y delicado.",
+  "talles": [
+   "1"
+  ],
+  "img": "assets/products/body-gelato-rosa.webp",
+  "stockVar": {
+   "|1": 0
+  },
+  "talle": "1"
+ },
+ {
+  "id": "GIO-0054",
+  "nombre": "Body Lunares Blanco",
+  "cat": "Bodies",
+  "precio": 11900,
+  "stock": 0,
+  "desc": "Body blanco con lunares, algodón suave.",
+  "talles": [
+   "3",
+   "4"
+  ],
+  "img": "assets/products/body-lunares-blanco.webp",
+  "stockVar": {
+   "|3": 0,
+   "|4": 0
+  },
+  "talle": "3, 4"
+ },
+ {
+  "id": "GIO-0055",
+  "nombre": "Body Mameluco",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body tipo mameluco, práctico para el cambiado.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/body-mameluco.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0056",
+  "nombre": "Body Conejitos Blanco",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 2,
+  "desc": "Body blanco con estampa de conejitos, algodón suave.",
+  "talles": [
+   "4",
+   "5"
+  ],
+  "img": "assets/products/body-conejitos-blanco.webp",
+  "stockVar": {
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "4, 5"
+ },
+ {
+  "id": "GIO-0057",
+  "nombre": "Body Leoncitos Crudo",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 2,
+  "desc": "Body crudo con estampa de leoncitos, algodón suave.",
+  "talles": [
+   "0",
+   "3"
+  ],
+  "img": "assets/products/body-leoncitos-crudo.webp",
+  "stockVar": {
+   "|0": 1,
+   "|3": 1
+  },
+  "talle": "0, 3"
+ },
+ {
+  "id": "GIO-0058",
+  "nombre": "Body Leoncito Gris",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body gris con estampa de leoncito, algodón suave.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/body-leoncito-gris.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0059",
+  "nombre": "Body Conejitos Crudo",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 3,
+  "desc": "Body crudo con estampa de conejitos, algodón suave.",
+  "talles": [
+   "1",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/body-conejitos-crudo.webp",
+  "stockVar": {
+   "|1": 0,
+   "|5": 1,
+   "|6": 2
+  },
+  "talle": "1, 5, 6"
+ },
+ {
+  "id": "GIO-0060",
+  "nombre": "Body Hippo Gris",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 1,
+  "desc": "Body gris con estampa de hippo, algodón suave.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/body-hippo-gris.webp",
+  "stockVar": {
+   "|3": 1
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0061",
+  "nombre": "Body Hippo Verde",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 1,
+  "desc": "Body verde con estampa de hippo, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/body-hippo-verde.webp",
+  "stockVar": {
+   "|4": 1
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0062",
+  "nombre": "Body Leoncito Celeste",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 2,
+  "desc": "Body celeste con estampa de leoncito, algodón suave.",
+  "talles": [
+   "2",
+   "3"
+  ],
+  "img": "assets/products/body-leoncito-celeste.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1
+  },
+  "talle": "2, 3"
+ },
+ {
+  "id": "GIO-0063",
+  "nombre": "Body Blanco",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body blanco liso, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/body-blanco.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0064",
+  "nombre": "Body Musculosa",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body musculosa de algodón, ideal para el calor.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/body-musculosa.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0065",
+  "nombre": "Body Cangrejo",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body con estampa de cangrejo, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/body-cangrejo.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0066",
+  "nombre": "Body Estrellas Gris",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 1,
+  "desc": "Body gris con estampa de estrellas, algodón suave.",
+  "talles": [
+   "6"
+  ],
+  "img": "assets/products/body-estrellas-gris.webp",
+  "stockVar": {
+   "|6": 1
+  },
+  "talle": "6"
+ },
+ {
+  "id": "GIO-0067",
+  "nombre": "Body Perritos Celeste",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 0,
+  "desc": "Body celeste con estampa de perritos, algodón suave.",
+  "talles": [
+   "6"
+  ],
+  "img": "assets/products/body-perritos-celeste.webp",
+  "stockVar": {
+   "|6": 0
+  },
+  "talle": "6"
+ },
+ {
+  "id": "GIO-0068",
+  "nombre": "Body Florcitas Rosas",
+  "cat": "Bodies",
+  "precio": 11900,
+  "stock": 0,
+  "desc": "Body rosa con estampa de florcitas, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/body-florcitas-rosas.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0069",
+  "nombre": "Enterito Selva",
+  "cat": "Enteritos",
+  "precio": 21900,
+  "stock": 1,
+  "desc": "Enterito con estampa de selva, algodón suave.",
+  "talles": [
+   "3-6 meses"
+  ],
+  "img": "assets/products/enterito-selva.webp",
+  "stockVar": {
+   "|3-6 meses": 1
+  },
+  "talle": "3-6 meses"
+ },
+ {
+  "id": "GIO-0070",
+  "nombre": "Body Estrellas Celeste",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 1,
+  "desc": "Body celeste con estampa de estrellas, algodón suave.",
+  "talles": [
+   "5"
+  ],
+  "img": "assets/products/body-estrellas-celeste.webp",
+  "stockVar": {
+   "|5": 1
+  },
+  "talle": "5"
+ },
+ {
+  "id": "GIO-0071",
+  "nombre": "Remera Selva",
+  "cat": "Remeras",
+  "precio": 10900,
+  "stock": 0,
+  "desc": "Remera con estampa de selva, algodón suave.",
+  "talles": [
+   "36 meses"
+  ],
+  "img": "assets/products/remera-selva.webp",
+  "stockVar": {
+   "|36 meses": 0
+  },
+  "talle": "36 meses"
+ },
+ {
+  "id": "GIO-0072",
+  "nombre": "Conjunto Cheito",
+  "cat": "Conjuntos",
+  "precio": 22900,
+  "stock": 0,
+  "desc": "Conjunto de bebé, algodón suave.",
+  "talles": [
+   "10 meses",
+   "12 meses"
+  ],
+  "img": "assets/products/conjunto-cheito.webp",
+  "stockVar": {
+   "|10 meses": 0,
+   "|12 meses": 0
+  },
+  "talle": "10 meses, 12 meses"
+ },
+ {
+  "id": "GIO-0073",
+  "nombre": "Enterito Good Vibes Verde",
+  "cat": "Enteritos",
+  "precio": 22000,
+  "stock": 0,
+  "desc": "Enterito verde con estampa Good Vibes, algodón suave.",
+  "talles": [
+   "3-6 meses",
+   "6-9 meses"
+  ],
+  "img": "assets/products/enterito-good-vibes-verde.webp",
+  "stockVar": {
+   "|3-6 meses": 0,
+   "|6-9 meses": 0
+  },
+  "talle": "3-6 meses, 6-9 meses"
+ },
+ {
+  "id": "GIO-0074",
+  "nombre": "Enterito Good Vibes Celeste",
+  "cat": "Enteritos",
+  "precio": 22000,
+  "stock": 1,
+  "desc": "Enterito celeste con estampa Good Vibes, algodón suave.",
+  "talles": [
+   "3-6 meses",
+   "6-9 meses"
+  ],
+  "img": "assets/products/enterito-good-vibes-celeste.webp",
+  "stockVar": {
+   "|3-6 meses": 0,
+   "|6-9 meses": 1
+  },
+  "talle": "3-6 meses, 6-9 meses"
+ },
+ {
+  "id": "GIO-0075",
+  "nombre": "Body Short Volados Blanco",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 3,
+  "desc": "Body short blanco con volados, algodón suave.",
+  "talles": [
+   "RN",
+   "0-3 meses",
+   "3-6 meses"
+  ],
+  "img": "assets/products/body-short-volados-blanco.webp",
+  "stockVar": {
+   "|RN": 1,
+   "|0-3 meses": 1,
+   "|3-6 meses": 1
+  },
+  "talle": "RN, 0-3 meses, 3-6 meses"
+ },
+ {
+  "id": "GIO-0076",
+  "nombre": "Body Short Volados Gris",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 1,
+  "desc": "Body short gris con volados, algodón suave.",
+  "talles": [
+   "6-12 meses",
+   "9-12 meses"
+  ],
+  "img": "assets/products/body-short-volados-gris.webp",
+  "stockVar": {
+   "|6-12 meses": 1,
+   "|9-12 meses": 0
+  },
+  "talle": "6-12 meses, 9-12 meses"
+ },
+ {
+  "id": "GIO-0077",
+  "nombre": "Body Short Volados Rosas",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 2,
+  "desc": "Body short rosa con volados, algodón suave.",
+  "talles": [
+   "RN",
+   "6-9 meses"
+  ],
+  "img": "assets/products/body-short-volados-rosas.webp",
+  "stockVar": {
+   "|RN": 1,
+   "|6-9 meses": 1
+  },
+  "talle": "RN, 6-9 meses"
+ },
+ {
+  "id": "GIO-0078",
+  "nombre": "Body Short Musculosa Beige",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 2,
+  "desc": "Body short musculosa beige, algodón suave.",
+  "talles": [
+   "RN",
+   "6-9 meses",
+   "9-12 meses"
+  ],
+  "img": "assets/products/body-short-musculosa-beige.webp",
+  "stockVar": {
+   "|RN": 1,
+   "|6-9 meses": 1,
+   "|9-12 meses": 0
+  },
+  "talle": "RN, 6-9 meses, 9-12 meses"
+ },
+ {
+  "id": "GIO-0079",
+  "nombre": "Body Short Musculosa Azul",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 1,
+  "desc": "Body short musculosa azul, algodón suave.",
+  "talles": [
+   "0-3 meses"
+  ],
+  "img": "assets/products/body-short-musculosa-azul.webp",
+  "stockVar": {
+   "|0-3 meses": 1
+  },
+  "talle": "0-3 meses"
+ },
+ {
+  "id": "GIO-0080",
+  "nombre": "Body Short Musculosa Verde",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 1,
+  "desc": "Body short musculosa verde, algodón suave.",
+  "talles": [
+   "3-6 meses"
+  ],
+  "img": "assets/products/body-short-musculosa-verde.webp",
+  "stockVar": {
+   "|3-6 meses": 1
+  },
+  "talle": "3-6 meses"
+ },
+ {
+  "id": "GIO-0081",
+  "nombre": "Body Short Musculosa Celeste",
+  "cat": "Bodies",
+  "precio": 19900,
+  "stock": 1,
+  "desc": "Body short musculosa celeste, algodón suave.",
+  "talles": [
+   "6-9 meses"
+  ],
+  "img": "assets/products/body-short-musculosa-celeste.webp",
+  "stockVar": {
+   "|6-9 meses": 1
+  },
+  "talle": "6-9 meses"
+ },
+ {
+  "id": "GIO-0082",
+  "nombre": "Conjunto Flower Beige",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 0,
+  "desc": "Conjunto beige con estampa de flores, algodón suave.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/conjunto-flower-beige.webp",
+  "stockVar": {
+   "|9-12 meses": 0
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0083",
+  "nombre": "Conjunto Dinos Verde",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 2,
+  "desc": "Conjunto verde con estampa de dinosaurios, algodón suave.",
+  "talles": [
+   "6-9 meses",
+   "12-18 meses"
+  ],
+  "img": "assets/products/conjunto-dinos-verde.webp",
+  "stockVar": {
+   "|6-9 meses": 1,
+   "|12-18 meses": 1
+  },
+  "talle": "6-9 meses, 12-18 meses"
+ },
+ {
+  "id": "GIO-0084",
+  "nombre": "Conjunto Flowers Rosa",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 0,
+  "desc": "Conjunto rosa con estampa de flores, algodón suave.",
+  "talles": [
+   "6-9 meses",
+   "14 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/conjunto-flowers-rosa.webp",
+  "stockVar": {
+   "|6-9 meses": 0,
+   "|14 meses": 0,
+   "|36 meses": 0
+  },
+  "talle": "6-9 meses, 14 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0085",
+  "nombre": "Conjunto Flowers Gris",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 1,
+  "desc": "Conjunto gris con estampa de flores, algodón suave.",
+  "talles": [
+   "12-18 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/conjunto-flowers-gris.webp",
+  "stockVar": {
+   "|12-18 meses": 1,
+   "|36 meses": 0
+  },
+  "talle": "12-18 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0086",
+  "nombre": "Conjunto Dinos Gris",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 1,
+  "desc": "Conjunto gris con estampa de dinosaurios, algodón suave.",
+  "talles": [
+   "9-12 meses",
+   "24 meses"
+  ],
+  "img": "assets/products/conjunto-dinos-gris.webp",
+  "stockVar": {
+   "|9-12 meses": 0,
+   "|24 meses": 1
+  },
+  "talle": "9-12 meses, 24 meses"
+ },
+ {
+  "id": "GIO-0087",
+  "nombre": "Pantalón Safari Celeste",
+  "cat": "Pantalones",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Pantalón celeste estilo safari, cómodo y resistente.",
+  "talles": [
+   "2",
+   "4"
+  ],
+  "img": "assets/products/pantalon-safari-celeste.webp",
+  "stockVar": {
+   "|2": 0,
+   "|4": 0
+  },
+  "talle": "2, 4"
+ },
+ {
+  "id": "GIO-0088",
+  "nombre": "Conjunto Dinos Celeste",
+  "cat": "Conjuntos",
+  "precio": 24900,
+  "stock": 3,
+  "desc": "Conjunto celeste con estampa de dinosaurios, algodón suave.",
+  "talles": [
+   "6-9 meses",
+   "9-12 meses",
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/conjunto-dinos-celeste.webp",
+  "stockVar": {
+   "|6-9 meses": 1,
+   "|9-12 meses": 0,
+   "|12-18 meses": 0,
+   "|24 meses": 2,
+   "|36 meses": 0
+  },
+  "talle": "6-9 meses, 9-12 meses, 12-18 meses, 24 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0089",
+  "nombre": "Remera M Larga Ositos",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga con estampa de ositos, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/remera-m-larga-ositos.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0090",
+  "nombre": "Pantalón Safari Verde",
+  "cat": "Pantalones",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Pantalón verde estilo safari, cómodo y resistente.",
+  "talles": [
+   "2",
+   "4"
+  ],
+  "img": "assets/products/pantalon-safari-verde.webp",
+  "stockVar": {
+   "|2": 0,
+   "|4": 0
+  },
+  "talle": "2, 4"
+ },
+ {
+  "id": "GIO-0091",
+  "nombre": "Remera M Larga Moños",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga con estampa de moños, algodón suave.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/remera-m-larga-monos.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0092",
+  "nombre": "Remera M Larga Gris Bosque",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga gris bosque, algodón suave.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/remera-m-larga-gris-bosque.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0093",
+  "nombre": "Remera M Larga Rosa Bosque",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga rosa bosque, algodón suave.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/remera-m-larga-rosa-bosque.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0094",
+  "nombre": "Remera M Larga Abeja",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga con estampa de abeja, algodón suave.",
+  "talles": [
+   "3",
+   "5"
+  ],
+  "img": "assets/products/remera-m-larga-abeja.webp",
+  "stockVar": {
+   "|3": 0,
+   "|5": 0
+  },
+  "talle": "3, 5"
+ },
+ {
+  "id": "GIO-0095",
+  "nombre": "Remera M Larga Protect",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga con estampa Protect, algodón suave.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/remera-m-larga-protect.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0096",
+  "nombre": "Remera M Larga Mundo Gris",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga gris con estampa de mundo, algodón suave.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/remera-m-larga-mundo-gris.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0097",
+  "nombre": "Remera M Larga Gris",
+  "cat": "Remeras",
+  "precio": 7900,
+  "stock": 0,
+  "desc": "Remera manga larga gris lisa, algodón suave.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/remera-m-larga-gris.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0045",
+  "nombre": "Ajuar Animalitos",
+  "cat": "Ajuar",
+  "precio": 16900,
+  "stock": 0,
+  "desc": "Ajuar de bebé con estampa de animalitos: remera, pantalón, gorro y más. Elegí el color.",
+  "talles": [
+   "2",
+   "3"
+  ],
+  "colores": [
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/ajuar-animalitos.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/ajuar-animalitos-rosa.webp"
+   },
+   {
+    "nombre": "Blanco",
+    "foto": "assets/products/ajuar-animalitos-blanco.webp"
+   }
+  ],
+  "stockVar": {
+   "Celeste|2": 0,
+   "Celeste|3": 0,
+   "Rosa|2": 0,
+   "Rosa|3": 0,
+   "Blanco|2": 0,
+   "Blanco|3": 0
+  },
+  "talle": "2, 3"
+ },
+ {
+  "id": "GIO-0043",
+  "nombre": "Pack x3 Medias Bebé Dibujos",
+  "cat": "Medias",
+  "precio": 6300,
+  "stock": 2,
+  "desc": "Pack x3 de medias de bebé azul, blanco y beige con dibujos.",
+  "talles": [
+   "1"
+  ],
+  "img": "assets/products/medias-bebe-dibujos.webp",
+  "talle": "1"
+ },
+ {
+  "id": "GIO-0044",
+  "nombre": "Pack x3 Medias Bebé",
+  "cat": "Medias",
+  "precio": 9999,
+  "stock": 0,
+  "desc": "Pack x3 de medias de bebé, algodón suave y elastizado.",
+  "talles": [
+   "0-6",
+   "6-12"
+  ],
+  "stockVar": {
+   "|0-6": 0,
+   "|6-12": 0
+  },
+  "img": "assets/products/medias-pack3-bebe.webp",
+  "talle": "0-6, 6-12"
+ },
+ {
+  "id": "GIO-0041",
+  "nombre": "Pack x3 Medias Naranja Nena",
+  "cat": "Medias",
+  "precio": 9999,
+  "stock": 2,
+  "desc": "Pack x3 de medias color naranja para nena. Suaves y cómodas.",
+  "img": "assets/products/medias-naranja-pack3.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0018",
+  "nombre": "Manta Tejida Algodón 90x70",
+  "cat": "Mantas",
+  "precio": 23900,
+  "stock": 2,
+  "desc": "Manta tejida de algodón 90x70cm. Abrigo y ternura.",
+  "colores": [
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/manta-tejida-celeste.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/manta-tejida-rosa.webp"
+   },
+   {
+    "nombre": "Blanco",
+    "foto": "assets/products/manta-tejida-celeste.webp"
+   }
+  ],
+  "stockVar": {
+   "Celeste|Único": 1,
+   "Rosa|Único": 0,
+   "Blanco|Único": 1
+  },
+  "talles": [
+   "Único"
+  ],
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0031",
+  "nombre": "Pijama Elefante Rosa",
+  "cat": "Pijamas",
+  "talle": "6",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de elefante rosa. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-elefante-rosa.webp"
+ },
+ {
+  "id": "GIO-0032",
+  "nombre": "Pijama Perrito Bordo",
+  "cat": "Pijamas",
+  "talle": "3",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de perrito color bordo. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-perrito-bordo.webp"
+ },
+ {
+  "id": "GIO-0033",
+  "nombre": "Pijama Perrito Rosa Viejo",
+  "cat": "Pijamas",
+  "talle": "5",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de perrito rosa viejo. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-perrito-rosa-viejo.webp"
+ },
+ {
+  "id": "GIO-0034",
+  "nombre": "Pijama Perrito Verde Oliva",
+  "cat": "Pijamas",
+  "talle": "5",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de perrito verde oliva. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-perrito-verde-oliva.webp"
+ },
+ {
+  "id": "GIO-0035",
+  "nombre": "Pijama Conejito Crudo",
+  "cat": "Pijamas",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de conejito color crudo. Algodón suave.",
+  "talles": [
+   "3",
+   "6"
+  ],
+  "stockVar": {
+   "|3": 0,
+   "|6": 0
+  },
+  "img": "assets/products/pijama-conejito-crudo.webp",
+  "talle": "3, 6"
+ },
+ {
+  "id": "GIO-0036",
+  "nombre": "Pijama Sonrisas Gris y Azul",
+  "cat": "Pijamas",
+  "talle": "2",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de sonrisas gris y azul. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-sonrisas-gris-azul.webp"
+ },
+ {
+  "id": "GIO-0037",
+  "nombre": "Pijama Conejito Rosa",
+  "cat": "Pijamas",
+  "talle": "4",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de conejito rosa. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-conejito-rosa.webp"
+ },
+ {
+  "id": "GIO-0038",
+  "nombre": "Pijama Dinos Azul y Verde",
+  "cat": "Pijamas",
+  "talle": "3",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama de dinosaurios azul y verde. Algodón suave, talle bebé.",
+  "img": "assets/products/pijama-dinos-azul-verde.webp"
+ },
+ {
+  "id": "GIO-0039",
+  "nombre": "Pijama Elegante Crudo",
+  "cat": "Pijamas",
+  "precio": 22500,
+  "stock": 0,
+  "desc": "Pijama elegante color crudo. Algodón suave.",
+  "talles": [
+   "5",
+   "6"
+  ],
+  "stockVar": {
+   "|5": 0,
+   "|6": 0
+  },
+  "img": "assets/products/pijama-elegante-crudo.webp",
+  "talle": "5, 6"
+ },
+ {
+  "id": "GIO-0099",
+  "nombre": "Conjunto Rústico Florcitas",
+  "cat": "Conjuntos",
+  "precio": 32900,
+  "stock": 1,
+  "desc": "Conjunto rústico con estampa de florcitas, algodón suave.",
+  "talles": [
+   "24 meses"
+  ],
+  "img": "assets/products/conjunto-rustico-florcitas.webp",
+  "stockVar": {
+   "|24 meses": 1
+  },
+  "talle": "24 meses"
+ },
+ {
+  "id": "GIO-0101",
+  "nombre": "Conjunto Flores Beige",
+  "cat": "Conjuntos",
+  "precio": 32900,
+  "stock": 0,
+  "desc": "Conjunto beige con estampa de flores y pantalón, algodón suave.",
+  "talles": [
+   "24 meses"
+  ],
+  "img": "assets/products/conjunto-flores-beige.webp",
+  "stockVar": {
+   "|24 meses": 0
+  },
+  "talle": "24 meses"
+ },
+ {
+  "id": "GIO-0102",
+  "nombre": "Conjunto Rústico Flores",
+  "cat": "Conjuntos",
+  "precio": 32900,
+  "stock": 0,
+  "desc": "Conjunto rústico beige con estampa de flores y botones en el pantalón, algodón suave.",
+  "talles": [
+   "12-18 meses"
+  ],
+  "img": "assets/products/conjunto-rustico-flores.webp",
+  "stockVar": {
+   "|12-18 meses": 0
+  },
+  "talle": "12-18 meses"
+ },
+ {
+  "id": "GIO-0104",
+  "nombre": "Buzo Rústico Florcitas Rosa",
+  "cat": "Buzos",
+  "precio": 16900,
+  "stock": 0,
+  "desc": "Buzo rústico rosa con estampa de florcitas, algodón suave.",
+  "talles": [
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/buzo-rustico-florcitas-rosa.webp",
+  "stockVar": {
+   "|12-18 meses": 0,
+   "|24 meses": 0,
+   "|36 meses": 0
+  },
+  "talle": "12-18 meses, 24 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0105",
+  "nombre": "Buzo Rústico Elefante Oliva",
+  "cat": "Buzos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Buzo rústico oliva con estampa de elefante, algodón suave.",
+  "talles": [
+   "12 meses",
+   "18 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/buzo-rustico-elefante-oliva.webp",
+  "stockVar": {
+   "|12 meses": 0,
+   "|18 meses": 0,
+   "|36 meses": 0
+  },
+  "talle": "12 meses, 18 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0106",
+  "nombre": "Buzo Rústico Florcitas",
+  "cat": "Buzos",
+  "precio": 16900,
+  "stock": 0,
+  "desc": "Buzo rústico beige con estampa de florcitas, algodón suave.",
+  "talles": [
+   "12-18 meses",
+   "24 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/buzo-rustico-florcitas.webp",
+  "stockVar": {
+   "|12-18 meses": 0,
+   "|24 meses": 0,
+   "|36 meses": 0
+  },
+  "talle": "12-18 meses, 24 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0107",
+  "nombre": "Vestido Blanco con Rosas",
+  "cat": "Vestidos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Vestido blanco con estampa de rosas, algodón suave.",
+  "talles": [
+   "24 meses"
+  ],
+  "img": "assets/products/vestido-blanco-rosas.webp",
+  "stockVar": {
+   "|24 meses": 0
+  },
+  "talle": "24 meses"
+ },
+ {
+  "id": "GIO-0108",
+  "nombre": "Buzo Rústico Cocodrilo Celeste",
+  "cat": "Buzos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Buzo rústico celeste con estampa de cocodrilo, algodón suave.",
+  "talles": [
+   "12 meses",
+   "18 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/buzo-rustico-cocodrilo-celeste.webp",
+  "stockVar": {
+   "|12 meses": 0,
+   "|18 meses": 0,
+   "|36 meses": 0
+  },
+  "talle": "12 meses, 18 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0109",
+  "nombre": "Vestido Rosa Frutillita",
+  "cat": "Vestidos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Vestido rosa con estampa de frutillitas, algodón suave.",
+  "talles": [
+   "36 meses"
+  ],
+  "img": "assets/products/vestido-rosa-frutillita.webp",
+  "stockVar": {
+   "|36 meses": 0
+  },
+  "talle": "36 meses"
+ },
+ {
+  "id": "GIO-0110",
+  "nombre": "Buzo Frizado Ositos",
+  "cat": "Buzos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Buzo frizado con ositos, calentito y súper cómodo.",
+  "talles": [
+   "24M"
+  ],
+  "img": "assets/products/buzo-frizado-ositos.webp",
+  "stockVar": {
+   "|24M": 0
+  },
+  "talle": "24M"
+ },
+ {
+  "id": "GIO-0111",
+  "nombre": "Vestido Rosa Flores",
+  "cat": "Vestidos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Vestido rosa con flores, tela suave y liviana.",
+  "talles": [
+   "18M",
+   "12-18M"
+  ],
+  "img": "assets/products/vestido-rosa-flores.webp",
+  "stockVar": {
+   "|18M": 0,
+   "|12-18M": 0
+  },
+  "talle": "18M, 12-18M"
+ },
+ {
+  "id": "GIO-0112",
+  "nombre": "Buzo Rústico Zorritos",
+  "cat": "Buzos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Buzo rústico con estampa de zorritos, tela suave y abrigada.",
+  "talles": [
+   "18M",
+   "36M"
+  ],
+  "img": "assets/products/buzo-rustico-zorritos.webp",
+  "stockVar": {
+   "|18M": 0,
+   "|36M": 0
+  },
+  "talle": "18M, 36M"
+ },
+ {
+  "id": "GIO-0113",
+  "nombre": "Campera Rústica",
+  "cat": "Camperas",
+  "precio": 20500,
+  "stock": 0,
+  "desc": "Campera rústica, bien abrigada.",
+  "talles": [
+   "24M"
+  ],
+  "img": "assets/products/campera-rustica.webp",
+  "stockVar": {
+   "|24M": 0
+  },
+  "talle": "24M"
+ },
+ {
+  "id": "GIO-0114",
+  "nombre": "Buzo Rústico Rayas Gris",
+  "cat": "Buzos",
+  "precio": 19900,
+  "stock": 0,
+  "desc": "Buzo rústico a rayas gris, tela de primera.",
+  "talles": [
+   "36M"
+  ],
+  "img": "assets/products/buzo-rustico-rayas-gris.webp",
+  "stockVar": {
+   "|36M": 0
+  },
+  "talle": "36M"
+ },
+ {
+  "id": "GIO-0115",
+  "nombre": "Remera Blanca Dino",
+  "cat": "Remeras",
+  "precio": 19900,
+  "stock": 1,
+  "desc": "Remera blanca con dinosaurio, tela suave.",
+  "talles": [
+   "18M"
+  ],
+  "img": "assets/products/remera-blanca-dino.webp",
+  "stockVar": {
+   "|18M": 1
+  }
+ },
+ {
+  "id": "GIO-0116",
+  "nombre": "Babucha Celeste Pastel",
+  "cat": "Pantalones",
+  "precio": 17800,
+  "stock": 0,
+  "desc": "Babucha celeste pastel, tela suave y cómoda.",
+  "talles": [
+   "36M"
+  ],
+  "img": "assets/products/babucha-celeste-pastel.webp",
+  "stockVar": {
+   "|36M": 0
+  },
+  "talle": "36M"
+ },
+ {
+  "id": "GIO-0117",
+  "nombre": "Babucha Rústica Celeste",
+  "cat": "Pantalones",
+  "precio": 17800,
+  "stock": 0,
+  "desc": "Babucha rústica celeste, tela suave y cómoda.",
+  "talles": [
+   "24M"
+  ],
+  "img": "assets/products/babucha-rustica-celeste.webp",
+  "stockVar": {
+   "|24M": 0
+  },
+  "talle": "24M"
+ },
+ {
+  "id": "GIO-0118",
+  "nombre": "Pantalón Cargo Verde",
+  "cat": "Pantalones",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Pantalón cargo verde, cómodo y resistente.",
+  "talles": [
+   "12M"
+  ],
+  "img": "assets/products/pantalon-cargo-verde.webp",
+  "stockVar": {
+   "|12M": 0
+  }
+ },
+ {
+  "id": "GIO-0119",
+  "nombre": "Ajuar Beige 0-3",
+  "cat": "Ajuar",
+  "precio": 24900,
+  "stock": 0,
+  "desc": "Ajuar talle 0-3 meses en tono beige, algodón suave.",
+  "talles": [
+   "0-3"
+  ],
+  "img": "assets/products/ajuar-beige-0-3.webp",
+  "stockVar": {
+   "|0-3": 0
+  }
+ },
+ {
+  "id": "GIO-0120",
+  "nombre": "Torre de Encastre",
+  "cat": "Juguetes",
+  "precio": 9000,
+  "stock": 3,
+  "desc": "Torre de encastre con piezas de colores para apilar y encajar.",
+  "img": "assets/products/torre-encastre.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0121",
+  "nombre": "Remera Baby Safari Celeste",
+  "cat": "Remeras",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Remera celeste con estampa safari.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/remera-baby-safari-celeste.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0122",
+  "nombre": "Remera Animal Print",
+  "cat": "Remeras",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Remera con estampa animal print.",
+  "talles": [
+   "0"
+  ],
+  "img": "assets/products/remera-animal-print.webp",
+  "stockVar": {
+   "|0": 0
+  },
+  "talle": "0"
+ },
+ {
+  "id": "GIO-0123",
+  "nombre": "Calza Margaritas",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Calza con estampa de margaritas.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/calza-margaritas.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0124",
+  "nombre": "Calza Corazones",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Calza con estampa de corazones.",
+  "talles": [
+   "5"
+  ],
+  "img": "assets/products/calza-corazones.webp",
+  "stockVar": {
+   "|5": 0
+  },
+  "talle": "5"
+ },
+ {
+  "id": "GIO-0125",
+  "nombre": "Calza Moños Rosas",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Calza rosa con estampa de moños.",
+  "talles": [
+   "3"
+  ],
+  "img": "assets/products/calza-monos-rosas.webp",
+  "stockVar": {
+   "|3": 0
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0126",
+  "nombre": "Calza Moños Beige",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Calza beige con estampa de moños.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/calza-monos-beige.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0127",
+  "nombre": "Enterito Happy Amarillo",
+  "cat": "Enteritos",
+  "precio": 15000,
+  "stock": 0,
+  "desc": "Enterito amarillo con estampa Happy.",
+  "talles": [
+   "5"
+  ],
+  "img": "assets/products/enterito-happy-amarillo.webp",
+  "stockVar": {
+   "|5": 0
+  },
+  "talle": "5"
+ },
+ {
+  "id": "GIO-0128",
+  "nombre": "Enterito Amarillo Conejos",
+  "cat": "Enteritos",
+  "precio": 15000,
+  "stock": 0,
+  "desc": "Enterito amarillo con estampa de conejos.",
+  "talles": [
+   "1",
+   "2"
+  ],
+  "img": "assets/products/enterito-amarillo-conejos.webp",
+  "stockVar": {
+   "|1": 0,
+   "|2": 0
+  },
+  "talle": "1, 2"
+ },
+ {
+  "id": "GIO-0129",
+  "nombre": "Enterito Happy Verde",
+  "cat": "Enteritos",
+  "precio": 15000,
+  "stock": 0,
+  "desc": "Enterito verde con estampa Happy.",
+  "talles": [
+   "4"
+  ],
+  "img": "assets/products/enterito-happy-verde.webp",
+  "stockVar": {
+   "|4": 0
+  },
+  "talle": "4"
+ },
+ {
+  "id": "GIO-0130",
+  "nombre": "Body Conejos Pink",
+  "cat": "Bodies",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Body rosa con estampa de conejos.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/body-conejos-pink.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0131",
+  "nombre": "Body Conejo Amarillos",
+  "cat": "Bodies",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Body con estampa de conejos.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/body-conejo-amarillos.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0132",
+  "nombre": "Body Color Crudo",
+  "cat": "Bodies",
+  "precio": 10000,
+  "stock": 2,
+  "desc": "Body en color crudo.",
+  "talles": [
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/body-color-crudo.webp",
+  "stockVar": {
+   "|2": 0,
+   "|3": 1,
+   "|4": 1
+  },
+  "talle": "2, 3, 4"
+ },
+ {
+  "id": "GIO-0133",
+  "nombre": "Tetris Animales",
+  "cat": "Juguetes",
+  "precio": 12000,
+  "stock": 3,
+  "desc": "Juego tipo tetris con piezas de animales.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/tetris-animales.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0134",
+  "nombre": "Manta de Algodón Rosa",
+  "cat": "Mantas",
+  "precio": 21000,
+  "stock": 0,
+  "desc": "Manta de algodón rosa.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/manta-algodon-rosa.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0135",
+  "nombre": "Manta Algodón Celeste",
+  "cat": "Mantas",
+  "precio": 21000,
+  "stock": 1,
+  "desc": "Manta de algodón celeste.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/manta-algodon-celeste.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0136",
+  "nombre": "Set de Alimentación Koala",
+  "cat": "Accesorios",
+  "precio": 24000,
+  "stock": 2,
+  "desc": "Set de alimentación con diseño de koala.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/set-alimentacion-koala.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0137",
+  "nombre": "Set de Alimentación Osos",
+  "cat": "Accesorios",
+  "precio": 24000,
+  "stock": 2,
+  "desc": "Set de alimentación con diseño de osos.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/set-alimentacion-osos.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0138",
+  "nombre": "Toallón Unisex",
+  "cat": "Accesorios",
+  "precio": 22000,
+  "stock": 3,
+  "desc": "Toallón unisex. Disponible en gris y beige.",
+  "talles": [
+   "Único"
+  ],
+  "img": "assets/products/toallon-unisex.webp",
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0139",
+  "nombre": "Medias Caminantes Antideslizantes",
+  "cat": "Medias",
+  "precio": 16500,
+  "stock": 2,
+  "desc": "Medias caminantes con suela antideslizante, para acompañar los primeros pasos. Elegí color y talle.",
+  "img": "assets/products/medias-caminantes-grupal.webp",
+  "talles": [
+   "18-19",
+   "20-21"
+  ],
+  "colores": [
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/medias-caminantes-rosa.webp"
+   },
+   {
+    "nombre": "Verde",
+    "foto": "assets/products/medias-caminantes-verde.webp"
+   },
+   {
+    "nombre": "Azul",
+    "foto": "assets/products/medias-caminantes-azul.webp"
+   }
+  ],
+  "stockVar": {
+   "Rosa|18-19": 0,
+   "Rosa|20-21": 0,
+   "Verde|18-19": 0,
+   "Verde|20-21": 1,
+   "Azul|18-19": 1
+  },
+  "talle": "18-19, 20-21"
+ },
+ {
+  "id": "GIO-0140",
+  "nombre": "Conjunto Cloud Vibes Rústico",
+  "cat": "Conjuntos",
+  "precio": 28000,
+  "stock": 5,
+  "desc": "Conjunto rústico celeste con estampa Cloud Vibes: buzo con cierre y pantalón con elástico.",
+  "talles": [
+   "0-3 meses",
+   "3-6 meses",
+   "6-11 meses",
+   "12-24 meses",
+   "36 meses"
+  ],
+  "img": "assets/products/conjunto-cloud-vibes-rustico.webp",
+  "stockVar": {
+   "|0-3 meses": 1,
+   "|3-6 meses": 1,
+   "|6-11 meses": 1,
+   "|12-24 meses": 1,
+   "|36 meses": 1
+  },
+  "talle": "0-3 meses, 3-6 meses, 6-11 meses, 12-24 meses, 36 meses"
+ },
+ {
+  "id": "GIO-0141",
+  "nombre": "Vestido Floreado",
+  "cat": "Vestidos",
+  "precio": 14000,
+  "stock": 2,
+  "desc": "Vestido con estampa floral.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/vestido-floreado.webp",
+  "stockVar": {
+   "|2": 2
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0142",
+  "nombre": "Vestido Manzana",
+  "cat": "Vestidos",
+  "precio": 14000,
+  "stock": 0,
+  "desc": "Vestido blanco con estampa de manzanas.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/vestido-manzana.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0143",
+  "nombre": "Vestido Mariposa",
+  "cat": "Vestidos",
+  "precio": 14000,
+  "stock": 0,
+  "desc": "Vestido con estampa de mariposas.",
+  "talles": [
+   "1"
+  ],
+  "img": "assets/products/vestido-mariposa.webp",
+  "stockVar": {
+   "|1": 0
+  },
+  "talle": "1"
+ },
+ {
+  "id": "GIO-0144",
+  "nombre": "Legging Crudo",
+  "cat": "Pantalones",
+  "precio": 7000,
+  "stock": 0,
+  "desc": "Legging color crudo, talle 0 a 5.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/legging-crudo.webp",
+  "stockVar": {
+   "|0": 0,
+   "|1": 0,
+   "|2": 0,
+   "|3": 0,
+   "|4": 0,
+   "|5": 0
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0145",
+  "nombre": "Legging Rosa Viejo",
+  "cat": "Pantalones",
+  "precio": 7000,
+  "stock": 0,
+  "desc": "Legging color rosa viejo, talle 0 a 5.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/legging-rosa-viejo.webp",
+  "stockVar": {
+   "|0": 0,
+   "|1": 0,
+   "|2": 0,
+   "|3": 0,
+   "|4": 0,
+   "|5": 0
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0146",
+  "nombre": "Legging Verde",
+  "cat": "Pantalones",
+  "precio": 7000,
+  "stock": 0,
+  "desc": "Legging color verde, talle 0 a 5.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/legging-verde.webp",
+  "stockVar": {
+   "|0": 0,
+   "|1": 0,
+   "|2": 0,
+   "|3": 0,
+   "|4": 0,
+   "|5": 0
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0147",
+  "nombre": "Remera Cute",
+  "cat": "Remeras",
+  "precio": 12000,
+  "stock": 3,
+  "desc": "Remera blanca con estampa de cerezas.",
+  "talles": [
+   "0",
+   "1",
+   "2"
+  ],
+  "img": "assets/products/remera-cute.webp",
+  "stockVar": {
+   "|0": 1,
+   "|1": 1,
+   "|2": 1
+  },
+  "talle": "0, 1, 2"
+ },
+ {
+  "id": "GIO-0148",
+  "nombre": "Legging Moños",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Legging blanco con moños negros.",
+  "talles": [
+   "2",
+   "4"
+  ],
+  "img": "assets/products/legging-monos.webp",
+  "stockVar": {
+   "|2": 0,
+   "|4": 0
+  },
+  "talle": "2, 4"
+ },
+ {
+  "id": "GIO-0149",
+  "nombre": "Body Americano Animales",
+  "cat": "Bodies",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Body americano gris con estampa de animales.",
+  "talles": [
+   "1",
+   "2"
+  ],
+  "img": "assets/products/body-americano-animales.webp",
+  "stockVar": {
+   "|1": 0,
+   "|2": 0
+  },
+  "talle": "1, 2"
+ },
+ {
+  "id": "GIO-0150",
+  "nombre": "Body Flowers Azul",
+  "cat": "Bodies",
+  "precio": 13000,
+  "stock": 1,
+  "desc": "Body blanco con estampa de flores azules.",
+  "talles": [
+   "0-3 meses"
+  ],
+  "img": "assets/products/body-flowers-azul.webp",
+  "stockVar": {
+   "|0-3 meses": 1
+  },
+  "talle": "0-3 meses"
+ },
+ {
+  "id": "GIO-0151",
+  "nombre": "Vestido Flores Rosa",
+  "cat": "Vestidos",
+  "precio": 0,
+  "stock": 1,
+  "desc": "Vestido rosa con estampa de flores.",
+  "talles": [
+   "9-12M",
+   "36M"
+  ],
+  "img": "assets/products/vestido-flores-rosa.webp",
+  "stockVar": {
+   "|9-12M": 1,
+   "|36M": 0
+  },
+  "talle": "9-12M, 36M"
+ },
+ {
+  "id": "GIO-0152",
+  "nombre": "Vestido Flores Blanco",
+  "cat": "Vestidos",
+  "precio": 0,
+  "stock": 2,
+  "desc": "Vestido blanco con estampa de flores.",
+  "talles": [
+   "9-12M",
+   "36M"
+  ],
+  "img": "assets/products/vestido-flores-blanco.webp",
+  "stockVar": {
+   "|9-12M": 1,
+   "|36M": 1
+  },
+  "talle": "9-12M, 36M"
+ },
+ {
+  "id": "GIO-0153",
+  "nombre": "Body Mariposas Lila",
+  "cat": "Bodies",
+  "precio": 13000,
+  "stock": 0,
+  "desc": "Body lila con estampa de mariposas.",
+  "talles": [
+   "2"
+  ],
+  "img": "assets/products/body-mariposas-lila.webp",
+  "stockVar": {
+   "|2": 0
+  },
+  "talle": "2"
+ },
+ {
+  "id": "GIO-0154",
+  "nombre": "Body Estrellas",
+  "cat": "Bodies",
+  "precio": 13000,
+  "stock": 1,
+  "desc": "Body azul con estampa de estrellas.",
+  "talles": [
+   "9-11 meses"
+  ],
+  "img": "assets/products/body-estrellas.webp",
+  "stockVar": {
+   "|9-11 meses": 1
+  },
+  "talle": "9-11 meses"
+ },
+ {
+  "id": "GIO-0155",
+  "nombre": "Body Rosa Cerezas",
+  "cat": "Bodies",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Body rosa con estampa de cerezas.",
+  "talles": [
+   "12-18 meses"
+  ],
+  "img": "assets/products/body-rosa-cerezas.webp",
+  "stockVar": {
+   "|12-18 meses": 0
+  },
+  "talle": "12-18 meses"
+ },
+ {
+  "id": "GIO-0156",
+  "nombre": "Body Morley Celeste",
+  "cat": "Bodies",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Body celeste con estampa de animales.",
+  "talles": [
+   "6-9 meses"
+  ],
+  "img": "assets/products/body-morley-celeste.webp",
+  "stockVar": {
+   "|6-9 meses": 0
+  },
+  "talle": "6-9 meses"
+ },
+ {
+  "id": "GIO-0157",
+  "nombre": "Body Verde Selva",
+  "cat": "Bodies",
+  "precio": 12000,
+  "stock": 0,
+  "desc": "Body verde con estampa de animales.",
+  "talles": [
+   "12-18 meses"
+  ],
+  "img": "assets/products/body-verde-selva.webp",
+  "stockVar": {
+   "|12-18 meses": 0
+  },
+  "talle": "12-18 meses"
+ },
+ {
+  "id": "GIO-0158",
+  "nombre": "Legging Celeste Ositos",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 0,
+  "desc": "Legging celeste con estampa de ositos.",
+  "talles": [
+   "9-11 meses"
+  ],
+  "img": "assets/products/legging-celeste-ositos.webp",
+  "stockVar": {
+   "|9-11 meses": 0
+  },
+  "talle": "9-11 meses"
+ },
+ {
+  "id": "GIO-0159",
+  "nombre": "Jardinero con Body Blanco",
+  "cat": "Enteritos",
+  "precio": 27500,
+  "stock": 2,
+  "desc": "Jardinero con body blanco y estampado de dinosaurios.",
+  "talles": [
+   "3-6 meses",
+   "9-12 meses"
+  ],
+  "img": "assets/products/jardinero-body-blanco.webp",
+  "stockVar": {
+   "|3-6 meses": 0,
+   "|9-12 meses": 2
+  },
+  "talle": "3-6 meses, 9-12 meses"
+ },
+ {
+  "id": "GIO-0160",
+  "nombre": "Jardinero Mali",
+  "cat": "Enteritos",
+  "precio": 15000,
+  "stock": 9,
+  "desc": "Jardinero con tirantes y bolsillo. Elegí el color.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/jardinero-mali.webp",
+  "colores": [
+   {
+    "nombre": "Negro",
+    "foto": "assets/products/jardinero-mali-negro.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/jardinero-mali-rosa.webp"
+   }
+  ],
+  "stockVar": {
+   "Negro|0": 0,
+   "Negro|1": 1,
+   "Negro|2": 1,
+   "Negro|3": 0,
+   "Negro|4": 1,
+   "Negro|5": 1,
+   "Rosa|0": 1,
+   "Rosa|1": 1,
+   "Rosa|2": 1,
+   "Rosa|3": 1,
+   "Rosa|4": 0,
+   "Rosa|5": 1
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0161",
+  "nombre": "Vestido Alegría Coral",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 3,
+  "desc": "Vestido coral de mangas cortas.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/vestido-alegria-coral.webp",
+  "stockVar": {
+   "|0": 0,
+   "|1": 1,
+   "|2": 0,
+   "|3": 1,
+   "|4": 0,
+   "|5": 1
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0162",
+  "nombre": "Vestido Alegría Gris",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 4,
+  "desc": "Vestido gris de mangas cortas.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/vestido-alegria-gris.webp",
+  "stockVar": {
+   "|0": 1,
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 0,
+   "|5": 0
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0163",
+  "nombre": "Conjunto Oversized Rosa",
+  "cat": "Conjuntos",
+  "precio": 22000,
+  "stock": 3,
+  "desc": "Conjunto de remera y short manga corta, rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/conjunto-oversized-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 0,
+   "|4": 1,
+   "|5": 0
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0164",
+  "nombre": "Conjunto Oversized Beige",
+  "cat": "Conjuntos",
+  "precio": 22000,
+  "stock": 2,
+  "desc": "Conjunto de remera y short manga corta, beige.",
+  "talles": [
+   "1",
+   "2",
+   "4"
+  ],
+  "img": "assets/products/conjunto-oversized-beige.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|4": 0
+  },
+  "talle": "1, 2, 4"
+ },
+ {
+  "id": "GIO-0165",
+  "nombre": "Vestido Diana",
+  "cat": "Vestidos",
+  "precio": 15000,
+  "stock": 6,
+  "desc": "Vestido con lazo al cuello. Elegí el color.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "colores": [
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/vestido-diana-rosa.webp"
+   },
+   {
+    "nombre": "Beige",
+    "foto": "assets/products/vestido-diana-beige.webp"
+   }
+  ],
+  "stockVar": {
+   "Rosa|0": 1,
+   "Rosa|2": 1,
+   "Rosa|4": 1,
+   "Beige|1": 1,
+   "Beige|3": 1,
+   "Beige|5": 1
+  },
+  "talle": "0, 1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0166",
+  "nombre": "Conjunto Remera Algodón + Short Waffle",
+  "cat": "Conjuntos",
+  "precio": 15000,
+  "stock": 10,
+  "desc": "Conjunto de remera de algodón y short waffle. Elegí el color.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "colores": [
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/conjunto-algodon-short-waffle-celeste.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/conjunto-algodon-short-waffle-rosa.webp"
+   },
+   {
+    "nombre": "Beige",
+    "foto": "assets/products/conjunto-algodon-short-waffle-beige.webp"
+   }
+  ],
+  "stockVar": {
+   "Celeste|1": 1,
+   "Celeste|2": 1,
+   "Celeste|3": 1,
+   "Celeste|4": 0,
+   "Rosa|1": 1,
+   "Rosa|2": 1,
+   "Rosa|3": 1,
+   "Rosa|4": 1,
+   "Beige|1": 1,
+   "Beige|2": 0,
+   "Beige|3": 1,
+   "Beige|4": 1
+  },
+  "talle": "1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0167",
+  "nombre": "Jardinero Dinos Gris con Body",
+  "cat": "Enteritos",
+  "precio": 22500,
+  "stock": 2,
+  "desc": "Jardinero Dinos Gris con Body.",
+  "talles": [
+   "0-3",
+   "6-9",
+   "9-12"
+  ],
+  "img": "assets/products/jardinero-dinos-gris-con-body.webp",
+  "stockVar": {
+   "|0-3": 0,
+   "|6-9": 1,
+   "|9-12": 1
+  },
+  "talle": "0-3, 6-9, 9-12"
+ },
+ {
+  "id": "GIO-0168",
+  "nombre": "Pantalón Bambula Verde Oliva",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 4,
+  "desc": "Pantalón Bambula Verde Oliva.",
+  "talles": [
+   "RN",
+   "0-3",
+   "6-9",
+   "9-12"
+  ],
+  "img": "assets/products/pantalon-bambula-verde-oliva.webp",
+  "stockVar": {
+   "|RN": 2,
+   "|0-3": 0,
+   "|6-9": 1,
+   "|9-12": 1
+  },
+  "talle": "RN, 0-3, 6-9, 9-12"
+ },
+ {
+  "id": "GIO-0169",
+  "nombre": "Body Americano de Morley",
+  "cat": "Bodies",
+  "precio": 14900,
+  "stock": 5,
+  "desc": "Body Americano de Morley. Elegí el color.",
+  "talles": [
+   "1",
+   "3",
+   "4",
+   "0",
+   "2"
+  ],
+  "img": "assets/products/body-americano-de-morley-gris.webp",
+  "colores": [
+   {
+    "nombre": "Gris",
+    "foto": "assets/products/body-americano-de-morley-gris.webp"
+   },
+   {
+    "nombre": "Blanco",
+    "foto": "assets/products/body-americano-de-morley-blanco.webp"
+   },
+   {
+    "nombre": "Beige",
+    "foto": "assets/products/body-americano-de-morley-beige.webp"
+   }
+  ],
+  "stockVar": {
+   "Gris|1": 0,
+   "Gris|3": 0,
+   "Gris|4": 0,
+   "Blanco|0": 0,
+   "Beige|1": 3,
+   "Beige|2": 1,
+   "Beige|3": 1
+  },
+  "talle": "1, 3, 4, 0, 2"
+ },
+ {
+  "id": "GIO-0170",
+  "nombre": "Body Gamise",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 13,
+  "desc": "Body Gamise. Elegí el color.",
+  "talles": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/body-gamise-rosa-pastel.webp",
+  "colores": [
+   {
+    "nombre": "Rosa pastel",
+    "foto": "assets/products/body-gamise-rosa-pastel.webp"
+   },
+   {
+    "nombre": "Celeste pastel",
+    "foto": "assets/products/body-gamise-celeste-pastel.webp"
+   },
+   {
+    "nombre": "Beige",
+    "foto": "assets/products/body-gamise-beige.webp"
+   }
+  ],
+  "stockVar": {
+   "Rosa pastel|0": 2,
+   "Rosa pastel|1": 1,
+   "Rosa pastel|2": 1,
+   "Rosa pastel|3": 1,
+   "Rosa pastel|4": 0,
+   "Celeste pastel|1": 1,
+   "Celeste pastel|2": 1,
+   "Celeste pastel|3": 1,
+   "Celeste pastel|4": 2,
+   "Beige|2": 1,
+   "Beige|3": 1,
+   "Beige|4": 1
+  },
+  "talle": "0, 1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0171",
+  "nombre": "Remera de Beba Lila",
+  "cat": "Remeras",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Remera de Beba Lila.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/remera-de-beba-lila.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0172",
+  "nombre": "Remera Gio a Rayas",
+  "cat": "Remeras",
+  "precio": 10000,
+  "stock": 14,
+  "desc": "Remera Gio a Rayas. Elegí el color.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/remera-gio-a-rayas-beige.webp",
+  "colores": [
+   {
+    "nombre": "Beige",
+    "foto": "assets/products/remera-gio-a-rayas-beige.webp"
+   },
+   {
+    "nombre": "Verde agua",
+    "foto": "assets/products/remera-gio-a-rayas-verde-agua.webp"
+   },
+   {
+    "nombre": "Gris",
+    "foto": "assets/products/remera-gio-a-rayas-gris.webp"
+   }
+  ],
+  "stockVar": {
+   "Beige|2": 1,
+   "Beige|3": 1,
+   "Beige|4": 1,
+   "Beige|5": 1,
+   "Beige|6": 1,
+   "Verde agua|2": 1,
+   "Verde agua|3": 1,
+   "Verde agua|4": 1,
+   "Verde agua|5": 1,
+   "Verde agua|6": 1,
+   "Gris|3": 1,
+   "Gris|4": 1,
+   "Gris|5": 1,
+   "Gris|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0173",
+  "nombre": "Remera Hello Gris",
+  "cat": "Remeras",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Remera Hello Gris.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/remera-hello-gris.webp",
+  "stockVar": {
+   "|2": 0,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0174",
+  "nombre": "Remera Beba Circo",
+  "cat": "Remeras",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Remera Beba Circo.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/remera-beba-circo.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 0,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0175",
+  "nombre": "Remera Beba Jardín",
+  "cat": "Remeras",
+  "precio": 8500,
+  "stock": 5,
+  "desc": "Remera Beba Jardín.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/remera-beba-jardin.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0176",
+  "nombre": "Biker lila",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 2,
+  "desc": "Biker lila con corazones.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/biker-lila.webp",
+  "stockVar": {
+   "|1": 0,
+   "|2": 1,
+   "|3": 0,
+   "|4": 1
+  },
+  "talle": "1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0177",
+  "nombre": "Biker sirena",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 2,
+  "desc": "Biker sirena.",
+  "talles": [
+   "2",
+   "5"
+  ],
+  "img": "assets/products/biker-sirena.webp",
+  "stockVar": {
+   "|2": 1,
+   "|5": 1
+  },
+  "talle": "2, 5"
+ },
+ {
+  "id": "GIO-0178",
+  "nombre": "Biker sandía",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 2,
+  "desc": "Biker sandía.",
+  "talles": [
+   "1",
+   "3",
+   "5"
+  ],
+  "img": "assets/products/biker-sandia.webp",
+  "stockVar": {
+   "|1": 0,
+   "|3": 1,
+   "|5": 1
+  },
+  "talle": "1, 3, 5"
+ },
+ {
+  "id": "GIO-0179",
+  "nombre": "Biker helados",
+  "cat": "Pantalones",
+  "precio": 10000,
+  "stock": 3,
+  "desc": "Biker helados.",
+  "talles": [
+   "0",
+   "4",
+   "3"
+  ],
+  "img": "assets/products/biker-helados.webp",
+  "stockVar": {
+   "|0": 1,
+   "|4": 1,
+   "|3": 1
+  },
+  "talle": "0, 4, 3"
+ },
+ {
+  "id": "GIO-0180",
+  "nombre": "Body vestido Tokio rosa",
+  "cat": "Vestidos",
+  "precio": 13000,
+  "stock": 1,
+  "desc": "Body vestido Tokio rosa.",
+  "talles": [
+   "3",
+   "5"
+  ],
+  "img": "assets/products/body-vestido-tokio-rosa.webp",
+  "stockVar": {
+   "|3": 0,
+   "|5": 1
+  },
+  "talle": "3, 5"
+ },
+ {
+  "id": "GIO-0181",
+  "nombre": "Body vestido Tokio celeste",
+  "cat": "Vestidos",
+  "precio": 13000,
+  "stock": 3,
+  "desc": "Body vestido Tokio celeste.",
+  "talles": [
+   "2",
+   "4"
+  ],
+  "img": "assets/products/body-vestido-tokio-celeste.webp",
+  "stockVar": {
+   "|2": 0,
+   "|4": 3
+  },
+  "talle": "2, 4"
+ },
+ {
+  "id": "GIO-0182",
+  "nombre": "Jumper celeste con corazones",
+  "cat": "Enteritos",
+  "precio": 15000,
+  "stock": 2,
+  "desc": "Jumper celeste con corazones.",
+  "talles": [
+   "1",
+   "4",
+   "3"
+  ],
+  "img": "assets/products/jumper-celeste-corazones.webp",
+  "stockVar": {
+   "|1": 1,
+   "|4": 0,
+   "|3": 1
+  },
+  "talle": "1, 4, 3"
+ },
+ {
+  "id": "GIO-0183",
+  "nombre": "Body americano a rayas verde",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas verde.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-verde.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0184",
+  "nombre": "Body americano a rayas bordo",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas bordo.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-bordo.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0185",
+  "nombre": "Body americano a rayas celeste",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body americano a rayas celeste.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-americano-a-rayas-celeste.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0186",
+  "nombre": "Body Danna de Morley",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body Danna de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-danna-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0187",
+  "nombre": "Body Cali de Morley",
+  "cat": "Bodies",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Body Cali de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-body-cali-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0188",
+  "nombre": "Vestido rojo",
+  "cat": "Vestidos",
+  "precio": 16500,
+  "stock": 3,
+  "desc": "Vestido rojo.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-rojo.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 0,
+   "|4": 0,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0189",
+  "nombre": "Musculosa Tokio",
+  "cat": "Remeras",
+  "precio": 10000,
+  "stock": 4,
+  "desc": "Musculosa Tokio.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-tokio.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 0,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0190",
+  "nombre": "Remera Anny lunares",
+  "cat": "Remeras",
+  "precio": 10000,
+  "stock": 5,
+  "desc": "Remera Anny lunares.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-anny-lunares.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0191",
+  "nombre": "Conjunto Alicia rosa",
+  "cat": "Conjuntos",
+  "precio": 14500,
+  "stock": 2,
+  "desc": "Conjunto Alicia rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-alicia-rosa.webp",
+  "stockVar": {
+   "|1": 0,
+   "|2": 1,
+   "|3": 0,
+   "|4": 1
+  },
+  "talle": "1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0192",
+  "nombre": "Conjunto Alicia verde",
+  "cat": "Conjuntos",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Conjunto Alicia verde.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-alicia-verde.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 0,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0193",
+  "nombre": "Shorcito de nena rosa",
+  "cat": "Pantalones",
+  "precio": 8500,
+  "stock": 5,
+  "desc": "Shorcito de nena rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-de-nena-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0194",
+  "nombre": "Shorcito de nena gris",
+  "cat": "Pantalones",
+  "precio": 8500,
+  "stock": 4,
+  "desc": "Shorcito de nena gris.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-de-nena-gris.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 0,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0195",
+  "nombre": "Remera palmera crudo",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 4,
+  "desc": "Remera palmera crudo.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-crudo.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0196",
+  "nombre": "Remera palmera rojo",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 3,
+  "desc": "Remera palmera rojo.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-rojo.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 0,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0197",
+  "nombre": "Remera palmera verde",
+  "cat": "Remeras",
+  "precio": 14300,
+  "stock": 4,
+  "desc": "Remera palmera verde.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-palmera-verde.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0198",
+  "nombre": "Vestido princesa rosa",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 5,
+  "desc": "Vestido princesa rosa.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-princesa-rosa.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0199",
+  "nombre": "Vestido princesa blanco",
+  "cat": "Vestidos",
+  "precio": 12000,
+  "stock": 5,
+  "desc": "Vestido princesa blanco.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-vestido-princesa-blanco.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0200",
+  "nombre": "Conjunto Auto de Morley",
+  "cat": "Conjuntos",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Conjunto Auto de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-auto-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0201",
+  "nombre": "Conjunto Dino de Morley",
+  "cat": "Conjuntos",
+  "precio": 13500,
+  "stock": 4,
+  "desc": "Conjunto Dino de Morley.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-conjunto-dino-de-morley.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 0,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0202",
+  "nombre": "Remera de bebé focas",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 4,
+  "desc": "Remera de bebé focas.",
+  "talles": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-bebe-focas.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
+  },
+  "talle": "3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0203",
+  "nombre": "Remera de bebé dinos",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 3,
+  "desc": "Remera de bebé dinos.",
+  "talles": [
+   "2",
+   "3",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-bebe-dinos.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 5"
+ },
+ {
+  "id": "GIO-0204",
+  "nombre": "Musculosa Le Chic de niña negra",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 4,
+  "desc": "Musculosa Le Chic de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-le-chic-de-nina-negra.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0205",
+  "nombre": "Musculosa mariposa de niña negra",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 2,
+  "desc": "Musculosa mariposa de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-mariposa-de-nina-negra.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 0,
+   "|12": 0
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0206",
+  "nombre": "Musculosa mariposa blanca de niña",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 3,
+  "desc": "Musculosa mariposa blanca de niña.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-musculosa-mariposa-blanca-de-nina.webp",
+  "stockVar": {
+   "|6": 0,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0207",
+  "nombre": "Remera de niña oversize crudo",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 3,
+  "desc": "Remera de niña oversize crudo.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nina-oversize-crudo.webp",
+  "stockVar": {
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nina-oversize-crudo.webp",
+   "assets/products/ingreso-20261127-extra-0104.webp"
+  ]
+ },
+ {
+  "id": "GIO-0208",
+  "nombre": "Remera de niña oversize lila",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 3,
+  "desc": "Remera de niña oversize lila.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nina-oversize-lila.webp",
+  "stockVar": {
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nina-oversize-lila.webp",
+   "assets/products/ingreso-20261127-extra-0108.webp"
+  ]
+ },
+ {
+  "id": "GIO-0209",
+  "nombre": "Remera de niño oversize verde",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 2,
+  "desc": "Remera de niño oversize verde.",
+  "talles": [
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-de-nino-oversize-verde.webp",
+  "stockVar": {
+   "|8": 0,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "8, 10, 12",
+  "fotos": [
+   "assets/products/ingreso-20261127-remera-de-nino-oversize-verde.webp",
+   "assets/products/ingreso-20261127-extra-0106.webp"
+  ]
+ },
+ {
+  "id": "GIO-0210",
+  "nombre": "Remera moncheri de niña",
+  "cat": "Remeras",
+  "precio": 16500,
+  "stock": 3,
+  "desc": "Remera moncheri de niña.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-moncheri-de-nina.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 0,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0211",
+  "nombre": "Shorcito Rooar rústico beige",
+  "cat": "Pantalones",
+  "precio": 12000,
+  "stock": 2,
+  "desc": "Shorcito Rooar rústico beige.",
+  "talles": [
+   "2",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-rooar-rustico-beige.webp",
+  "stockVar": {
+   "|2": 1,
+   "|5": 1
+  },
+  "talle": "2, 5"
+ },
+ {
+  "id": "GIO-0212",
+  "nombre": "Shorcito Rooar rústico celeste",
+  "cat": "Pantalones",
+  "precio": 12000,
+  "stock": 4,
+  "desc": "Shorcito Rooar rústico celeste.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/ingreso-20261127-shorcito-rooar-rustico-celeste.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
+  },
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0213",
+  "nombre": "Bermuda cargo azul",
+  "cat": "Pantalones",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Bermuda cargo azul.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-bermuda-cargo-azul.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0214",
+  "nombre": "Bermuda cargo verde",
+  "cat": "Pantalones",
+  "precio": 12500,
+  "stock": 5,
+  "desc": "Bermuda cargo verde.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-bermuda-cargo-verde.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0215",
+  "nombre": "Remera cute girl de niña blanca",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 3,
+  "desc": "Remera cute girl de niña blanca.",
+  "talles": [
+   "6",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-0046.webp",
+  "stockVar": {
+   "|6": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 10, 12"
+ },
+ {
+  "id": "GIO-0216",
+  "nombre": "Remera cute girl de niña negra",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 4,
+  "desc": "Remera cute girl de niña negra.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-0047.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0217",
+  "nombre": "Conjunto dinos gris Dinosaur Club",
+  "cat": "Conjuntos",
+  "precio": 20500,
+  "stock": 2,
+  "desc": "Conjunto dinos gris Dinosaur Club.",
+  "talles": [
+   "6-9 meses",
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0094.webp",
+  "stockVar": {
+   "|6-9 meses": 1,
+   "|9-12 meses": 1
+  },
+  "talle": "6-9 meses, 9-12 meses"
+ },
+ {
+  "id": "GIO-0218",
+  "nombre": "Conjunto Awesome Dude marrón",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awesome Dude marrón.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0098.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0219",
+  "nombre": "Conjunto Awesome Dude celeste",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awesome Dude celeste.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0099.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0220",
+  "nombre": "Conjunto Awesome Dude verde",
+  "cat": "Conjuntos",
+  "precio": 22500,
+  "stock": 1,
+  "desc": "Conjunto Awesome Dude verde.",
+  "talles": [
+   "9-12 meses"
+  ],
+  "img": "assets/products/ingreso-20261127-0100.webp",
+  "stockVar": {
+   "|9-12 meses": 1
+  },
+  "talle": "9-12 meses"
+ },
+ {
+  "id": "GIO-0221",
+  "nombre": "Musculosa Le Chic de niña blanca",
+  "cat": "Remeras",
+  "precio": 14500,
+  "stock": 3,
+  "desc": "Musculosa Le Chic de niña blanca.",
+  "talles": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-restaurado-0005.webp",
+  "stockVar": {
+   "|6": 1,
+   "|8": 1,
+   "|10": 0,
+   "|12": 1
+  },
+  "talle": "6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0222",
+  "nombre": "Remera de niño Messi",
+  "cat": "Remeras",
+  "precio": 17500,
+  "stock": 5,
+  "desc": "Remera de niño Messi.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12",
+   "14"
+  ],
+  "img": "assets/products/ingreso-20261127-restaurado-0003.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1,
+   "|14": 1
+  },
+  "talle": "4, 8, 10, 12, 14"
+ },
+ {
+  "id": "GIO-0223",
+  "nombre": "Remera rosa Dream",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 3,
+  "desc": "Remera rosa Dream.",
+  "talles": [
+   "4",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261128-remera-rosa-dream.webp",
+  "stockVar": {
+   "|4": 1,
+   "|8": 0,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0224",
+  "nombre": "Remera a rayas azul",
+  "cat": "Remeras",
+  "precio": 14900,
+  "stock": 5,
+  "desc": "Remera a rayas azul.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-a-rayas-azul.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ },
+ {
+  "id": "GIO-0225",
+  "nombre": "Remera a rayas verde",
+  "cat": "Remeras",
+  "precio": 14900,
+  "stock": 5,
+  "desc": "Remera a rayas verde.",
+  "talles": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "img": "assets/products/ingreso-20261127-remera-a-rayas-verde.webp",
+  "stockVar": {
+   "|4": 1,
+   "|6": 1,
+   "|8": 1,
+   "|10": 1,
+   "|12": 1
+  },
+  "talle": "4, 6, 8, 10, 12"
+ }
+]
