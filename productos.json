@@ -4220,7 +4220,7 @@
   "nombre": "Remera Aurora Morley",
   "cat": "Remeras",
   "precio": 12500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera blanca con pequeñas flores rosas y hojas verdes.",
   "talles": [
    "1",
@@ -4234,7 +4234,7 @@
    "|1": 1,
    "|2": 0,
    "|3": 1,
-   "|4": 1,
+   "|4": 0,
    "|5": 1
   },
   "talle": "1, 2, 3, 4, 5"
