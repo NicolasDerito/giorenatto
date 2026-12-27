@@ -4494,7 +4494,7 @@
   "nombre": "Remera rosa perrito en moto",
   "cat": "Remeras",
   "precio": 13500,
-  "stock": 4,
+  "stock": 3,
   "desc": "Remera rosa con estampa de perrito en moto.",
   "talles": [
    "2",
@@ -4507,7 +4507,7 @@
    "|2": 1,
    "|3": 1,
    "|4": 1,
-   "|5": 1
+   "|5": 0
   },
   "talle": "2, 3, 4, 5"
  },
