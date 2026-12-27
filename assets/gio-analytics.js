@@ -7,7 +7,7 @@
  const allowedHost=["giorenatto.com.ar","www.giorenatto.com.ar"].includes(location.hostname);
  const acceptedParams=new Set(["producto","categoria","edad","nuevos","utm_source","utm_medium","utm_campaign","utm_content","utm_term"]);
  // Do not initialise tags in management pages, on payment-return URLs or arbitrary page paths.
- const isPublic=/^\/(?:index\.html|nosotros\.html|ropa-bebes\.html|ropa-kids\.html|bodies-bebe\.html|ajuares-bebe\.html|vestidos-infantiles\.html|medicion\.html)?$|^\/prendas\/[a-z0-9-]+\.html$/.test(location.pathname);
+ const isPublic=/^\/(?:index\.html|nosotros\.html|ropa-bebes\.html|ropa-kids\.html|bodies-bebe\.html|ajuares-bebe\.html|vestidos-infantiles\.html|ideas-para-reyes\.html|cambios-y-devoluciones\.html|medicion\.html)?$|^\/prendas\/[a-z0-9-]+\.html$/.test(location.pathname);
  if(!allowedHost||!isPublic)return;
  const blockKey="ga-disable-"+ID;
  window[blockKey]=true;
@@ -20,6 +20,11 @@
    }
  };
  const safePage=location.origin+location.pathname;
+ const campaign={};const urlParams=new URLSearchParams(location.search);
+ const campaignFields={utm_source:["instagram","facebook","whatsapp","google"],utm_medium:["organic_social","organic","referral"],utm_campaign:["reyes_2027","verano_2027","nuevos_ingresos"],utm_content:["story_florcitas","story_waffle","reel_perrito","story_rayas","story_rosa","carousel_looks"]};
+ const fieldNames={utm_source:"campaign_source",utm_medium:"campaign_medium",utm_campaign:"campaign_name",utm_content:"campaign_content"};
+ for(const [key,allowed] of Object.entries(campaignFields)){const value=urlParams.get(key);if(allowed.includes(value))campaign[fieldNames[key]]=value;}
+
  let safeRef="";
  try{if(document.referrer){const r=new URL(document.referrer);if(r.protocol==="https:"||r.protocol==="http:")safeRef=r.origin;}}catch{}
  const adDenied={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
@@ -51,10 +56,10 @@
    window.gtag("consent","update",{...adDenied,analytics_storage:"granted"});
    window.gtag("set",{allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true,url_passthrough:false});
    window.gtag("js",new Date());
-   window.gtag("config",ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_update:false,cookie_expires:180*86400,cookie_flags:"SameSite=Lax;Secure",page_location:safePage,page_referrer:safeRef});
+   window.gtag("config",ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_update:false,cookie_expires:180*86400,cookie_flags:"SameSite=Lax;Secure",page_location:safePage,page_referrer:safeRef,...campaign});
    const script=document.createElement("script");script.async=true;script.id="gioGoogleAnalytics";script.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.append(script);
   }else window.gtag("consent","update",{...adDenied,analytics_storage:"granted"});
-  fire("page_view",{page_title:document.title.substring(0,150)});
+  fire("page_view",{page_title:document.title.substring(0,150),...campaign});
   const product=safeId(document.body.dataset.sku);
   if(product)window.gioAnalyticsTrack("view_item",{item_id:product});
  }
