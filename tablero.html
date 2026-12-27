@@ -4,14 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#141219">
+<meta name="theme-color" content="#fbf7f3">
 <title>Giorenatto · Tablero</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,650&display=swap');
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#141219;color:#ece8f4}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px}
-.wrap{max-width:640px;margin:0 auto;padding:18px 14px 46px}
-h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
+html,body{margin:0;background:#16191b;color:#f1eee8}
+body{font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:26px 18px 64px}
+h1{font-family:Fraunces,Georgia,serif;font-size:32px;margin:0;font-weight:650;letter-spacing:-.03em}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#e2ba8a;font-weight:800;margin-bottom:7px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.head .sub{margin:5px 0 0}
+.tabs{display:flex;gap:8px;padding:5px;background:#24292b;border:1px solid #353e3f;border-radius:16px;margin-bottom:24px}
+.tabs button{flex:1;border:0;border-radius:12px;padding:12px 8px;background:transparent;color:#aeb8b7;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#dcb78c;color:#202423}
+.panel[hidden]{display:none}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:24px 0 10px}
+.section-heading .sec{margin:0}
+.caption{color:#a9b3b1;font-size:12px}
+.chart{display:flex;align-items:end;gap:6px;height:165px;padding:16px 12px 8px;overflow-x:auto}
+.bar-col{height:100%;min-width:27px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;color:#b5c0bd;font-size:10px;text-align:center}
+.bar-col .bar{width:min(100%,32px);min-height:2px;background:linear-gradient(#e9c59d,#b87f58);border-radius:5px 5px 2px 2px}
+.empty-note{padding:20px;color:#aeb8b7;font-size:13px}
+.heat-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.heat-zone{border:1px solid #3b4545;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:94px}
+.heat-zone strong{font-size:21px}
+.heat-actions{padding:6px 13px}
+.heat-action{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #363e3e}
+.heat-action:last-child{border-bottom:0}
+.source{padding:13px;background:#20282a;border:1px solid #344146;border-radius:12px;color:#b6c7c7;font-size:12px;line-height:1.55}
+.source a{color:#e2ba8a}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e6ba81;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.head{align-items:flex-start}.wrap{padding:18px 13px 45px}.heat-zones{grid-template-columns:1fr 1fr}.acc{flex-wrap:wrap}}
 .sub{color:#9a92ad;font-size:12.5px;margin:3px 0 16px}
 .seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
 .seg button{flex:1 0 auto;padding:9px 13px;border-radius:11px;border:1px solid #322c40;background:#1c1926;color:#cfc7e0;font-size:13px;font-weight:700;font-family:inherit}
@@ -56,11 +82,17 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
 .login button{width:100%;padding:13px;border:0;border-radius:13px;background:#7a5c9e;color:#fff;font-size:15px;font-weight:800;font-family:inherit}
 .err{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px}
 </style>
-</head>
+<style id="gio-premium-v2">
+:root{color-scheme:light;--verde:#92594f;--verde-claro:#f8eae6;--tinta:#302623;--gris:#74645e;--borde:#e9ded8;--rojo:#a33143;--fondo:#fbf7f3;--salvia:#92594f;--salvia-dark:#78463e;--rosa:#92594f;--crema:#fbf7f3}
+html,body{background:#fbf7f3!important;color:#302623!important;margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif!important;line-height:1.5}body{padding-bottom:90px!important} [hidden]{display:none!important}a{color:#78463e;text-decoration:none;font-weight:650}button,input,select,textarea{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b77e70;outline-offset:2px}input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#302623!important;border:1px solid #dfd1ca!important;border-radius:12px;max-width:100%;min-height:44px}h1,h2,.brand{letter-spacing:-.035em}h1{font-family:Georgia,serif;font-size:30px}h2{font-size:19px}.wrap{max-width:1100px;margin:auto;padding:20px 16px 100px!important}.head,header{background:#fbf7f3!important;color:#302623!important;border-color:#e9ded8!important}.head{margin-bottom:16px!important}.eyebrow,.sub,.caption,.pie,.vacio,.empty-note,.dia .m{color:#74645e!important}.card,.kpi,.stat,.source,.hero-card,.stat-box,.login,.caja-login,.modal{background:#fff!important;color:#302623!important;border:1px solid #e9ded8!important;border-radius:16px!important;box-shadow:0 3px 12px #52322508}.kpi,.stat{padding:12px!important;min-width:0}.kpi .l,.stat .l,.sec{color:#74645e!important}.kpi .v{font-size:clamp(18px,5vw,25px)!important;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kpis,.stats{gap:10px!important}.tabs,.seg{background:#f3e9e3!important;border:0!important;border-radius:14px;padding:5px!important;gap:4px!important}.tabs button,.seg button,.tab,.per,.ref,.btn-claro{background:transparent!important;color:#78463e!important;border:1px solid transparent!important;border-radius:10px;min-height:44px}.tabs button.on,.tabs button.active,.seg button.on,.tab.activo,.per.activo,.btn:not(.btn-claro):not(.btn-peligro),.primary,.login button,.add button{background:#92594f!important;color:white!important;border-color:#92594f!important}.ref,.btn-claro{border-color:#dfd1ca!important;background:white!important}.pos,.badge.p{color:#246b48!important}.neg,.badge.n,.err,.error{color:#a33143!important}.badge.p{background:#e8f4ec!important}.badge.n{background:#fbe9eb!important}.badge.z,.chip{background:#f4ede8!important;color:#74645e!important}.dia,.top,.heat-action{border-color:#eee5df!important}.heat-zone{border-color:#e9ded8!important;color:#302623!important}.chart{gap:8px!important;min-height:170px;overflow-x:auto!important}.bar-col{color:#74645e!important;min-width:25px!important}.bar-col .bar{background:linear-gradient(#d9a89b,#92594f)!important}.source{font-size:12px!important;padding:12px!important}.source a{color:#78463e!important}#porton{background:#fbf7f3!important}.login{padding:24px}.gio-nav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:#fffdfb;border-top:1px solid #e9ded8;display:flex;justify-content:center;padding:6px 5px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -4px 20px #5232250a}.gio-nav a{display:flex;flex:1;max-width:150px;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11px;color:#74645e;border-radius:12px}.gio-nav a[aria-current=page]{background:#f8eae6;color:#78463e}.gio-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.gio-actions{display:flex;gap:8px;margin:12px 0}.gio-actions a{flex:1;text-align:center;padding:12px;border:1px solid #dfd1ca;border-radius:12px;background:white}.gio-actions a:first-child{background:#92594f;color:white;border-color:#92594f}.gio-brand{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:13px;font-weight:700;color:#78463e}.gio-brand img{width:34px;height:34px;object-fit:contain}.gio-brand img:not([src]){display:none}.barra-costos{bottom:75px!important}.toast{bottom:85px!important} @media(min-width:850px){body{padding-left:184px!important}.gio-nav{top:0;bottom:0;right:auto;width:184px;flex-direction:column;justify-content:flex-start;padding:100px 12px 16px;border-right:1px solid #e9ded8}.gio-nav a{flex:0 0 54px;max-width:none;flex-direction:row;justify-content:flex-start;padding:12px;gap:12px;font-size:14px}.kpis,.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}} @media(max-width:480px){.wrap{padding:16px 12px 90px!important}.grid{grid-template-columns:1fr!important;padding:12px!important}.toolbar{padding:12px!important}.toolbar input[type=search]{min-width:0!important}.head h1{font-size:27px}.fila3{grid-template-columns:1fr!important}.seg button{padding:8px!important;font-size:12px!important}.gio-actions a{font-size:13px}.add input{min-width:0}.kpi .l{font-size:10px!important}}
+</style></head>
 <body>
-<div class="wrap" id="app" hidden>
-  <h1>Tablero</h1>
-  <div class="sub" id="sub">Cargando…</div>
+<div class="wrap" id="app" hidden><nav class="gio-nav" aria-label="Gestión Giorenatto"><a href="tablero.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg>Inicio</a><a href="movil.html?seccion=ventas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5z M8 8V5a4 4 0 0 1 8 0v3"/></svg>Vender</a><a href="movil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 5 9-5 M12 12v9"/></svg>Stock</a><a href="caja.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v14H3z M3 10h18 M15 15h3"/></svg>Caja</a><a href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg>Catálogo</a></nav>
+  <header class="head"><div><div class="gio-brand"><img src="logo-192.png" alt="" onerror="this.remove()">Giorenatto · Gestión</div><h1>Tablero</h1><div class="sub">Ventas y comportamiento, sin mezclar fuentes.</div></div><button class="ref" id="bSalir">Salir</button></header>
+  <div class="gio-actions"><a href="movil.html?seccion=ventas">+ Registrar venta</a><a href="movil.html">Ver inventario</a></div><nav class="tabs" aria-label="Secciones del tablero"><button id="tabVentas" class="on" aria-selected="true">Ventas</button><button id="tabClics" aria-selected="false">Clics y visitas</button></nav>
+  <section class="panel" id="panelVentas" aria-label="Ventas">
+  <div class="source">Ventas cargadas desde el celular (local y WhatsApp). No incluye ventas web/Mercado Pago. Margen bruto = facturación menos costo registrado. «Tras alquiler» descuenta además los días de puesto; no es ganancia neta ni flujo de caja.</div>
+  <div class="sub" id="sub" role="status">Cargando…</div>
   <div class="seg" id="seg">
     <button data-p="dia">Hoy</button>
     <button data-p="semana">Semana</button>
@@ -70,16 +102,18 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   <label id="mesWrap" style="display:none;align-items:center;gap:9px;margin:-6px 0 14px;color:#b9b1cc;font-size:13px;font-weight:700">Ver mes <input type="month" id="mesElegido" style="background:#1c1926;border:1px solid #322c40;color:#ece8f4;border-radius:10px;padding:8px;font:inherit"></label>
   <div class="kpis">
     <div class="kpi"><div class="l">Facturado</div><div class="v" id="kFact">—</div></div>
-    <div class="kpi"><div class="l">Ganancia</div><div class="v" id="kGan">—</div></div>
+    <div class="kpi"><div class="l">Margen bruto</div><div class="v" id="kGan">—</div></div>
     <div class="kpi"><div class="l">Alquiler</div><div class="v" id="kAlq">—</div></div>
-    <div class="kpi"><div class="l">Neto</div><div class="v" id="kNet">—</div></div>
+    <div class="kpi"><div class="l">Tras alquiler</div><div class="v" id="kNet">—</div></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="l">Prendas vendidas</div><div class="v" id="sPre">—</div></div>
     <div class="stat"><div class="l">Margen bruto</div><div class="v" id="sMar">—</div></div>
     <div class="stat"><div class="l">Días de puesto</div><div class="v" id="sDia">—</div></div>
-    <div class="stat"><div class="l">Neto por día de puesto</div><div class="v" id="sNet">—</div></div>
+    <div class="stat"><div class="l">Tras alquiler / día de puesto</div><div class="v" id="sNet">—</div></div>
   </div>
+  <div class="section-heading"><div class="sec">Evolución de facturación</div><span class="caption" id="evolucionNota">Según período</span></div>
+  <div class="card" id="evolucion" aria-label="Gráfico de facturación"></div>
   <div class="sec">Día por día</div>
   <div class="card" id="lista"></div>
   <div class="sec">Feriados (suman día de puesto)</div>
@@ -89,8 +123,19 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
   </div>
   <div class="sec">Lo más vendido</div>
   <div class="card" id="top"></div>
-  <div class="pie">Alquiler del puesto: $38.000 por día; solo el 27, 28 y 29/11/2026 fue $60.000 por día. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
-  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bSalir">Salir</button></div>
+  <div class="pie">Alquiler del puesto: $38.000 por día hasta el 26/11/2026 y $60.000 por día desde el 27/11/2026. Se abre <b>viernes a domingo y feriados</b>.<br>Los datos son las ventas cargadas desde el celular (local y WhatsApp). Las ventas de la web todavía no entran acá.</div>
+  <div class="acc"><button class="ref" id="bRef">Actualizar</button><button class="ref" id="bExport" disabled>Descargar CSV (Excel)</button></div>
+  <div class="pie" style="margin-top:8px">Exporta el período seleccionado, con una fila por venta cargada en el tablero. Abrilo con Excel; no incluye compras, caja ni ventas web/MP.</div>
+  </section>
+  <section class="panel" id="panelClics" aria-label="Clics y visitas" hidden>
+    <div class="source">Mapa de intensidad por <b>zona</b>, no por punto exacto. Cuenta clics anónimos del mes actual; no mide compras ni visitas. El origen de las visitas está en <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (fuente separada).</div>
+    <div class="section-heading"><div class="sec">Zonas más usadas</div><span class="caption" id="mapaMes">Mes actual</span></div>
+    <div class="card" id="zonas" role="status"><div class="empty-note">Elegí Clics para cargar el mapa.</div></div>
+    <div class="section-heading"><div class="sec">Tipos de clic</div><span class="caption">Conteos agregados</span></div>
+    <div class="card" id="accionesMapa"></div>
+    <div class="acc"><button class="ref" id="bMapaRef">Actualizar clics</button></div>
+    <div class="pie">No se guardan sesiones, coordenadas ni datos escritos en el checkout. Los clics comenzaron a registrarse el 19/12/2026.</div>
+  </section>
 </div>
 <div id="porton">
   <div class="login">
@@ -105,10 +150,12 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
 (function(){
   var API = "https://backend-omega-smoky-28.vercel.app";
   var CLAVE = "gio_stock_token";
-  function alquilerDelDia(f){ return f >= "2026-11-27" && f <= "2026-11-29" ? 60000 : 38000; }
+  function alquilerDelDia(f){ return f >= "2026-11-27" ? 60000 : 38000; }
   var DEF = ["2026-10-12"];
   var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
-  var ventas = [], periodo = "todo", mesElegido = hoy().slice(0,7);
+  var ventas = [], cargadas = false, periodo = "todo", mesElegido = hoy().slice(0,7), mapaCargado = false, mapaPedido = 0;
+  var ZONAS = {cabecera:"Cabecera y navegación",catalogo:"Catálogo",producto:"Ficha del producto",carrito:"Carrito y checkout",pie:"Pie de página"};
+  var ACCIONES = {navegar:"Navegar",buscar:"Buscar",filtrar:"Filtrar",abrir_producto:"Abrir producto",agregar:"Agregar al carrito",comprar:"Comprar o pagar",whatsapp:"WhatsApp",instagram:"Instagram",otro:"Otros botones"};
   function $(id){ return document.getElementById(id); }
   function token(){ try{ return localStorage.getItem(CLAVE) || ""; }catch(e){ return ""; } }
   function setTok(t){ try{ localStorage.setItem(CLAVE,t); }catch(e){} }
@@ -134,6 +181,82 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     var f = ventas.map(function(v){ return v.dia; }).sort()[0] || h;
     return [f,h];
   }
+  // Escapar fórmulas de planillas aun cuando el valor venga del nombre de un producto.
+  function celdaCSV(valor){
+    var s = String(valor == null ? "" : valor);
+    if (/^[\s\u0000-\u001f]*[=+@\-]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g,'""') + '"';
+  }
+  function exportar(){
+    if(!cargadas || !token()) return;
+    var r = rango(periodo), a = r[0], b = r[1];
+    if(a > b){ $("sub").textContent = "Elegí un mes hasta hoy"; return; }
+    var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
+    var filas = [
+      ["Fuente","Tablero de ventas (app del local y WhatsApp; no incluye web/MP)"],
+      ["Período desde",a],["Período hasta",b],
+      ["Alcance","Solo ventas cargadas; costo y ganancia calculados con los costos registrados en cada venta. No es ganancia neta ni flujo de caja."],
+      [],["Fecha","ID venta","SKU","Producto","Talle","Cantidad","Precio unitario ARS","Costo unitario ARS","Facturado ARS","Costo total ARS","Margen bruto ARS"]
+    ];
+    vs.forEach(function(v){
+      var q=Number(v.cantidad)||1, p=Number(v.precio)||0, c=Number(v.costo)||0;
+      filas.push([v.dia||"",v.id||"",v.productoId||"",v.nombre||"",v.talle||"",q,p,c,p*q,c*q,(p-c)*q]);
+    });
+    var t=tot(vs);
+    filas.push([], ["TOTAL","", "", "", "",t.u,"","",t.f,t.c,t.g]);
+    var csv="\uFEFF"+filas.map(function(f){ return f.map(celdaCSV).join(";"); }).join("\r\n")+"\r\n";
+    var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    var link=document.createElement("a"); link.href=url; link.download="giorenatto-ventas-"+a+"-al-"+b+".csv";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+  }
+  function vista(nombre){
+    var clics = nombre === "clics";
+    if(!clics) mapaPedido++;
+    $("panelVentas").hidden = clics; $("panelClics").hidden = !clics;
+    $("tabVentas").classList.toggle("on", !clics); $("tabClics").classList.toggle("on", clics);
+    $("tabVentas").setAttribute("aria-selected", String(!clics)); $("tabClics").setAttribute("aria-selected", String(clics));
+    if(clics && !mapaCargado) cargarMapa();
+  }
+  function cargarMapa(){
+    if(!token()) return;
+    var sesion = token(), pedido = ++mapaPedido;
+    $("zonas").innerHTML = '<div class="empty-note">Cargando clics…</div>';
+    $("accionesMapa").replaceChildren();
+    fetch(API + "/api/stock/mapa-calor", {headers:{Authorization:"Bearer " + sesion},cache:"no-store"})
+      .then(function(r){ if(r.status === 401){ if(token()===sesion && pedido===mapaPedido) salir(); throw Error("Sesión vencida"); } if(!r.ok) throw Error("No pude cargar los clics. Probá actualizar."); return r.json(); })
+      .then(function(j){
+        if($("app").hidden || token()!==sesion || pedido!==mapaPedido || $("panelClics").hidden) return;
+        if(!j || !j.ok || !j.conteos || !/^\d{4}-\d{2}$/.test(j.mes)) throw Error("Respuesta de clics inválida");
+        var totales={}, acciones={};
+        Object.keys(j.conteos).forEach(function(k){
+          var p=k.split(":"), n=Number(j.conteos[k]);
+          if(p.length!==2 || !Object.prototype.hasOwnProperty.call(ZONAS,p[0]) || !Object.prototype.hasOwnProperty.call(ACCIONES,p[1]) || !Number.isFinite(n) || n<0) return;
+          totales[p[0]]=(totales[p[0]]||0)+n; acciones[p[1]]=(acciones[p[1]]||0)+n;
+        });
+        var max=Math.max(1,...Object.values(totales)), suma=Object.values(totales).reduce(function(s,n){return s+n},0);
+        var rejilla=document.createElement("div"); rejilla.className="heat-zones";
+        Object.keys(ZONAS).forEach(function(z){
+          var caja=document.createElement("div"),titulo=document.createElement("span"),nodo=document.createElement("strong"), n=totales[z]||0;
+          caja.className="heat-zone"; caja.style.background="rgba(222,143,93,"+(0.10+0.65*n/max)+")";
+          titulo.textContent=ZONAS[z]; nodo.textContent=String(n); caja.append(titulo,nodo); rejilla.appendChild(caja);
+        });
+        $("zonas").replaceChildren(rejilla);
+        Object.keys(ACCIONES).forEach(function(a){if(!acciones[a])return;var fila=document.createElement("div"),nom=document.createElement("span"),n=document.createElement("b");fila.className="heat-action";nom.textContent=ACCIONES[a];n.textContent=String(acciones[a]);fila.append(nom,n);$("accionesMapa").append(fila);});
+        if(!suma){var msg=document.createElement("p");msg.className="empty-note";msg.textContent="Todavía no hay clics registrados este mes.";$("accionesMapa").append(msg);}
+        $("mapaMes").textContent=j.mes+" · "+suma+" clics"; mapaCargado=true;
+      }).catch(function(e){ if(!$("app").hidden && token()===sesion && pedido===mapaPedido && !$("panelClics").hidden){ $("zonas").textContent=e.message; mapaCargado=false; } });
+  }
+  function pintarEvolucion(vs,a,b){
+    var meses=periodo==="todo" || (a.slice(0,7)!==b.slice(0,7) && periodo!=="semana"), buckets={};
+    vs.forEach(function(v){var clave=meses?v.dia.slice(0,7):v.dia; buckets[clave]=(buckets[clave]||0)+(Number(v.precio)||0)*(Number(v.cantidad)||1);});
+    var claves=[];
+    if(meses){var d=new Date(a.slice(0,7)+"-01T12:00:00");while(iso(d).slice(0,7)<=b.slice(0,7)){claves.push(iso(d).slice(0,7));d.setMonth(d.getMonth()+1);}}
+    else {claves=dias(a,b);if(claves.length>31) claves=claves.slice(-31);}
+    var max=Math.max(1,...claves.map(function(k){return buckets[k]||0})), graf=document.createElement("div");graf.className="chart";
+    claves.forEach(function(k){var col=document.createElement("div"),bar=document.createElement("div"),label=document.createElement("span"),n=buckets[k]||0;col.className="bar-col";bar.className="bar";bar.style.height=(n?Math.max(3,Math.round(115*n/max)):2)+"px";col.title=k+": "+money(n);col.setAttribute("aria-label",col.title);label.textContent=meses?k.slice(5,7)+"/"+k.slice(2,4):k.slice(8);col.append(bar,label);graf.append(col);});
+    $("evolucion").replaceChildren(graf);$("evolucionNota").textContent=meses?"Facturación por mes":"Facturación por día";
+  }
   function pintar(){
     var r = rango(periodo), a = r[0], b = r[1];
     var vs = ventas.filter(function(v){ return v.dia >= a && v.dia <= b; });
@@ -149,6 +272,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("sNet").textContent = dp ? money(net/dp) : "—";
     $("sNet").className = "v " + (net>=0?"pos":"neg");
     $("sub").textContent = fmtFecha(a) + " al " + fmtFecha(b) + " · " + vs.length + " ventas";
+    pintarEvolucion(vs,a,b);
     var m = agrupar(vs), out = "";
     dd.slice().reverse().forEach(function(d1){
       var dv = m[d1] || [], dt = tot(dv), pue = esPuesto(d1), alquiler = pue ? alquilerDelDia(d1) : 0, n = dt.g-alquiler;
@@ -173,29 +297,38 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     $("chips").innerHTML = h;
   }
   function cargar(){
+    if(!token()) return;
+    var sesion=token();
+    cargadas = false; ventas = []; $("bExport").disabled = true;
     $("sub").textContent = "Cargando…";
-    fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(token()) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
-      .then(function(r){ return r.json(); })
+    fetch(API + "/api/stock/ventas?token=" + encodeURIComponent(sesion) + "&desde=2026-09-01&hasta=" + hoy(), { cache:"no-store" })
+      .then(function(r){ if(!r.ok) throw Error("No pude leer las ventas"); return r.json(); })
       .then(function(j){
+        if($("app").hidden || token()!==sesion) return;
         if(!j || !j.ok){ if(j && /vencida/i.test(j.error||"")){ salir(); } else { $("sub").textContent = "No pude leer los datos"; } return; }
-        ventas = j.ventas || [];
+        if(!Array.isArray(j.ventas)){ $("sub").textContent = "Respuesta de ventas inválida"; return; }
+        ventas = j.ventas; cargadas = true; $("bExport").disabled = false;
         pintar(); pintarFer();
       })
-      .catch(function(){ $("sub").textContent = "Sin conexión — probá de nuevo"; });
+      .catch(function(){ if(!$("app").hidden && token()===sesion) $("sub").textContent = "Sin conexión — probá de nuevo"; });
   }
   function entrar(){
     var p = $("clave").value || "";
     $("err").textContent = "";
     fetch(API + "/api/stock/login", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password:p}) })
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(j && j.token){ setTok(j.token); $("porton").hidden = true; cargar(); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
+      .then(function(j){ if(j && j.token){ setTok(j.token); $("clave").value=""; $("porton").hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { $("err").textContent = (j && j.error) || "Clave incorrecta"; } })
       .catch(function(){ $("err").textContent = "No pude conectar"; });
   }
-  function salir(){ delTok(); ventas = []; $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
+  function salir(){ mapaPedido++; delTok(); ventas = []; cargadas = false; mapaCargado=false; $("bExport").disabled = true; $("zonas").replaceChildren(); $("accionesMapa").replaceChildren(); $("app").hidden = true; $("porton").hidden = false; $("clave").value = ""; }
   $("bEntrar").addEventListener("click", entrar);
   $("clave").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
   $("bRef").addEventListener("click", cargar);
+  $("bExport").addEventListener("click", exportar);
   $("bSalir").addEventListener("click", salir);
+  $("tabVentas").addEventListener("click", function(){vista("ventas");});
+  $("tabClics").addEventListener("click", function(){vista("clics");});
+  $("bMapaRef").addEventListener("click", cargarMapa);
   Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function(b){
     b.addEventListener("click", function(){
       periodo = b.getAttribute("data-p");
@@ -218,7 +351,7 @@ h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
     setFer(feriados().filter(function(x){ return x !== q; })); pintarFer(); pintar();
   });
   var p = document.getElementById("porton");
-  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); } else { p.hidden = false; $("app").hidden = true; }
+  if(token()){ p.hidden = true; $("app").hidden = false; cargar(); if(location.hash==="#clics") vista("clics"); } else { p.hidden = false; $("app").hidden = true; }
 })();
 </script>
 </body>
