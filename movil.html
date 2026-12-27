@@ -140,6 +140,7 @@
   .toast.malo{background:var(--rojo)}
   [hidden]{display:none !important}
 </style>
+<style id="gio-stock-visibility">.stock-vista-filtro{margin:9px 0 0}.stock-segmento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.stock-segmento button{font:700 .82rem/1.2 system-ui,sans-serif;min-height:40px;background:white;border:1px solid var(--borde);border-radius:9px;color:var(--tinta);cursor:pointer;padding:6px 4px}.stock-segmento button[aria-pressed=true]{background:#584045;border-color:#584045;color:white}.stock-segmento button:focus-visible{outline:2px solid #9a6e7c;outline-offset:2px}#stockVistaCuenta{font:500 .74rem/1.2 system-ui,sans-serif;color:var(--gris);margin:7px 0 0;text-align:center}</style>
 </head>
 <body>
 
@@ -168,7 +169,15 @@
       <button class="tab activo" id="tabStock">Stock</button>
       <button class="tab" id="tabVentas">💰 Ventas</button>
       <button class="tab" id="tabCostos">💲 Costos</button>
-      <input id="buscar" type="search" placeholder="Buscar prenda…" autocomplete="off">
+    </div>
+    <input id="buscar" type="search" placeholder="Buscar prenda…" autocomplete="off">
+    <div id="stockVistaFiltro" class="stock-vista-filtro">
+      <div class="stock-segmento" role="group" aria-label="Estado de los talles en stock">
+        <button type="button" data-stock-vista="disponibles" aria-pressed="true">Con stock</button>
+        <button type="button" data-stock-vista="todos" aria-pressed="false">Todos</button>
+        <button type="button" data-stock-vista="agotados" aria-pressed="false">Agotados</button>
+      </div><p id="stockVistaCuenta" role="status" aria-live="polite"></p>
+    </div>
   </header>
   <main id="lista"></main>
   <div class="nota" id="notaStock">Tocá <strong>“Se vendió”</strong> cuando salga algo del local.<br>Se descuenta acá y en Mercado Libre.</div>
@@ -233,6 +242,16 @@
   var $ = function(id){ return document.getElementById(id); };
   var productos = [];
   var filtro = "";
+  var modoStock = "disponibles";
+  try{var guardado=localStorage.getItem("gio_stock_vista");if(["disponibles","todos","agotados"].indexOf(guardado)>=0)modoStock=guardado;}catch(e){}
+  function elegirVistaStock(v){
+    if(["disponibles","todos","agotados"].indexOf(v)<0)return;
+    modoStock=v;try{localStorage.setItem("gio_stock_vista",v);}catch(e){}
+    pintar();
+  }
+  function variantesVisibles(p){
+    return variantes(p).filter(function(v){return modoStock==="todos"||(modoStock==="disponibles"?v.stock>0:v.stock<=0);});
+  }
   var pendiente = null;
   var tmrToast = null;
 
@@ -331,10 +350,14 @@
       if(!q) return true;
       return (p.nombre||"").toLowerCase().indexOf(q) >= 0 || (p.id||"").toLowerCase().indexOf(q) >= 0;
     });
-    if(!lista.length){ $("lista").innerHTML = '<div class="vacio">No encontré nada con “' + esc(filtro) + '”.</div>'; return; }
+    lista=lista.filter(function(p){return variantesVisibles(p).length>0;});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-stock-vista]"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-stock-vista")===modoStock));});
+    var nv=lista.reduce(function(n,p){return n+variantesVisibles(p).length;},0);
+    $("stockVistaCuenta").textContent=lista.length+" prendas · "+nv+" variantes "+(modoStock==="disponibles"?"con stock":modoStock==="agotados"?"agotadas":"visibles");
+    if(!lista.length){ $("lista").innerHTML = '<div class="vacio">No hay prendas para esta búsqueda y filtro.</div>'; return; }
 
     var html = lista.map(function(p){
-      var vs = variantes(p);
+      var vs = variantesVisibles(p);
       var f = foto(p);
       var vars = vs.map(function(v){
         var sin = v.stock <= 0;
@@ -615,6 +638,7 @@
     $("tituloApp").textContent = (cual === "ventas") ? "Ventas" : (cual === "costos" ? "Costos" : "Stock");
     var esStock = (cual === "stock");
     $("buscar").hidden = !esStock;
+    $("stockVistaFiltro").hidden = !esStock;
     $("lista").hidden = !esStock;
     $("notaStock").hidden = !esStock;
     $("paneVentas").hidden = (cual !== "ventas");
@@ -768,6 +792,7 @@
     else if(e.target.closest(".b-borrar")) borrarVenta(id);
   });
   $("buscar").addEventListener("input", function(e){ filtro = e.target.value; pintar(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stock-vista]"),function(b){b.addEventListener("click",function(){elegirVistaStock(b.getAttribute("data-stock-vista"));});});
   $("btnCancelar").addEventListener("click", function(){ $("confirmar").hidden = true; pendiente = null; pintar(); });
   $("btnConfirmar").addEventListener("click", darBaja);
   $("lista").addEventListener("click", function(e){
