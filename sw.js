@@ -3,7 +3,7 @@
 // caché solo si no hay internet). Fotos, logo y manifest siguen cache-first porque no cambian.
 // IMPORTANTE: cada vez que subas cambios a index.html/sw.js, subí el número de CACHE (v3, v4…)
 // para que los celus que ya instalaron la app pisen la versión vieja.
-const CACHE = "giorenatto-v20261227r6"; // Navegación y compra simplificadas
+const CACHE = "giorenatto-v20261227r7"; // Navegación y compra simplificadas
 const CORE = ["/", "/index.html", "/nosotros.html", "/404.html", "/logo.webp", "/logo-192.png", "/logo-512.png", "/manifest.webmanifest"];
 
 // Rutas que SIEMPRE se piden a la red primero
@@ -25,7 +25,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/admin")) return;
 
-  if (NETWORK_FIRST.test(url.pathname)) {
+  if (NETWORK_FIRST.test(url.pathname) || /^\/prendas\/[^/]+\.html$/.test(url.pathname) || /^\/(ropa-bebes|ropa-kids|bodies-bebe|ajuares-bebe|vestidos-infantiles)\.html$/.test(url.pathname)) {
     e.respondWith(
       fetch(e.request, { cache: "no-store" })
         .then((res) => {
