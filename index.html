@@ -1174,6 +1174,7 @@ html body{background:var(--gio-cream);color:var(--gio-ink)}
 }
 </style>
 <style id="gio-discovery-links">.gio-discover-links{padding-block:26px 10px;border-top:1px solid #e9dfdc}.gio-discover-links h2{font:500 clamp(1.25rem,2vw,1.65rem)/1.15 Georgia,serif;color:#4b383c}.gio-discover-links p{font-size:.86rem;color:#75696a;margin:8px 0 14px}.gio-discover-links div{display:flex;flex-wrap:wrap;gap:8px 20px}.gio-discover-links a,.gio-share-ficha{color:#805465;text-decoration:underline;text-underline-offset:3px;font-weight:650;font-size:.82rem}.gio-discover-links a{padding:7px 0}.gio-results-help{display:flex;justify-content:space-between;gap:8px;align-items:center}.gio-results-help a{font:650 .76rem var(--texto);color:#815064;text-decoration:underline;text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center;text-align:right}.gio-results-help .gio-results-count{margin:0!important}.gio-share-ficha{min-height:30px}</style>
+<script defer src="/assets/gio-analytics.js?v=20261227r1"></script>
 </head>
 <body>
 
@@ -1454,7 +1455,7 @@ html body{background:var(--gio-cream);color:var(--gio-ink)}
 <script>
 const WHATSAPP="5491162705378";
 /* Capa de eventos: inerte hasta que se carguen las etiquetas (GA4 / Meta Pixel). No hace red por sí sola. */
-window.gioTrack=function(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}try{if(typeof window.fbq==="function")window.fbq("trackCustom",n,p||{});}catch(e){}};
+window.gioTrack=function(n,p){try{if(typeof window.gioAnalyticsTrack==="function")window.gioAnalyticsTrack(n,p||{});}catch(e){}};
 const PRODUCTOS = [
   {
     "id": "GIO-0048",
@@ -6580,6 +6581,7 @@ function validarContactoCheckout(){
 function moverPasoCheckout(delta){
   if(delta>0&&pasoCheckout===1&&!Object.keys(carrito).length){aviso("Sumá al menos una prenda antes de continuar.","err");return;}
   if(delta>0&&pasoCheckout===2){if(!validarContactoCheckout())return;const r=validarDatos();if(!r.ok)return;}
+  if(delta>0&&pasoCheckout===1)gioTrack("begin_checkout",{items:Object.values(carrito).map(i=>({item_id:i.producto.id,price:precioLista(i.producto),quantity:i.cantidad}))});
   pasoCheckout=Math.max(1,Math.min(3,pasoCheckout+delta));actualizarCheckoutMovil();
   const body=document.querySelector(".drawer-body");if(body)body.scrollTop=0;
   document.querySelector(".drawer-head")?.scrollIntoView({block:"nearest"});

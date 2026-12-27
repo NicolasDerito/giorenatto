@@ -1,3 +1,4 @@
+if(!document.querySelector("script[src*=gio-analytics]")){const a=document.createElement("script");a.src="/assets/gio-analytics.js?v=20261227r1";a.defer=true;document.head.append(a);}
 (() => {
   const b=document.body,sku=b.dataset.sku,kind=b.dataset.category, live=document.getElementById('live');
   const root=location.origin, paths={"GIO-0265":"prendas/remera-lila-perrito-en-moto-gio-0265.html","GIO-0266":"prendas/remera-rosa-perrito-en-moto-gio-0266.html","GIO-0267":"prendas/vestido-amelia-baby-cotton-crudo-gio-0267.html","GIO-0268":"prendas/conjunto-ballerina-gio-0268.html","GIO-0269":"prendas/vestido-florcitas-gio-0269.html","GIO-0270":"prendas/ajuar-celeste-rosa-y-gris-talle-3-gio-0270.html"};
