@@ -94,7 +94,8 @@
   const out=[];
   colores.forEach(c=>talles.forEach(t=>{
    const v=talleVisible(p,t);
-   if(Number(stockCombo(p,c,t))<=0||talle&&textoBusqueda(v)!==talle&&textoBusqueda(t)!==talle)return;
+   const guiaMeses=!esNino(p)&&TALLE_EQ[String(t)]?textoBusqueda(TALLE_EQ[String(t)]):"";
+   if(Number(stockCombo(p,c,t))<=0||talle&&textoBusqueda(v)!==talle&&textoBusqueda(t)!==talle&&guiaMeses!==talle)return;
    const corpus=textoBusqueda([p.nombre,p.cat,c,t,v].join(" "));
    if(terms.every(k=>corpus.includes(k)||k==="body"&&corpus.includes("bodies")))out.push({color:c,talle:v});
   }));
@@ -134,7 +135,8 @@
   if(/^(stock|disponibles?|hay stock|hola|buenas|gracias|buenos dias|buenas tardes)$/.test(q))return ["Decime qué estás buscando. Por ejemplo: «ajuar celeste», «enterito 3-6 meses» o «regalo para recién nacido hasta $25.000»."];
   let tope=precioTope(raw);
   const range=q.match(/\b(0|3|6|9|12|18|24)\s*(?:a|-)\s*(3|6|9|12|18|24|36)\s*(?:m|meses)?\b/);
-  let talle=range?range[1]+"-"+range[2]+"m":/\b(rn|recien nacido|recien nacida)\b/.test(q)?"rn":"";
+  const numero=q.match(/\b(?:talle|talla|numero|num)\s*(\d{1,2})\b/);
+  let talle=numero?numero[1]:range?range[1]+"-"+range[2]+"m":/\b(rn|recien nacido|recien nacida)\b/.test(q)?"rn":"";
   let gift=modo==="regalo"||/\b(regal[oa]r?|regalito|nacimiento|baby shower|primer regalo)\b/.test(q);
   let query=q.replace(/\b(recien nacido|recien nacida|rn|baby shower)\b/g," ");
   if(range)query=query.replace(range[0]," ");

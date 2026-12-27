@@ -953,8 +953,8 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 .modal-navidad :is(button):focus-visible{outline:3px solid #4a3729;outline-offset:2px}
 @media(max-height:550px){.modal-navidad-imagen{height:100px}.modal-navidad-cuerpo{padding:10px 15px}.modal-navidad-titulo{font-size:1.35rem;margin-bottom:5px}.modal-navidad-detalle{margin-bottom:8px}}
 </style>
-<link rel="stylesheet" href="assets/giorenatto5.css?v=20261227r2">
-<script defer src="assets/giorenatto5.js?v=20261227r2"></script>
+<link rel="stylesheet" href="assets/giorenatto5.css?v=20261227r3">
+<script defer src="assets/giorenatto5.js?v=20261227r3"></script>
 <script defer src="assets/gio5-banner.js"></script>
 <style id="gio-portada-compacta">
 /* A smaller brand moment, then direct access to the merchandise. */
@@ -985,6 +985,58 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
  .catalogo.gio-catalog-direct{padding-top:12px}
 }
 </style>
+<style id="gio-boutique-refinada">
+/* Calm boutique: let real products provide color and texture. */
+:root{--gio-boutique-bg:#fffcf9;--gio-boutique-border:#ebe4dd;--gio-boutique-ink:#3e302b}
+html body{background:var(--gio-boutique-bg);color:var(--gio-boutique-ink)}
+body::before,body::after{display:none!important}
+#gio-topbar{background:#634b3f;color:#fff}
+#gio-topbar .envoltura{font-weight:500}
+#header.gio5-header{background:#fff;border-bottom:1px solid #f1ebe6;box-shadow:none}
+#header .gio5-cart.cart-btn{background:#765345!important;border-color:#765345!important}
+.gio5-hero.gio-compact-hero{display:flex!important;align-items:center;justify-content:space-between;gap:16px;width:100%;height:auto;min-height:0!important;max-width:1280px;padding:18px var(--gutter) 13px;margin:0 auto;overflow:visible;background:transparent}
+.gio-compact-hero .gio5-hero-content{display:block;width:auto;min-width:0;padding:0;height:auto;text-align:left;background:none;animation:none}
+.gio-compact-hero h1{color:#463227;font:500 clamp(1.65rem,2.5vw,2.55rem)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.038em;margin:0}
+.gio-compact-hero .gio-hero-caption{font:500 .89rem/1.4 var(--texto);color:#8a7060;margin-top:6px;max-width:none}
+.gio-compact-hero .gio5-hero-img{width:clamp(155px,23vw,270px);height:auto;aspect-ratio:1536/660;object-fit:contain;object-position:center;border-radius:14px;flex-shrink:0}
+.catbar{background:#fffcf9!important;border:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#catbar[role="group"]{padding-top:0;padding-bottom:12px}
+#catbar .gio-catalog-tools{gap:8px;margin-bottom:10px}
+#catbar .gio-catalog-search input,#catbar .gio-catalog-tools select{border:1px solid #dfd6cd;background:#fff;border-radius:10px;color:#4a3931}
+#catbar .gio-category-list .chip{background:#fff;border-color:#e5dcd3;color:#644b3d;min-height:34px}
+#catbar .gio-category-list .chip.on{background:#765345;border-color:#765345;color:white}
+#catbar .gio-results-count{color:#8d7769;margin-top:7px;font-size:.76rem}
+.catalogo.gio-catalog-direct{padding-top:6px}
+#grupos .group-head{margin-bottom:14px;gap:9px}
+#grupos .group-head h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(1.4rem,2.1vw,1.95rem);letter-spacing:-.025em;color:#47372e}
+#grupos .group-head .count{color:#9d8778;border:0;background:none;font-weight:500;padding:0;font-size:.78rem}
+#grupos .group-head .rule{background:#e9dfd8;margin-bottom:5px}
+.gio-new-label{color:#947664;font-size:.72rem;font-weight:650;white-space:nowrap}
+#grupos .card{border:1px solid #eee7e1;background:#fff;border-radius:14px;box-shadow:0 2px 12px #4c32230a}
+#grupos .card .thumb{background:#f6f1ed;aspect-ratio:4/5}
+#grupos .card .name{font-family:var(--texto);font-weight:650;font-size:.93rem;letter-spacing:-.012em;color:#3e302b}
+#grupos .card .body{padding:12px 13px 13px;gap:5px}
+#grupos .card .talle{color:#8b776d;font-size:.75rem;font-weight:500}
+#grupos .card .foot{border-top:1px solid #f0ebe7;padding-top:9px}
+#grupos .card .precio{color:#49372e;font:750 1.13rem/1.1 var(--texto)}
+#grupos .stock-tag{font:650 .68rem/1.2 var(--texto);letter-spacing:0;top:9px;left:9px;padding:6px 9px;background:#fffdf9d9;border:0;color:#705b4d}
+#grupos .stock-low{background:#f8e9e4;color:#936050}
+#grupos .card .add{background:#765345!important;border-color:#765345!important;border-radius:9px}
+@media(min-width:800px){.gio-new-arrivals .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}}
+@media(max-width:620px){
+ .gio5-hero.gio-compact-hero{gap:10px;padding:12px var(--gutter) 10px;height:auto;display:flex!important}
+ .gio-compact-hero h1{font-size:1.65rem;letter-spacing:-.04em}
+ .gio-compact-hero .gio-hero-caption{font-size:.72rem;line-height:1.35;max-width:22ch;margin-top:3px}
+ .gio-compact-hero .gio5-hero-img{width:clamp(112px,34vw,145px);height:auto;border-radius:10px}
+ #catbar .gio-catalog-tools{gap:6px;margin-bottom:8px}
+ #catbar .gio-category-list .chip{font-size:.76rem;padding:5px 9px;min-height:32px}
+ #grupos .group-head{margin-bottom:11px}
+ #grupos .card .body{padding:10px}
+ #grupos .card .name{font-size:.85rem}
+ #grupos .card .precio{font-size:1.03rem}
+ .gio-new-label{font-size:.65rem}
+}
+</style>
 </head>
 <body>
 
@@ -1013,8 +1065,11 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 <main id="arriba">
 <!-- ══ hero ══ -->
 <section class="gio5-hero gio-compact-hero" aria-labelledby="gio5-hero-title">
+  <div class="gio5-hero-content">
+    <h1 id="gio5-hero-title">Bebés y niños</h1>
+    <p class="gio-hero-caption">Ropa para acompañar cada etapa.</p>
+  </div>
   <img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de Giorenatto con jardinero celeste" fetchpriority="high" decoding="async">
-  <div class="gio5-hero-content"><h1 id="gio5-hero-title">Bebés y niños</h1></div>
 </section>
 <!-- ══ catálogo ══ -->
 <div class="catbar">
@@ -5744,9 +5799,9 @@ function restaurarCarrito(){try{const d=JSON.parse(sessionStorage.getItem("gio_c
 const CATS=[...new Set(PRODUCTOS.map(p=>p.cat))];
 let filtroTalle="", busqueda="", filtroEdad="", filtroCategoria="";
 const TALLE_EQ={"0":"RN","1":"0-3m","2":"3-6m","3":"6-9m","4":"9-12m","5":"12-18m","6":"18-24m","0-3":"0-3m","0-3 meses":"0-3m","3-6 meses":"3-6m","6-9 meses":"6-9m","6-9":"6-9m","9-12 meses":"9-12m","9-12M":"9-12m","9-12":"9-12m","12-18 meses":"12-18m","12-18M":"12-18m","18 meses":"18-24m","18M":"18-24m","24 meses":"24-36m","24M":"24-36m","36 meses":"24-36m","36M":"24-36m"};
-const TALLE_ORDEN=["RN","0-3m","3-6m","6-9m","9-12m","12-18m","18-24m","24-36m","Talle 4","Talle 6","Talle 8","Talle 10","Talle 12","Talle 14","Único"];
+const TALLE_ORDEN=["0","1","2","3","4","5","6","8","9","10","12","14","16","RN","0-3m","3-6m","6-9m","9-12m","12-18m","18-24m","24-36m","Único"];
 function esNino(p){const ts=p.talles||[];return ts.some(t=>["8","10","12","14"].includes(String(t))) || (!["Bodies","Enteritos","Ajuar"].includes(p.cat)&&ts.length>1&&ts.every(t=>["4","6","8","10","12","14"].includes(String(t)))&&ts.some(t=>["4","6"].includes(String(t))));}
-function talleVisible(p,t){const v=String(t);if(v==="Único")return v;if(esNino(p)&&/^(4|6|8|10|12|14)$/.test(v))return "Talle "+v;return TALLE_EQ[v]||v;}
+function talleVisible(p,t){const v=String(t).trim();if(/^\d+$/.test(v))return v;return TALLE_EQ[v]||v;}
 function tallesDe(p){return (p.talles||[]).map(t=>talleVisible(p,t));}
 
 function slug(c){return "cat-"+c.toLowerCase().normalize("NFD").replace(/[^a-z]/g,"")}
@@ -5772,7 +5827,7 @@ function renderNav(){
   if(filtroCategoria&&!catsPara(filtroCategoria).some(c=>disponibles.includes(c)))filtroCategoria="";
   const catbar=document.getElementById("catbar");
   catbar.innerHTML=
-    `<div class="gio-catalog-tools"><label class="gio-catalog-search" for="catalogSearch"><span>Buscar en la tienda</span><input id="catalogSearch" type="search" placeholder="Ej.: enterito, manta o talle RN" oninput="onSearch(this)" autocomplete="off"></label><button type="button" class="gio-search-clear" id="gioSearchClear" onclick="limpiarBusqueda()" hidden>Borrar búsqueda</button>
+    `<div class="gio-catalog-tools"><label class="gio-catalog-search" for="catalogSearch"><span>Buscar en la tienda</span><input id="catalogSearch" type="search" placeholder="Ej.: remera, vestido o talle 3" oninput="onSearch(this)" autocomplete="off"></label><button type="button" class="gio-search-clear" id="gioSearchClear" onclick="limpiarBusqueda()" hidden>Borrar búsqueda</button>
     <select id="filtroEdad" aria-label="Filtrar por edad" onchange="onEdad()"><option value="">Todas las edades</option><option value="bebe">Bebés</option><option value="nino">Niños</option></select>
     <select id="selTalle" aria-label="Filtrar por talle" onchange="onTalle()"><option value="">Todos los talles</option>${tallesDisponibles().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select></div>
     <div class="gio-category-list" role="group" aria-label="Categorías con stock">${["",...disponibles].map(c=>`<button type="button" class="chip pill" data-gio-cat="${esc(c)}" aria-pressed="false">${esc(c||"Todo")}</button>`).join("")}</div>
@@ -5816,8 +5871,11 @@ function pasaFiltro(p){
   if(filtroCategoria&&!catsPara(filtroCategoria).includes(p.cat))return false;
   if(filtroTalle&&!(p.talles||[]).some(t=>talleVisible(p,t)===filtroTalle&&hayVariante(p,t)))return false;
   if(filtroEdad&&(filtroEdad==="nino")!==esNino(p))return false;
+  const talleBuscado=busqueda.match(/\b(?:talle|talla)\s*(\d{1,2})\b/);
+  if(talleBuscado&&!(p.talles||[]).some(t=>String(t).trim()===talleBuscado[1]&&hayVariante(p,t)))return false;
+  const query=talleBuscado?busqueda.replace(talleBuscado[0]," ").trim():busqueda;
   const corpus=textoBusqueda([p.nombre,p.cat,...tallesDe(p)].join(" "));
-  return busqueda.split(/\s+/).every(t=>corpus.includes(t));
+  return query.split(/\s+/).every(t=>corpus.includes(t));
 }
 
 // Destacados numerados (Propuesta A): fila editorial con foto, número y precio real
@@ -5845,9 +5903,12 @@ function renderGrupos(){
   const hayFiltro=filtroTalle||busqueda||filtroEdad;
   let html="";
   let total=0;
+  const destacados=!hayFiltro&&!filtroCategoria?PRODUCTOS.filter(enVenta).slice().sort((a,b)=>(Number(String(b.id).split("-").pop())||0)-(Number(String(a.id).split("-").pop())||0)).slice(0,6).reverse():[];
+  const idsNuevos=new Set(destacados.map(p=>p.id));
+  if(destacados.length){total+=destacados.length;html+=`<div class="cat-group gio-new-arrivals" id="nuevos-ingresos"><div class="group-head"><h2>Últimos ingresos</h2><div class="rule"></div></div><div class="grid">${destacados.map(p=>cardHTML(p)).join("")}</div></div>`;}
   CATS.forEach(cat=>{
     // Los productos sin precio quedan pendientes en admin y fuera de la tienda pública.
-    const items=PRODUCTOS.filter(p=>p.cat===cat && enVenta(p) && pasaFiltro(p));
+    const items=PRODUCTOS.filter(p=>p.cat===cat && enVenta(p) && pasaFiltro(p) && !idsNuevos.has(p.id));
     if(items.length===0)return;
     total+=items.length;
     html+=`<div class="cat-group" id="${slug(cat)}"><div class="group-head"><h2>${esc(cat)}</h2><span class="count">${items.length}</span><div class="rule"></div></div><div class="grid">${items.map(p=>cardHTML(p)).join("")}</div></div>`;
