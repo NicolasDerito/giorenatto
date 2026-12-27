@@ -1037,6 +1037,57 @@ body::before,body::after{display:none!important}
  .gio-new-label{font-size:.65rem}
 }
 </style>
+
+<style id="gio-editorial-portada">
+/* Una portada editorial con prendas reales, no una introducción larga. */
+.gio-campaign{max-width:1280px;margin:0 auto;padding:13px var(--gutter) 13px;width:100%}
+.gio-campaign a,.gio-campaign button{font:inherit;color:inherit;text-decoration:none}
+.gio-campaign .campaign-image{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 50%}
+.gio-campaign .campaign-label{text-transform:uppercase;font-size:.68rem;letter-spacing:.17em;font-weight:750;color:#855b6a}
+.gio-campaign .campaign-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;text-transform:uppercase;letter-spacing:.075em;font-size:.73rem;border-bottom:1px solid currentColor;padding:2px 0;line-height:1.5;width:max-content}
+.gio-campaign .campaign-title{font-family:var(--texto);font-weight:850;letter-spacing:-.055em;line-height:.99;color:#4d3238;margin:4px 0 10px}
+.gio-campaign .campaign-cta:hover{text-decoration:none}
+#catbar[role="group"]{padding-top:0;padding-bottom:5px}
+#catbar .gio-catalog-tools{margin-bottom:9px}
+#catbar .gio-search-clear{font-size:.77rem;padding:2px}
+#catalogo.gio-catalog-direct{padding-top:9px}
+#grupos .group-head h2{font-family:var(--texto);font-weight:800;font-size:clamp(1.37rem,1.9vw,1.75rem);letter-spacing:-.045em;color:#372a29}
+#grupos .group-head .rule{display:none}
+#grupos .card{border:0;box-shadow:none;border-radius:7px}
+#grupos .card .thumb{border-radius:7px}
+#grupos .card .body{padding:10px 2px 12px}
+#grupos .card .name{font-weight:700}
+#grupos .card .foot{border-top:0;padding-top:7px}
+#grupos .card .add{border-radius:6px}
+#grupos .card .stock-tag{top:8px;left:8px;border-radius:4px;font-size:.63rem}
+@media(max-width:620px){
+ .gio-campaign{padding:8px 12px 11px}
+ #grupos .group-head{margin-bottom:10px}
+ #grupos .card .name{font-weight:650;font-size:.85rem}
+ .gio-campaign .campaign-label{font-size:.57rem;letter-spacing:.13em}
+ .gio-campaign .campaign-cta{font-size:.62rem;letter-spacing:.035em;gap:5px}
+ #catbar .gio-category-list .chip{font-size:.72rem;min-height:31px;padding:5px 8px}
+}
+
+.gio-campaign.gio-campaign-b .campaign-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gio-campaign-b .campaign-tile{display:grid;grid-template-columns:48% 52%;height:clamp(160px,17vw,226px);min-width:0;overflow:hidden;border-radius:8px;cursor:pointer;border:0;text-align:left;padding:0}
+.gio-campaign-b .campaign-tile:first-child{background:#f4e5e7;color:#794c5f}
+.gio-campaign-b .campaign-tile:last-child{background:#e5edf5;color:#40566e}
+.gio-campaign-b .campaign-copy{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:15px clamp(10px,2vw,30px);min-width:0}
+.gio-campaign-b .campaign-title{font-size:clamp(2rem,4.8vw,4rem);text-transform:uppercase;color:inherit}
+.gio-campaign-b .campaign-label{color:inherit}
+.gio-campaign-b .campaign-image{object-position:center 45%}
+@media(max-width:620px){
+ .gio-campaign.gio-campaign-b .campaign-layout{gap:8px}
+ .gio-campaign-b .campaign-tile{height:140px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 37px;position:relative}
+ .gio-campaign-b .campaign-image{grid-row:1;object-position:center 43%;height:100%}
+ .gio-campaign-b .campaign-copy{grid-row:2;align-items:center;justify-content:center;flex-direction:row;padding:5px;gap:8px}
+ .gio-campaign-b .campaign-title{font-size:1.02rem;margin:0;font-weight:800;letter-spacing:.035em}
+ .gio-campaign-b .campaign-label{display:none}
+ .gio-campaign-b .campaign-cta{font-size:0;border:0;line-height:1}
+ .gio-campaign-b .campaign-cta span{font-size:1.1rem}
+}
+</style>
 </head>
 <body>
 
@@ -1064,12 +1115,18 @@ body::before,body::after{display:none!important}
 </header>
 <main id="arriba">
 <!-- ══ hero ══ -->
-<section class="gio5-hero gio-compact-hero" aria-labelledby="gio5-hero-title">
-  <div class="gio5-hero-content">
-    <h1 id="gio5-hero-title">Bebés y niños</h1>
-    <p class="gio-hero-caption">Ropa para acompañar cada etapa.</p>
+<section class="gio-campaign gio-campaign-b" aria-label="Comprá por colección">
+  <h1 class="solo-lectores">Giorenatto · Bebés y niños</h1>
+  <div class="campaign-layout">
+    <button type="button" class="campaign-tile" onclick="gioColeccionEdad('bebe')" aria-label="Ver colección de bebés">
+      <span class="campaign-copy"><span class="campaign-label">Descubrí los primeros looks</span><span class="campaign-title">Bebés</span><span class="campaign-cta">Comprar <span aria-hidden="true">→</span></span></span>
+      <img class="campaign-image" src="assets/products/vestido-sofia-blanco-baby-cotton-20261217.webp" width="1000" height="1250" alt="">
+    </button>
+    <button type="button" class="campaign-tile" onclick="gioColeccionEdad('nino')" aria-label="Ver colección Kids">
+      <span class="campaign-copy"><span class="campaign-label">Descubrí la colección</span><span class="campaign-title">Kids</span><span class="campaign-cta">Comprar <span aria-hidden="true">→</span></span></span>
+      <img class="campaign-image" src="assets/products/remera-miss-puppy-20261217.webp" width="1000" height="1250" alt="">
+    </button>
   </div>
-  <img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de Giorenatto con jardinero celeste" fetchpriority="high" decoding="async">
 </section>
 <!-- ══ catálogo ══ -->
 <div class="catbar">
@@ -5852,6 +5909,8 @@ function seleccionarCategoria(c,scroll=false){
 }
 function gio5Filtrar(c){seleccionarCategoria(c==="Accesorios"?"@accesorios":c||"",true);}
 function onTalle(){filtroTalle=document.getElementById("selTalle").value;renderGrupos();}
+function gioVerIngresos(e){if(e)e.preventDefault();seleccionarCategoria("",false);irA("nuevos-ingresos");}
+function gioColeccionEdad(v){seleccionarCategoria("",false);const el=document.getElementById("filtroEdad");if(el){el.value=v;onEdad();irA("catalogo");}}
 function onEdad(){filtroEdad=document.getElementById("filtroEdad").value;renderGrupos();}
 function limpiarBusqueda(render=true){
   ["search","catalogSearch"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
