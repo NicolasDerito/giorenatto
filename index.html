@@ -5874,7 +5874,8 @@ function pasaFiltro(p){
   const talleBuscado=busqueda.match(/\b(?:talle|talla)\s*(\d{1,2})\b/);
   if(talleBuscado&&!(p.talles||[]).some(t=>String(t).trim()===talleBuscado[1]&&hayVariante(p,t)))return false;
   const query=talleBuscado?busqueda.replace(talleBuscado[0]," ").trim():busqueda;
-  const corpus=textoBusqueda([p.nombre,p.cat,...tallesDe(p)].join(" "));
+  const modelos=p.id==="GIO-0270"?Object.values(AJUAR_MODELOS):[];
+  const corpus=textoBusqueda([p.nombre,p.cat,...modelos,...tallesDe(p)].join(" "));
   return query.split(/\s+/).every(t=>corpus.includes(t));
 }
 
@@ -5898,6 +5899,27 @@ function destacadoHTML(p,i){
 function renderDestacados(){
   // Sección retirada por pedido; mantener la llamada legacy sin renderizar nada.
 }
+const AJUAR_MODELOS={"Celeste":"Ajuar Celeste Pajaritos","Rosa":"Ajuar Rosa Estampado","Gris":"Ajuar Gris Elefantito"};
+function nombreModeloAjuar(p,color){return p.id==="GIO-0270"?(AJUAR_MODELOS[color]||p.nombre):p.nombre;}
+function tarjetasDeCatalogo(p){
+  if(p.id!=="GIO-0270")return [cardHTML(p)];
+  const consulta=busqueda.replace(/\b(?:talle|talla)\s*(\d{1,2})\b/," ").trim();
+  return (p.colores||[]).map((c,i)=>({c,i})).filter(({c})=>{
+    const disponible=(p.talles||[""]).some(t=>stockCombo(p,c.nombre,t)>0&&(!filtroTalle||talleVisible(p,t)===filtroTalle));
+    const corpus=textoBusqueda([nombreModeloAjuar(p,c.nombre),p.cat,c.nombre,...tallesDe(p)].join(" "));
+    return disponible&&consulta.split(/\s+/).every(q=>corpus.includes(q));
+  }).map(({i})=>cardHTML(p,false,i));
+}
+function abrirModeloAjuar(id,idx){
+  const p=PRODUCTOS.find(x=>x.id===id&&Number(x.precio)>0);
+  if(!p||!p.colores?.[idx])return;
+  const color=p.colores[idx].nombre;
+  const talles=p.talles?.length?p.talles:[""];
+  const ti=talles.findIndex(t=>stockCombo(p,color,t)>0);
+  if(ti<0)return;
+  varSel[id]={ci:idx,ti};
+  abrirModal(id);
+}
 function renderGrupos(){
   const cont=document.getElementById("grupos");
   const hayFiltro=filtroTalle||busqueda||filtroEdad;
@@ -5905,13 +5927,14 @@ function renderGrupos(){
   let total=0;
   const destacados=!hayFiltro&&!filtroCategoria?PRODUCTOS.filter(enVenta).slice().sort((a,b)=>(Number(String(b.id).split("-").pop())||0)-(Number(String(a.id).split("-").pop())||0)).slice(0,6).reverse():[];
   const idsNuevos=new Set(destacados.map(p=>p.id));
-  if(destacados.length){total+=destacados.length;html+=`<div class="cat-group gio-new-arrivals" id="nuevos-ingresos"><div class="group-head"><h2>Últimos ingresos</h2><div class="rule"></div></div><div class="grid">${destacados.map(p=>cardHTML(p)).join("")}</div></div>`;}
+  if(destacados.length){const tarjetas=destacados.flatMap(tarjetasDeCatalogo);total+=tarjetas.length;html+=`<div class="cat-group gio-new-arrivals" id="nuevos-ingresos"><div class="group-head"><h2>Últimos ingresos</h2><div class="rule"></div></div><div class="grid">${tarjetas.join("")}</div></div>`;}
   CATS.forEach(cat=>{
     // Los productos sin precio quedan pendientes en admin y fuera de la tienda pública.
     const items=PRODUCTOS.filter(p=>p.cat===cat && enVenta(p) && pasaFiltro(p) && !idsNuevos.has(p.id));
-    if(items.length===0)return;
-    total+=items.length;
-    html+=`<div class="cat-group" id="${slug(cat)}"><div class="group-head"><h2>${esc(cat)}</h2><span class="count">${items.length}</span><div class="rule"></div></div><div class="grid">${items.map(p=>cardHTML(p)).join("")}</div></div>`;
+    const tarjetas=items.flatMap(tarjetasDeCatalogo);
+    if(tarjetas.length===0)return;
+    total+=tarjetas.length;
+    html+=`<div class="cat-group" id="${slug(cat)}"><div class="group-head"><h2>${esc(cat)}</h2><span class="count">${tarjetas.length}</span><div class="rule"></div></div><div class="grid">${tarjetas.join("")}</div></div>`;
   });
   if(total===0){html=`<div class="no-results"><span class="e">🔍</span>No encontramos prendas con ese filtro.<br>Probá con otra búsqueda o talle, o tocá «Todo» para volver a ver el catálogo.</div>`;}
   cont.innerHTML=html;
@@ -5924,27 +5947,30 @@ function renderGrupos(){
     if(selected)link.setAttribute("aria-current","true");else link.removeAttribute("aria-current");
   });
   const cuenta=document.getElementById("gioResults");
-  if(cuenta)cuenta.textContent=total===1?"1 producto disponible":total+" productos disponibles";
+  if(cuenta)cuenta.textContent=total===1?"1 opción disponible":total+" opciones disponibles";
 }
-function cardHTML(p,fav){
-  const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id).reduce((s,i)=>s+i.cantidad,0);
-  const total=stockTotal(p);const agotado=total<=0||enCarrito>=total;const stockTag=total>0?`<span class="stock-tag ${total<=2?'stock-low':'stock-ok'}">${total<=2?(total===1?'¡Última!':'Quedan '+total):'Disponible'}</span>`:`<span class="stock-tag stock-out">Agotado</span>`;
+function cardHTML(p,fav,colorIdx=null){
+  const modelo=colorIdx===null?null:p.colores?.[colorIdx];
+  const nombre=modelo?nombreModeloAjuar(p,modelo.nombre):p.nombre;
+  const acc=modelo?`abrirModeloAjuar('${esc(p.id)}',${colorIdx})`:`abrirModal('${esc(p.id)}')`;
+  const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id&&(!modelo||i.color===modelo.nombre)).reduce((s,i)=>s+i.cantidad,0);
+  const total=modelo?(p.talles||[""]).reduce((n,t)=>n+Number(stockCombo(p,modelo.nombre,t)||0),0):stockTotal(p);const agotado=total<=0||enCarrito>=total;const stockTag=total>0?`<span class="stock-tag ${total<=2?'stock-low':'stock-ok'}">${total<=2?(total===1?'¡Última!':'Quedan '+total):'Disponible'}</span>`:`<span class="stock-tag stock-out">Agotado</span>`;
   const talleAlt=(p.talles||[]).length?`, talles del modelo: ${tallesDe(p).join(', ')}`:'';
-  const img=p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
+  const img=modelo?`<img class="thumb-img" src="${esc(modelo.foto)}" alt="${esc(nombre+talleAlt)}" loading="lazy" decoding="async">`:p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
   const COLOR_HEX={rosa:'#f2b8c6',celeste:'#a8d8ea',blanco:'#f7f4ef',azul:'#8db3d9',verde:'#b5cc9e','verde oliva':'#a9a083',bordo:'#8e3b3b',gris:'#b9b4ac',crudo:'#ede3d0',beige:'#e8dcc5',amarillo:'#f4d67a',naranja:'#f2a65a',lila:'#c9b8e0',negro:'#3a3a3a'};
   const precio=p.precio>0?`<div class="price-stack"><span class="precio">${fmt(precioLista(p))}</span><span class="price-badge">${fmt(precioTransferencia(p))} por transferencia (20% OFF)</span><span class="price-quota">3 cuotas sin interés de ${fmt(precioCuota(p))}</span></div>`:`<span class="precio consult">Consultar</span>`;
-  return `<div class="card" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Ver ficha de ${esc(p.nombre)}" onclick="abrirModal('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModal('${esc(p.id)}')}">
+  return `<div class="card" data-id="${esc(p.id)}" ${modelo?'data-modelo="'+esc(modelo.nombre)+'"':''} tabindex="0" role="button" aria-label="Ver ficha de ${esc(nombre)}" onclick="${acc}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acc}}">
     <div class="glare"></div>
     <div class="thumb">${img}
       ${stockTag}
       ${fav?'<span class="fav-tag">⭐</span>':''}
     </div>
     <div class="body">
-      <div class="name">${esc(p.nombre)}</div>
-      ${p.colores&&p.colores.length>1?`<div class="card-colores">${p.colores.map(c=>{const hex=COLOR_HEX[(c.nombre||'').toLowerCase()];return `<span class="c-dot" ${hex?`style="background:${hex}"`:`style="background-image:url('${esc(c.foto)}')"`} title="${esc(c.nombre)}"></span>`;}).join("")}</div>`:""}
+      <div class="name">${esc(nombre)}</div>
+      ${!modelo&&p.colores&&p.colores.length>1?`<div class="card-colores">${p.colores.map(c=>{const hex=COLOR_HEX[(c.nombre||'').toLowerCase()];return `<span class="c-dot" ${hex?`style="background:${hex}"`:`style="background-image:url('${esc(c.foto)}')"`} title="${esc(c.nombre)}"></span>`;}).join("")}</div>`:""}
       <div class="talle">${p.talles?('Talles: '+esc(tallesDe(p).join(' · '))):(p.id==='GIO-0018'?'Medida: 90 × 70 cm':(p.talle?('Talle '+esc(p.talle)):'Consultar talle'))}</div>
       <div class="foot">${precio}
-        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+p.nombre):('Agregar '+p.nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?`abrirModal('${esc(p.id)}')`:`agregar('${esc(p.id)}')`}" ${agotado||!p.precio?'disabled':''}>${agotado?'Agotado':p.talles||p.colores?'Elegir talle':'Agregar'}</button>
+        <button class="add ios-press" aria-label="${esc(p.talles||p.colores?('Elegir color y talle de '+nombre):('Agregar '+nombre+' al carrito'))}" onclick="event.stopPropagation();${p.talles||p.colores?acc:`agregar('${esc(p.id)}')`}" ${agotado||!p.precio?'disabled':''}>${agotado?'Agotado':p.talles||p.colores?'Elegir talle':'Agregar'}</button>
       </div>
     </div>
   </div>`;
@@ -6023,7 +6049,7 @@ function abrirModal(id){
     <div class="modal-img">${img}${stockTag}${fotosExtras}</div>
     <div class="modal-info">
       <div class="modal-cat">${esc(p.cat)}</div>
-      <h3>${esc(p.nombre)}</h3>
+      <h3>${esc(nombreModeloAjuar(p,colorSel))}</h3>
       ${precio}
       <small class="talle-note">${p.id==="GIO-0018"?"Medida: 90 × 70 cm":"Talles por modelo: consultá la guía antes de elegir."}</small>
       ${stockState}
