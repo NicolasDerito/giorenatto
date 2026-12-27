@@ -2226,7 +2226,7 @@
   "nombre": "Vestido Diana",
   "cat": "Vestidos",
   "precio": 15000,
-  "stock": 6,
+  "stock": 5,
   "desc": "Vestido con lazo al cuello. Elegí el color.",
   "talles": [
    "0",
@@ -2247,7 +2247,7 @@
    }
   ],
   "stockVar": {
-   "Rosa|0": 1,
+   "Rosa|0": 0,
    "Rosa|2": 1,
    "Rosa|4": 1,
    "Beige|1": 1,
