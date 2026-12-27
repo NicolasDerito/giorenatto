@@ -953,9 +953,38 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 .modal-navidad :is(button):focus-visible{outline:3px solid #4a3729;outline-offset:2px}
 @media(max-height:550px){.modal-navidad-imagen{height:100px}.modal-navidad-cuerpo{padding:10px 15px}.modal-navidad-titulo{font-size:1.35rem;margin-bottom:5px}.modal-navidad-detalle{margin-bottom:8px}}
 </style>
-<link rel="stylesheet" href="assets/giorenatto5.css?v=20261227r1">
-<script defer src="assets/giorenatto5.js?v=20261227r1"></script>
+<link rel="stylesheet" href="assets/giorenatto5.css?v=20261227r2">
+<script defer src="assets/giorenatto5.js?v=20261227r2"></script>
 <script defer src="assets/gio5-banner.js"></script>
+<style id="gio-portada-compacta">
+/* A smaller brand moment, then direct access to the merchandise. */
+#gio-topbar .envoltura{display:flex;justify-content:center;align-items:center;gap:6px 22px;flex-wrap:wrap;overflow:visible;padding-block:7px;text-align:center;font-size:.77rem;line-height:1.35}
+#gio-topbar .envoltura>span{white-space:normal;flex:0 1 auto}
+@media(max-width:620px){#gio-topbar .envoltura{display:grid;gap:2px;padding:7px 13px;font-size:.69rem;line-height:1.3}}
+.gio5-hero.gio-compact-hero{display:grid!important;grid-template-columns:min(36%,307px) minmax(0,1fr);align-items:center;justify-content:stretch;min-height:0!important;height:clamp(100px,10vw,132px);max-width:1160px;margin:0 auto;background:#f2dcd0;isolation:auto;overflow:hidden}
+.gio-compact-hero .gio5-hero-img{display:block;position:relative;inset:auto;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:26% 43%;z-index:auto;min-height:0}
+.gio-compact-hero .gio5-hero-content{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:100%;padding:10px 18px;background:linear-gradient(100deg,#f2d4c4,#f9eae0);text-align:center;animation:none}
+.gio-compact-hero h1{margin:0;font-size:clamp(1.75rem,3.3vw,2.9rem);line-height:1.12;letter-spacing:-.035em;color:#57392c;max-width:none}
+.catalogo.gio-catalog-direct{padding-top:16px}
+.gio-catalog-direct .cat-group:first-child{margin-top:0}
+.gio-catalog-direct .boxes-tab{margin-top:26px}
+#catbar[role="group"]{padding-block:9px 5px}
+#catbar .gio-catalog-tools{margin-bottom:7px;gap:7px}
+#catbar .gio-catalog-search>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#catbar .gio-category-list{gap:5px}
+#catbar .gio-category-list .chip{min-height:36px;padding:6px 11px}
+#catbar .gio-results-count{margin-top:5px}
+@media(max-width:620px){
+ .gio5-hero.gio-compact-hero{height:92px;grid-template-columns:44% minmax(0,1fr)}
+ .gio-compact-hero .gio5-hero-img{object-position:20% 43%}
+ .gio-compact-hero .gio5-hero-content{padding:8px 11px}
+ .gio-compact-hero h1{font-size:clamp(1.5rem,6vw,1.9rem)}
+ #catbar .gio-catalog-tools{gap:6px}
+ #catbar .gio-catalog-search input,#catbar .gio-catalog-tools select{min-height:40px;padding:6px 9px;font-size:.94rem}
+ #catbar .gio-category-list .chip{min-height:34px;padding:5px 9px}
+ .catalogo.gio-catalog-direct{padding-top:12px}
+}
+</style>
 </head>
 <body>
 
@@ -965,27 +994,14 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 <a class="salto" href="#catalogo">Saltar al catálogo</a>
 
 <!-- ══ barra superior ══ -->
-<div class="topbar">
-  <div class="envoltura">
-    <span>🚚 <b>Desde $75.000 a precio de lista, te bonificamos hasta $10.000 del envío.</b> Si el envío cuesta más, pagás solo la diferencia.</span>
-    <i class="tb-sep" aria-hidden="true">·</i>
-    <span>📍 Retiro sin cargo en <b>Outlet Quilmes, Av. Hipólito Yrigoyen 85, local G1</b>, Quilmes</span>
-    <i class="tb-sep" aria-hidden="true">·</i>
-    <span>Viernes a domingos y feriados, <b>10 a 20 hs</b></span>
-    <i class="tb-sep" aria-hidden="true">·</i>
-    <a href="https://wa.me/5491162705378?text=%C2%A1Hola%20Giorenatto!%20%F0%9F%90%BB%20Quiero%20hacer%20una%20consulta" onclick="gioTrack('whatsapp_click',{origen:'header'})" target="_blank" rel="noopener">Consultá por WhatsApp</a>
-  </div>
+<div class="topbar" id="gio-topbar" aria-label="Promociones y envíos">
+  <div class="envoltura"><span><b>20% OFF transferencia · 3 cuotas sin interés</b></span><span>Hasta $10.000 de bonificación en envíos desde $75.000 de lista.</span></div>
 </div>
 
-<!-- ══ encabezado ══ -->
-<div class="gio5-announcement" aria-label="Novedades de Giorenatto">
-  <div class="gio5-ticker" aria-hidden="true"><div class="gio5-ticker-track"><div class="gio5-ticker-group"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local G1</span><span>20% OFF por transferencia · 3 cuotas sin interés</span></div><div class="gio5-ticker-group" aria-hidden="true"><span>✧ Ropita para sus primeros momentos</span><span>Envíos a todo el país</span><span>Retiro en Outlet de Quilmes · Local G1</span><span>20% OFF por transferencia · 3 cuotas sin interés</span></div></div></div>
-  <ul class="gio5-sr-only"><li>Ropita para sus primeros momentos</li><li>Envíos a todo el país</li><li>Retiro en Outlet de Quilmes, Local G1</li><li>20% OFF por transferencia · 3 cuotas sin interés</li></ul>
-</div>
 <header id="header" class="encabezado gio5-header">
   <div class="gio5-header-main gio5-wrap">
     <div class="gio5-left"><button type="button" class="gio5-iconbutton gio5-menu-btn" id="gio5-menu-btn" aria-controls="gio5-menu" aria-expanded="false" aria-label="Abrir menú">
-      <svg class="gio5-menu-glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="gio-line-top" d="M5 8h14"/><path class="gio-line-mid" d="M5 12h14"/><path class="gio-line-bottom" d="M5 16h14"/></svg><span class="gio-menu-label" aria-hidden="true">Menú</span></button><span class="gio5-mini">GIORENATTO · BEBÉS Y NIÑOS</span></div>
+      <svg class="gio5-menu-glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="gio-line-top" d="M5 8h14"/><path class="gio-line-mid" d="M5 12h14"/><path class="gio-line-bottom" d="M5 16h14"/></svg><span class="gio-menu-label" aria-hidden="true">Menú</span></button></div>
     <a class="gio5-logo" href="#arriba" aria-label="Giorenatto · inicio"><img src="logo.webp" alt="Logo original de Giorenatto" width="185" height="76" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span class="gio5-wordmark">Giorenatto<span class="gio5-logoline">PRENDAS PARA LOS MÁS PEQUEÑOS</span></span></a>
     <div class="gio5-right"><label class="gio5-search" aria-label="Buscar productos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="search" autocomplete="off" placeholder="Buscar prendas o talles" aria-label="Buscar prendas o talles" oninput="onSearch(this)"></label>
       <button type="button" class="gio5-iconbutton gio5-search-btn" id="gio5-search-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
@@ -996,7 +1012,19 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
 </header>
 <main id="arriba">
 <!-- ══ hero ══ -->
-<section class="gio5-hero" aria-labelledby="gio5-hero-title"><img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de peluche con jardinero celeste, imagen de la colección de ropa de bebé Giorenatto" fetchpriority="high" decoding="async"><div class="gio5-hero-overlay" aria-hidden="true"></div><div class="gio5-hero-content"><p class="gio5-eyebrow">GIORENATTO · BEBÉS Y NIÑOS</p><h1 id="gio5-hero-title">Regalá momentos para <em>estrenar este verano</em></h1><p>Ropa para bebés y niños, para regalar o para todos los días. Encontrá su talle y elegí envío o retiro sin cargo en Quilmes.</p><a href="#catalogo" class="gio5-primary">Ver prendas disponibles <span aria-hidden="true">→</span></a></div></section><section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
+<section class="gio5-hero gio-compact-hero" aria-labelledby="gio5-hero-title">
+  <img class="gio5-hero-img" src="assets/hero-osito-celeste.webp" width="1536" height="660" alt="Osito de Giorenatto con jardinero celeste" fetchpriority="high" decoding="async">
+  <div class="gio5-hero-content"><h1 id="gio5-hero-title">Bebés y niños</h1></div>
+</section>
+<!-- ══ catálogo ══ -->
+<div class="catbar">
+  <div class="envoltura catbar-inner" id="catbar" role="group" aria-label="Filtrar por categoría"></div>
+</div>
+<section class="catalogo gio-catalog-direct" id="catalogo" aria-label="Catálogo de prendas">
+  <div id="grupos"></div>
+  <div class="boxes-tab"><h3>Boxes de Regalo / Ajuar</h3><p>Podés combinar prendas del catálogo para armar un regalo. Consultanos por WhatsApp si necesitás ayuda con los talles.</p></div>
+</section>
+<section class="gio5-benefits gio5-wrap" aria-label="Por qué comprar en Giorenatto">
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4"/><path d="M3 13h26M8 20h8"/></svg></span><div><strong>Pagá a tu manera</strong><small>20% OFF por transferencia · 3 cuotas sin interés</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h16v15H4zM20 14h5l4 5v5h-9M8 24a3 3 0 1 0 6 0m9 0a3 3 0 1 0 6 0"/></svg></span><div><strong>Envíos a todo el país</strong><small>Opciones según tu destino</small></div></article>
   <article><span class="gio5-bicon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v14H5zM4 14l3-9h18l3 9M12 28V19h8v9"/></svg></span><div><strong>Retiro en Quilmes</strong><small>Outlet · Local G1</small></div></article>
@@ -1023,11 +1051,7 @@ body:has(#gioHelpPanel:not([hidden])) .flotantes{visibility:hidden}
   </div>
 </section>
 
-<!-- ══ catálogo ══ -->
-<div class="catbar">
-  <div class="envoltura catbar-inner" id="catbar" role="group" aria-label="Filtrar por categoría"></div>
-</div>
-<section class="catalogo" id="catalogo"><div class="cabecera"><p class="rotulo">Navidad · Reyes · verano</p><h2>Para sus primeras fiestas y todo el verano</h2><p>Bodies, conjuntos, enteritos, vestidos y accesorios para elegir según su edad y su estilo.</p></div><div class="boxes-tab"><h3>Boxes de Regalo / Ajuar</h3><p>Podés combinar prendas del catálogo para armar un regalo. Consultanos por WhatsApp si necesitás ayuda con los talles.</p></div><div id="grupos"></div></section>
+
 
 <!-- ══ cómo comprar ══ -->
 <section class="pasos-tira bloque" id="como">

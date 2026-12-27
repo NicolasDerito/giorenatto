@@ -8,8 +8,8 @@
    toggle.setAttribute('aria-expanded',String(open));
    toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
   };
-  setOpen(desktop.matches);
-  desktop.addEventListener('change', e=>setOpen(e.matches));
+  setOpen(false);
+  desktop.addEventListener('change', ()=>setOpen(false));
   toggle.addEventListener('click',()=>setOpen(nav.hidden));
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
    if(!desktop.matches){setOpen(false);toggle.focus({preventScroll:true});}
