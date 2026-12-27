@@ -4032,7 +4032,7 @@
   "nombre": "Conjunto de frutas",
   "cat": "Conjuntos",
   "precio": 12500,
-  "stock": 7,
+  "stock": 6,
   "desc": "Conjunto de frutas.",
   "talles": [
    "2",
@@ -4044,7 +4044,7 @@
   "stockVar": {
    "|2": 2,
    "|3": 2,
-   "|4": 1,
+   "|4": 0,
    "|5": 2
   },
   "talle": "2, 3, 4, 5"
@@ -4465,145 +4465,145 @@
   },
   "talle": "1, 2"
  },
-  {
-    "id": "GIO-0265",
-    "nombre": "Remera lila perrito en moto",
-    "cat": "Remeras",
-    "precio": 13500,
-    "stock": 5,
-    "desc": "Remera lila con estampa de perrito en moto.",
-    "talles": [
-      "2",
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "img": "assets/products/remera-lila-perrito-moto.webp",
-    "stockVar": {
-      "|2": 1,
-      "|3": 1,
-      "|4": 1,
-      "|5": 1,
-      "|6": 1
-    },
-    "talle": "2, 3, 4, 5, 6"
+ {
+  "id": "GIO-0265",
+  "nombre": "Remera lila perrito en moto",
+  "cat": "Remeras",
+  "precio": 13500,
+  "stock": 5,
+  "desc": "Remera lila con estampa de perrito en moto.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/remera-lila-perrito-moto.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1,
+   "|6": 1
   },
-  {
-    "id": "GIO-0266",
-    "nombre": "Remera rosa perrito en moto",
-    "cat": "Remeras",
-    "precio": 13500,
-    "stock": 4,
-    "desc": "Remera rosa con estampa de perrito en moto.",
-    "talles": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "img": "assets/products/remera-rosa-perrito-moto.webp",
-    "stockVar": {
-      "|2": 1,
-      "|3": 1,
-      "|4": 1,
-      "|5": 1
-    },
-    "talle": "2, 3, 4, 5"
+  "talle": "2, 3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0266",
+  "nombre": "Remera rosa perrito en moto",
+  "cat": "Remeras",
+  "precio": 13500,
+  "stock": 4,
+  "desc": "Remera rosa con estampa de perrito en moto.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "img": "assets/products/remera-rosa-perrito-moto.webp",
+  "stockVar": {
+   "|2": 1,
+   "|3": 1,
+   "|4": 1,
+   "|5": 1
   },
-  {
-    "id": "GIO-0267",
-    "nombre": "Vestido Amelia Baby cotton crudo",
-    "cat": "Vestidos",
-    "precio": 31400,
-    "stock": 4,
-    "desc": "Vestido crudo Baby cotton con estampado floral y botones delanteros.",
-    "talles": [
-      "3",
-      "4",
-      "6"
-    ],
-    "img": "assets/products/vestido-amelia-crudo.webp",
-    "stockVar": {
-      "|3": 1,
-      "|4": 2,
-      "|6": 1
-    },
-    "talle": "3, 4, 6"
+  "talle": "2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0267",
+  "nombre": "Vestido Amelia Baby cotton crudo",
+  "cat": "Vestidos",
+  "precio": 31400,
+  "stock": 4,
+  "desc": "Vestido crudo Baby cotton con estampado floral y botones delanteros.",
+  "talles": [
+   "3",
+   "4",
+   "6"
+  ],
+  "img": "assets/products/vestido-amelia-crudo.webp",
+  "stockVar": {
+   "|3": 1,
+   "|4": 2,
+   "|6": 1
   },
-  {
-    "id": "GIO-0268",
-    "nombre": "Conjunto Ballerina",
-    "cat": "Conjuntos",
-    "precio": 17500,
-    "stock": 4,
-    "desc": "Conjunto Ballerina rosa de dos piezas.",
-    "talles": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "img": "assets/products/conjunto-ballerina.webp",
-    "stockVar": {
-      "|1": 1,
-      "|2": 1,
-      "|3": 1,
-      "|4": 1
-    },
-    "talle": "1, 2, 3, 4"
+  "talle": "3, 4, 6"
+ },
+ {
+  "id": "GIO-0268",
+  "nombre": "Conjunto Ballerina",
+  "cat": "Conjuntos",
+  "precio": 17500,
+  "stock": 4,
+  "desc": "Conjunto Ballerina rosa de dos piezas.",
+  "talles": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "img": "assets/products/conjunto-ballerina.webp",
+  "stockVar": {
+   "|1": 1,
+   "|2": 1,
+   "|3": 1,
+   "|4": 1
   },
-  {
-    "id": "GIO-0269",
-    "nombre": "Vestido florcitas",
-    "cat": "Vestidos",
-    "precio": 18000,
-    "stock": 7,
-    "desc": "Vestido blanco con estampado de florcitas y volado.",
-    "talles": [
-      "3",
-      "4",
-      "5",
-      "6"
-    ],
-    "img": "assets/products/vestido-florcitas-2612.webp",
-    "stockVar": {
-      "|3": 3,
-      "|4": 1,
-      "|5": 1,
-      "|6": 2
-    },
-    "talle": "3, 4, 5, 6"
+  "talle": "1, 2, 3, 4"
+ },
+ {
+  "id": "GIO-0269",
+  "nombre": "Vestido florcitas",
+  "cat": "Vestidos",
+  "precio": 18000,
+  "stock": 7,
+  "desc": "Vestido blanco con estampado de florcitas y volado.",
+  "talles": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/vestido-florcitas-2612.webp",
+  "stockVar": {
+   "|3": 3,
+   "|4": 1,
+   "|5": 1,
+   "|6": 2
   },
-  {
-    "id": "GIO-0270",
-    "nombre": "Ajuar celeste, rosa y gris talle 3",
-    "cat": "Ajuar",
-    "precio": 20500,
-    "stock": 3,
-    "desc": "Ajuar talle 3. Elegí entre celeste, rosa y gris.",
-    "talles": [
-      "3"
-    ],
-    "colores": [
-      {
-        "nombre": "Celeste",
-        "foto": "assets/products/ajuar-celeste-2612.webp"
-      },
-      {
-        "nombre": "Rosa",
-        "foto": "assets/products/ajuar-rosa-2612.webp"
-      },
-      {
-        "nombre": "Gris",
-        "foto": "assets/products/ajuar-gris-2612.webp"
-      }
-    ],
-    "stockVar": {
-      "Celeste|3": 1,
-      "Rosa|3": 1,
-      "Gris|3": 1
-    },
-    "talle": "3"
-  }
+  "talle": "3, 4, 5, 6"
+ },
+ {
+  "id": "GIO-0270",
+  "nombre": "Ajuar celeste, rosa y gris talle 3",
+  "cat": "Ajuar",
+  "precio": 20500,
+  "stock": 3,
+  "desc": "Ajuar talle 3. Elegí entre celeste, rosa y gris.",
+  "talles": [
+   "3"
+  ],
+  "colores": [
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/ajuar-celeste-2612.webp"
+   },
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/ajuar-rosa-2612.webp"
+   },
+   {
+    "nombre": "Gris",
+    "foto": "assets/products/ajuar-gris-2612.webp"
+   }
+  ],
+  "stockVar": {
+   "Celeste|3": 1,
+   "Rosa|3": 1,
+   "Gris|3": 1
+  },
+  "talle": "3"
+ }
 ]
