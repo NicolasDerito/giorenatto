@@ -1132,6 +1132,8 @@ html body{background:var(--gio-cream);color:var(--gio-ink)}
 #modalBox .gio-gallery-main{min-width:0;min-height:0;background:var(--gio-photo);overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #modalBox .modal-img{width:100%;height:auto;aspect-ratio:4/5;max-height:72dvh;background:var(--gio-photo)}
 #modalBox .modal-img-foto{object-fit:contain;padding:0}
+#modalBox .gio-foto-cargando{position:absolute;inset:0;display:grid;place-items:center;font:600 .83rem/1.3 Manrope,sans-serif;color:#77665f;pointer-events:none}
+#modalBox .gio-foto-lista .gio-foto-cargando{display:none}
 #modalBox .modal-galeria{display:flex;gap:8px;padding:8px 12px;max-width:100%;overflow:auto;margin:0!important;flex-shrink:0}
 #modalBox .modal-galeria button{flex-shrink:0}
 #modalBox .modal-info h3{font-family:Georgia,'Times New Roman',serif;color:var(--gio-ink);font-weight:500;letter-spacing:-.025em}
@@ -6109,7 +6111,7 @@ function cardHTML(p,fav,colorIdx=null){
   const enCarrito=Object.values(carrito).filter(i=>i.producto.id===p.id&&(!modelo||i.color===modelo.nombre)).reduce((s,i)=>s+i.cantidad,0);
   const total=modelo?(p.talles||[""]).reduce((n,t)=>n+Number(stockCombo(p,modelo.nombre,t)||0),0):stockTotal(p);const agotado=total<=0||enCarrito>=total;const stockTag=total>0?`<span class="stock-tag ${total<=2?'stock-low':'stock-ok'}">${total<=2?(total===1?'¡Última!':'Quedan '+total):'Disponible'}</span>`:`<span class="stock-tag stock-out">Agotado</span>`;
   const talleAlt=(p.talles||[]).length?`, talles del modelo: ${tallesDe(p).join(', ')}`:'';
-  const img=modelo?`<img class="thumb-img" src="${esc(modelo.foto)}" alt="${esc(nombre+talleAlt)}" loading="lazy" decoding="async">`:p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async">`:ICONOS[p.cat]||"🧸");
+  const img=modelo?`<img class="thumb-img" src="${esc(modelo.foto)}" alt="${esc(nombre+talleAlt)}" loading="lazy" decoding="async" fetchpriority="low">`:p.img?`<img class="thumb-img" src="${esc(p.img)}" alt="${esc(p.nombre+talleAlt)}" loading="lazy" decoding="async" fetchpriority="low">`:(p.colores?`<img class="thumb-img" src="${esc(p.colores[0].foto)}" alt="${esc(p.nombre+', color '+p.colores[0].nombre+talleAlt)}" loading="lazy" decoding="async" fetchpriority="low">`:ICONOS[p.cat]||"🧸");
   const COLOR_HEX={rosa:'#f2b8c6',celeste:'#a8d8ea',blanco:'#f7f4ef',azul:'#8db3d9',verde:'#b5cc9e','verde oliva':'#a9a083',bordo:'#8e3b3b',gris:'#b9b4ac',crudo:'#ede3d0',beige:'#e8dcc5',amarillo:'#f4d67a',naranja:'#f2a65a',lila:'#c9b8e0',negro:'#3a3a3a'};
   const precio=p.precio>0?`<div class="price-stack"><span class="precio">${fmt(precioLista(p))}</span><span class="price-badge">${fmt(precioTransferencia(p))} por transferencia (20% OFF)</span><span class="price-quota">3 cuotas sin interés de ${fmt(precioCuota(p))}</span></div>`:`<span class="precio consult">Consultar</span>`;
   return `<div class="card" data-id="${esc(p.id)}" ${modelo?'data-modelo="'+esc(modelo.nombre)+'"':''} tabindex="0" role="button" aria-label="Ver ficha de ${esc(nombre)}" onclick="${acc}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acc}}">
@@ -6169,7 +6171,7 @@ function abrirModal(id){
   const sinStock=st<=0;
   const total=stockTotal(p);
   const foto0=p.colores&&p.colores.length?p.colores[ci].foto:(p.img||"");
-  const img=foto0?`<img class="modal-img-foto" id="modalFoto" src="${esc(foto0)}" alt="${esc(p.nombre+(colorSel?', color '+colorSel:'')+(talleSel?', talle '+talleSel:''))}" decoding="async">`:(ICONOS[p.cat]||"🧸");
+  const img=foto0?`<img class="modal-img-foto" id="modalFoto" loading="eager" fetchpriority="high" decoding="sync" src="${esc(foto0)}" alt="${esc(p.nombre+(colorSel?', color '+colorSel:'')+(talleSel?', talle '+talleSel:''))}" onload="this.parentElement.classList.add('gio-foto-lista')">`:(ICONOS[p.cat]||"🧸");
   const fotosExtras=Array.isArray(p.fotos)&&p.fotos.length>1?`<div class="modal-galeria" style="display:flex;gap:8px;overflow-x:auto;margin:8px 0">${p.fotos.map((f,i)=>`<button type="button" style="padding:0;border:1px solid #ddd;border-radius:8px;background:white;cursor:pointer" aria-label="Ver foto ${i+1} de ${esc(p.nombre)}" onclick="document.getElementById('modalFoto').src=this.querySelector('img').src"><img src="${esc(f)}" alt="" style="width:60px;height:75px;object-fit:cover;border-radius:7px" loading="lazy"></button>`).join("")}</div>`:"";
   // Estado de stock explícito y por combinación elegida (disponible / últimas / agotado)
   const donde=[colorSel,talleSel?talleVisible(p,talleSel):''].filter(Boolean).join(' · ');
@@ -6193,13 +6195,13 @@ function abrirModal(id){
     relHTML='<div class="modal-rel"><div class="modal-rel-t">Combiná con</div><div class="modal-rel-l">';
     for(const q of rel){
       const frel=(q.colores&&q.colores.length)?q.colores[0].foto:(q.img||"");
-      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img src="'+esc(frel)+'" alt="" loading="lazy" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(precioLista(q))+'</span></button>';
+      relHTML+='<button type="button" class="rel-item" onclick="abrirModal('+String.fromCharCode(39)+esc(q.id)+String.fromCharCode(39)+')">'+(frel?('<img loading="eager" fetchpriority="auto" src="'+esc(frel)+'" alt="" decoding="async">'):(ICONOS[q.cat]||"&#129528;"))+'<b>'+esc(q.nombre)+'</b><span>'+fmt(precioLista(q))+'</span></button>';
     }
     relHTML+='</div></div>';
   }
   document.getElementById("modalBox").innerHTML=`
     <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">×</button>
-    <div class="gio-gallery-main"><div class="modal-img">${img}${stockTag}</div>${fotosExtras}</div>
+    <div class="gio-gallery-main"><div class="modal-img">${foto0?'<span class="gio-foto-cargando" aria-hidden="true">Cargando foto…</span>':''}${img}${stockTag}</div>${fotosExtras}</div>
     <div class="modal-info">
       <div class="modal-cat">${esc(p.cat)}</div>
       <h3>${esc(nombreModeloAjuar(p,colorSel))}</h3>
