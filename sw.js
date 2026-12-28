@@ -3,7 +3,7 @@
 // caché solo si no hay internet). Fotos, logo y manifest siguen cache-first porque no cambian.
 // IMPORTANTE: cada vez que subas cambios a index.html/sw.js, subí el número de CACHE (v3, v4…)
 // para que los celus que ya instalaron la app pisen la versión vieja.
-const CACHE = "giorenatto-v20261227r9"; // Navegación y compra simplificadas
+const CACHE = "giorenatto-v20261227r10"; // Navegación y compra simplificadas
 const CORE = ["/", "/index.html", "/nosotros.html", "/404.html", "/logo.webp", "/logo-192.png", "/logo-512.png", "/manifest.webmanifest"];
 
 // Rutas que SIEMPRE se piden a la red primero
@@ -24,6 +24,10 @@ self.addEventListener("fetch", (e) => {
   // Nunca tocar backend, otros orígenes, ni el panel de admin
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/admin")) return;
+  // Las fotos de catálogo usan la caché HTTP nativa, respetando fetchpriority y evitando
+  // la descarga en segundo plano de cada foto (incluso si ya está en caché).
+  // El navegador revalida según Cache-Control del servidor y no se pierde la caché con cada versión.
+  if (url.pathname.startsWith("/assets/products/")) return;
 
   if (url.pathname === "/assets/gio-analytics.js" || url.pathname === "/assets/gio-discovery.js" || url.pathname === "/medicion.html" || NETWORK_FIRST.test(url.pathname) || /^\/prendas\/[^/]+\.html$/.test(url.pathname) || /^\/(ropa-bebes|ropa-kids|bodies-bebe|ajuares-bebe|vestidos-infantiles|ideas-para-reyes|cambios-y-devoluciones)\.html$/.test(url.pathname)) {
     e.respondWith(
