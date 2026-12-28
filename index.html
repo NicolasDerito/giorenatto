@@ -1132,6 +1132,16 @@ html body{background:var(--gio-cream);color:var(--gio-ink)}
 #modalBox .gio-gallery-main{min-width:0;min-height:0;background:var(--gio-photo);overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #modalBox .modal-img{width:100%;height:auto;aspect-ratio:4/5;max-height:72dvh;background:var(--gio-photo)}
 #modalBox .modal-img-foto{object-fit:contain;padding:0}
+#modalBox .modal-img.gio-zoom-ready{cursor:zoom-in;--gio-zoom-x:50%;--gio-zoom-y:50%;isolation:isolate}
+#modalBox .modal-img.gio-zoom-ready .modal-img-foto{transform-origin:var(--gio-zoom-x) var(--gio-zoom-y);transition:transform .18s ease-out;will-change:transform}
+#modalBox .modal-img.gio-zoom-hover .modal-img-foto,#modalBox .modal-img.gio-zoom-active .modal-img-foto{transform:scale(2)}
+#modalBox .modal-img.gio-zoom-active{cursor:zoom-out;touch-action:none}
+#modalBox .gio-zoom-btn{display:none;position:absolute;right:12px;bottom:12px;z-index:3;min-height:44px;align-items:center;gap:7px;padding:8px 14px;border:1px solid #d9c6bb;border-radius:999px;background:rgba(255,255,255,.96);color:#533e43;font:700 .76rem/1 Manrope,sans-serif;box-shadow:0 3px 16px #3c202019;cursor:pointer}
+#modalBox .gio-zoom-ready .gio-zoom-btn{display:inline-flex}
+#modalBox .gio-zoom-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#modalBox .gio-zoom-btn[aria-pressed="true"] .gio-zoom-plus{display:none}
+#modalBox .gio-zoom-btn:focus-visible{outline:3px solid #8b6a56;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#modalBox .modal-img.gio-zoom-ready .modal-img-foto{transition:none}}
 #modalBox .gio-foto-cargando{position:absolute;inset:0;display:grid;place-items:center;font:600 .83rem/1.3 Manrope,sans-serif;color:#77665f;pointer-events:none}
 #modalBox .gio-foto-lista .gio-foto-cargando{display:none}
 #modalBox .modal-galeria{display:flex;gap:8px;padding:8px 12px;max-width:100%;overflow:auto;margin:0!important;flex-shrink:0}
@@ -6158,6 +6168,55 @@ function selInit(p){
   varSel[p.id]={ci,ti};
   return varSel[p.id];
 }
+// Lupa de foto: hover en escritorio, toque/botón y arrastre en celular.
+function iniciarZoomFoto(){
+  const caja=document.querySelector('#modalBox .modal-img');
+  const foto=caja?.querySelector('#modalFoto'), boton=caja?.querySelector('.gio-zoom-btn');
+  if(!caja||!foto||!boton)return;
+  let fijo=false, pasando=false, x=50, y=50, toque=null, suprimirClick=false;
+  const limite=n=>Math.max(0,Math.min(100,n));
+  const real=()=>foto.complete&&foto.naturalWidth>0&&!foto.src.includes('foto-pendiente.svg');
+  const punto=(nx,ny)=>{x=limite(nx);y=limite(ny);caja.style.setProperty('--gio-zoom-x',x+'%');caja.style.setProperty('--gio-zoom-y',y+'%');};
+  const foco=e=>{const r=caja.getBoundingClientRect();if(r.width&&r.height)punto((e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height);};
+  const actualizar=()=>{
+    caja.classList.toggle('gio-zoom-hover',pasando&&!fijo);
+    caja.classList.toggle('gio-zoom-active',fijo);
+    boton.setAttribute('aria-pressed',String(fijo));
+    boton.setAttribute('aria-label',fijo?'Reducir foto de la prenda':'Ampliar foto de la prenda');
+    boton.querySelector('span').textContent=fijo?'Reducir':'Ampliar';
+  };
+  const reiniciar=()=>{fijo=false;pasando=false;toque=null;suprimirClick=false;punto(50,50);actualizar();caja.classList.toggle('gio-zoom-ready',real());};
+  foto.addEventListener('load',reiniciar);
+  foto.addEventListener('error',reiniciar);
+  reiniciar();
+  caja.addEventListener('pointermove',e=>{
+    if(!real())return;
+    if(e.pointerType==='mouse'){
+      if(boton.contains(e.target)){pasando=false;actualizar();return;}
+      pasando=!fijo;foco(e);actualizar();return;
+    }
+    if(fijo&&toque&&toque.id===e.pointerId){
+      const dx=e.clientX-toque.cx,dy=e.clientY-toque.cy;
+      if(Math.abs(dx)+Math.abs(dy)>7)toque.movido=true;
+      if(toque.movido){const r=caja.getBoundingClientRect();if(r.width&&r.height)punto(toque.x-dx*100/r.width,toque.y-dy*100/r.height);}
+    }
+  });
+  caja.addEventListener('pointerleave',()=>{pasando=false;if(!fijo)punto(50,50);actualizar();});
+  caja.addEventListener('pointerdown',e=>{
+    if(!fijo||e.pointerType==='mouse'||boton.contains(e.target))return;
+    toque={id:e.pointerId,cx:e.clientX,cy:e.clientY,x,y,movido:false};
+    caja.setPointerCapture?.(e.pointerId);
+  });
+  const fin=e=>{if(toque&&toque.id===e.pointerId){suprimirClick=toque.movido;toque=null; if(caja.hasPointerCapture?.(e.pointerId))caja.releasePointerCapture(e.pointerId);}};
+  caja.addEventListener('pointerup',fin);
+  caja.addEventListener('pointercancel',()=>{toque=null;suprimirClick=false;});
+  boton.addEventListener('click',e=>{e.stopPropagation();if(!real())return;fijo=!fijo;pasando=false;punto(50,50);actualizar();});
+  caja.addEventListener('click',e=>{
+    if(!real()||boton.contains(e.target)||e.target.closest('.stock-tag'))return;
+    if(suprimirClick){suprimirClick=false;return;}
+    fijo=!fijo;pasando=false;if(fijo&&e.detail)foco(e);else punto(50,50);actualizar();
+  });
+}
 function abrirModal(id){
   const p=PRODUCTOS.find(x=>x.id===id&&Number(x.precio)>0);if(!p)return;
   gioTrack("view_item",{item_id:id,item_name:p.nombre,value:precioLista(p),currency:"ARS"});
@@ -6201,7 +6260,7 @@ function abrirModal(id){
   }
   document.getElementById("modalBox").innerHTML=`
     <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">×</button>
-    <div class="gio-gallery-main"><div class="modal-img">${foto0?'<span class="gio-foto-cargando" aria-hidden="true">Cargando foto…</span>':''}${img}${stockTag}</div>${fotosExtras}</div>
+    <div class="gio-gallery-main"><div class="modal-img">${foto0?'<span class="gio-foto-cargando" aria-hidden="true">Cargando foto…</span><button class="gio-zoom-btn" type="button" aria-label="Ampliar foto de la prenda" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 10h6"/><path class="gio-zoom-plus" d="M10 7v6"/></svg><span>Ampliar</span></button>':''}${img}${stockTag}</div>${fotosExtras}</div>
     <div class="modal-info">
       <div class="modal-cat">${esc(p.cat)}</div>
       <h3>${esc(nombreModeloAjuar(p,colorSel))}</h3>
@@ -6222,6 +6281,7 @@ function abrirModal(id){
       </div>
       ${relHTML}
     </div>`;
+  iniciarZoomFoto();
   const ov=document.getElementById("modalOv");
   ultimoFoco=document.activeElement; // a11y: restaurar foco al cerrar
   ov.inert=false;
