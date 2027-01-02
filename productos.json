@@ -4799,5 +4799,57 @@
    "Negro|Único": 4
   },
   "talle": "Único"
+ },
+ {
+  "id": "GIO-0278",
+  "nombre": "Ajuar manga corta",
+  "cat": "Ajuar",
+  "precio": 17134,
+  "stock": 2,
+  "desc": "Ajuar de recién nacido talle 3 de tres piezas: body de manga corta estampado, short y gorrito. Elegí rosa o celeste.",
+  "talles": [
+   "3"
+  ],
+  "colores": [
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/ingreso-20270102-ajuar-manga-corta-rosa.webp"
+   },
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/ingreso-20270102-ajuar-manga-corta-celeste.webp"
+   }
+  ],
+  "stockVar": {
+   "Rosa|3": 1,
+   "Celeste|3": 1
+  },
+  "talle": "3"
+ },
+ {
+  "id": "GIO-0279",
+  "nombre": "Ajuar con pantalón waffle",
+  "cat": "Ajuar",
+  "precio": 17931,
+  "stock": 2,
+  "desc": "Ajuar de recién nacido talle 3 con body estampado, pantalón waffle y gorrito. Elegí rosa o celeste.",
+  "talles": [
+   "3"
+  ],
+  "colores": [
+   {
+    "nombre": "Rosa",
+    "foto": "assets/products/ingreso-20270102-ajuar-waffle-rosa.webp"
+   },
+   {
+    "nombre": "Celeste",
+    "foto": "assets/products/ingreso-20270102-ajuar-waffle-celeste.webp"
+   }
+  ],
+  "stockVar": {
+   "Rosa|3": 1,
+   "Celeste|3": 1
+  },
+  "talle": "3"
  }
 ]
