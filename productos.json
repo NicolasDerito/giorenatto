@@ -1603,7 +1603,7 @@
   "nombre": "Tetris Animales",
   "cat": "Juguetes",
   "precio": 12000,
-  "stock": 3,
+  "stock": 2,
   "desc": "Juego tipo tetris con piezas de animales.",
   "talles": [
    "Único"
