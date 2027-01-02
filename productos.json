@@ -4717,5 +4717,87 @@
    "|5": 1
   },
   "talle": "1, 2, 3, 4, 5"
+ },
+ {
+  "id": "GIO-0276",
+  "nombre": "Remeras crop top de animales",
+  "cat": "Remeras",
+  "precio": 13150,
+  "stock": 8,
+  "desc": "Remeras crop top de niña con estampas de animales. Elegí el diseño y color. Talle único.",
+  "talles": [
+   "Único"
+  ],
+  "colores": [
+   {
+    "nombre": "Perrito con gafas · Blanco",
+    "foto": "assets/products/ingreso-20270102-crop-perrito-gafas-blanco.webp"
+   },
+   {
+    "nombre": "Bulldog · Negro",
+    "foto": "assets/products/ingreso-20270102-crop-bulldog-negro.webp"
+   },
+   {
+    "nombre": "Gatito · Blanco",
+    "foto": "assets/products/ingreso-20270102-crop-gatito-blanco.webp"
+   },
+   {
+    "nombre": "Bulldog · Blanco",
+    "foto": "assets/products/ingreso-20270102-crop-bulldog-blanco.webp"
+   },
+   {
+    "nombre": "Perrito con pañuelo · Blanco",
+    "foto": "assets/products/ingreso-20270102-crop-perrito-panuelo-blanco.webp"
+   },
+   {
+    "nombre": "Gatito · Negro",
+    "foto": "assets/products/ingreso-20270102-crop-gatito-negro.webp"
+   },
+   {
+    "nombre": "Perrito rosa · Blanco",
+    "foto": "assets/products/ingreso-20270102-crop-perrito-rosa-blanco.webp"
+   },
+   {
+    "nombre": "Perrito con gafas · Negro",
+    "foto": "assets/products/ingreso-20270102-crop-perrito-gafas-negro.webp"
+   }
+  ],
+  "stockVar": {
+   "Perrito con gafas · Blanco|Único": 1,
+   "Bulldog · Negro|Único": 1,
+   "Gatito · Blanco|Único": 1,
+   "Bulldog · Blanco|Único": 1,
+   "Perrito con pañuelo · Blanco|Único": 1,
+   "Gatito · Negro|Único": 1,
+   "Perrito rosa · Blanco|Único": 1,
+   "Perrito con gafas · Negro|Único": 1
+  },
+  "talle": "Único"
+ },
+ {
+  "id": "GIO-0277",
+  "nombre": "Musculosa oversize de niña estampada",
+  "cat": "Remeras",
+  "precio": 11556,
+  "stock": 10,
+  "desc": "Musculosa oversize de niña con estampa de cuatro ilustraciones. Elegí entre blanco y negro. Talle único.",
+  "talles": [
+   "Único"
+  ],
+  "colores": [
+   {
+    "nombre": "Blanco",
+    "foto": "assets/products/ingreso-20270102-musculosa-oversize-nina-blanca.webp"
+   },
+   {
+    "nombre": "Negro",
+    "foto": "assets/products/ingreso-20270102-musculosa-oversize-nina-negra.webp"
+   }
+  ],
+  "stockVar": {
+   "Blanco|Único": 6,
+   "Negro|Único": 4
+  },
+  "talle": "Único"
  }
 ]
