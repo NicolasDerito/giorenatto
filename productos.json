@@ -3854,7 +3854,7 @@
   "nombre": "Vestido Plumeti rojo",
   "cat": "Vestidos",
   "precio": 10500,
-  "stock": 3,
+  "stock": 2,
   "desc": "Vestido Plumeti rojo.",
   "talles": [
    "3",
@@ -3865,7 +3865,7 @@
   "img": "assets/products/ingreso-20261207-wa0239.webp",
   "stockVar": {
    "|3": 0,
-   "|4": 1,
+   "|4": 0,
    "|5": 1,
    "|6": 1
   },
