@@ -4605,5 +4605,29 @@
    "Gris|3": 0
   },
   "talle": "3"
+ },
+ {
+  "id": "GIO-0271",
+  "nombre": "Musculosa de beba con moño",
+  "cat": "Remeras",
+  "precio": 9500,
+  "stock": 10,
+  "desc": "Musculosa blanca de beba con detalle de moño. Disponible en talles 2, 3, 4, 5 y 6.",
+  "talles": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "img": "assets/products/ingreso-20270102-musculosa-beba-mono.webp",
+  "stockVar": {
+   "|2": 2,
+   "|3": 2,
+   "|4": 2,
+   "|5": 2,
+   "|6": 2
+  },
+  "talle": "2, 3, 4, 5, 6"
  }
 ]
