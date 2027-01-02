@@ -4126,7 +4126,7 @@
   "nombre": "Body americano Pollito",
   "cat": "Bodies",
   "precio": 8500,
-  "stock": 2,
+  "stock": 1,
   "desc": "Body americano Pollito.",
   "talles": [
    "0",
@@ -4134,7 +4134,7 @@
   ],
   "img": "assets/products/ingreso-20261208-wa0011.webp",
   "stockVar": {
-   "|0": 1,
+   "|0": 0,
    "|2": 1
   },
   "talle": "0, 2"
