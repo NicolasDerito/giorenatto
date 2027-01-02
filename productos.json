@@ -1956,7 +1956,7 @@
   "nombre": "Vestido Flores Blanco",
   "cat": "Vestidos",
   "precio": 18500,
-  "stock": 2,
+  "stock": 1,
   "desc": "Vestido blanco con estampa de flores.",
   "talles": [
    "9-12M",
@@ -1964,7 +1964,7 @@
   ],
   "img": "assets/products/vestido-flores-blanco.webp",
   "stockVar": {
-   "|9-12M": 1,
+   "|9-12M": 0,
    "|36M": 1
   },
   "talle": "9-12M, 36M"
